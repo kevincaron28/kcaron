@@ -58,6 +58,8 @@ test('unchanged consent script defers Google until a choice and sets the correct
   const consent = await readFile(new URL('consent.js', dist), 'utf8');
   const ads = await readFile(new URL('ads.txt', dist), 'utf8');
   assert.equal(ads.trim(), 'google.com, pub-6948243189424271, DIRECT, f08c47fec0942fa0');
+  // AdMob reads this one for the Goblin Ledger Android app (the website on its Play listing).
+  assert.equal(await readFile(new URL('app-ads.txt', dist), 'utf8'), ads);
   for (const [lang, button, expected] of [['en', 'Accept', undefined], ['fr', 'Refuser', 1]]) {
     const nodes = [];
     const element = tag => ({
@@ -101,6 +103,8 @@ test('the deployed Pages entrypoint sends ad-compatible security headers and pla
   assert.match(policy, /frame-src https:\/\/googleads\.g\.doubleclick\.net/);
   const ads = await worker.fetch(new Request('https://kcaron.pages.dev/ads.txt'), env);
   assert.equal(ads.headers.get('Content-Type'), 'text/plain; charset=utf-8');
+  const appAds = await worker.fetch(new Request('https://kcaron.pages.dev/app-ads.txt'), env);
+  assert.equal(appAds.headers.get('Content-Type'), 'text/plain; charset=utf-8');
 });
 
 test('owner requests fail closed before static assets or private storage are read', async () => {

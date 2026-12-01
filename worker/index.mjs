@@ -52,7 +52,7 @@ export function createSite({ site: headers, app: appHeaders }) {
     const response = new Response(asset.body, asset);
     const app = url.pathname.startsWith(goblinLedgerApp);
     for (const [name, value] of Object.entries(app ? appHeaders : headers)) response.headers.set(name, value);
-    if (url.pathname === '/ads.txt' && response.ok) {
+    if ((url.pathname === '/ads.txt' || url.pathname === '/app-ads.txt') && response.ok) {
       response.headers.set('Content-Type', 'text/plain; charset=utf-8');
     }
     return response;
