@@ -161,3 +161,11 @@ test('the Goblin Ledger web app is published with its own security headers', asy
 function page(path) {
   return readFile(new URL(path.slice(1) + 'index.html', dist), 'utf8');
 }
+
+test('the Goblin Ledger privacy page says the Android app shows ads, in both languages', async () => {
+  for (const path of ['goldline/privacy/index.html', 'fr/goldline/privacy/index.html']) {
+    const html = await readFile(new URL(path, dist), 'utf8');
+    assert.match(html, /Google AdMob/);
+    assert.doesNotMatch(html, /no advertising and no tracking|ni publicité, ni pistage/);
+  }
+});

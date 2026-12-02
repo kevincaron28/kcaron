@@ -310,6 +310,7 @@ export function renderGoldlinePrivacy(lang) {
     <a class="crumb" href="${at(lang, '/goblin-ledger/')}"><span aria-hidden="true">←</span> Goblin Ledger</a>
     <h1>${t.goldlinePrivacyTitle}</h1><p>${t.goldlinePrivacyDescription}</p>
     ${section('goldline-collect', t.gpCollectHeading, `<p>${t.gpCollect}</p>`)}
+    ${section('goldline-ads', t.gpAdsHeading, t.gpAds)}
     ${section('goldline-device', t.gpDeviceHeading, `<p>${t.gpDevice}</p>`)}
     ${section('goldline-network', t.gpNetworkHeading, `<p>${t.gpNetwork}</p><ul><li>${t.gpNetworkPrices}</li><li>${t.gpNetworkIcons}</li><li>${t.gpNetworkUpdates}</li></ul><p>${t.gpNetworkNote}</p>`)}
     ${section('goldline-feedback', t.gpFeedbackHeading, `<ul><li>${t.gpFeedback}</li><li>${t.gpRatings}</li><li>${t.gpSharing}</li></ul>`)}
