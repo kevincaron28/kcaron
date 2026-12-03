@@ -54,13 +54,13 @@ test('legacy URLs and www redirect to their canonical page', async () => {
   assert.equal((await worker.fetch(new Request('https://www.kcaron.top/support'), {})).status, 302);
 });
 
-test('unchanged consent script defers Google until a choice and sets the correct mode', async () => {
+test('consent script loads Google only after Accept, never before a choice or after Decline', async () => {
   const consent = await readFile(new URL('consent.js', dist), 'utf8');
   const ads = await readFile(new URL('ads.txt', dist), 'utf8');
   assert.equal(ads.trim(), 'google.com, pub-6948243189424271, DIRECT, f08c47fec0942fa0');
   // AdMob reads this one for the Goblin Ledger Android app (the website on its Play listing).
   assert.equal(await readFile(new URL('app-ads.txt', dist), 'utf8'), ads);
-  for (const [lang, button, expected] of [['en', 'Accept', undefined], ['fr', 'Refuser', 1]]) {
+  for (const [lang, button, loads] of [['en', 'Accept', true], ['fr', 'Accepter', true], ['en', 'Decline', false], ['fr', 'Refuser', false]]) {
     const nodes = [];
     const element = tag => ({
       tag, children: [], appendChild(child) { this.children.push(child); child.parentNode = this; },
@@ -81,8 +81,16 @@ test('unchanged consent script defers Google until a choice and sets the correct
     const destination = new URL(privacy.headers.get('location'));
     assert.ok((await page(destination.pathname)).includes(`id="${decodeURIComponent(learn.hash.slice(1))}"`));
     nodes.find(node => node.tag === 'button' && node.textContent === button).click();
-    assert.match(nodes.find(node => node.tag === 'script').src, /client=ca-pub-6948243189424271$/);
-    assert.equal(window.adsbygoogle.requestNonPersonalizedAds, expected);
+    const scripts = nodes.filter(node => node.tag === 'script');
+    if (!loads) {
+      assert.equal(scripts.length, 0);
+      assert.equal(window.adsbygoogle, undefined);
+      assert.equal(storage.get('kcaron_ad_consent'), 'decline');
+      continue;
+    }
+    assert.equal(scripts.length, 1);
+    assert.match(scripts[0].src, /client=ca-pub-6948243189424271$/);
+    assert.equal(window.adsbygoogle.requestNonPersonalizedAds, undefined);
   }
 });
 
@@ -101,6 +109,7 @@ test('the deployed Pages entrypoint sends ad-compatible security headers and pla
   assert.match(policy, /script-src 'self' https:\/\/pagead2\.googlesyndication\.com/);
   assert.match(policy, /style-src 'self' 'sha256-[A-Za-z0-9+/]+='/);
   assert.match(policy, /frame-src https:\/\/googleads\.g\.doubleclick\.net/);
+  assert.equal(home.headers.get('Strict-Transport-Security'), 'max-age=31536000; includeSubDomains');
   const ads = await worker.fetch(new Request('https://kcaron.pages.dev/ads.txt'), env);
   assert.equal(ads.headers.get('Content-Type'), 'text/plain; charset=utf-8');
   const appAds = await worker.fetch(new Request('https://kcaron.pages.dev/app-ads.txt'), env);

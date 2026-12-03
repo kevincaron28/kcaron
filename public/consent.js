@@ -2,30 +2,28 @@
   "use strict";
   var KEY = "kcaron_ad_consent";
   var CLIENT = "ca-pub-6948243189424271";
-  var LOAD_AFTER_DECLINE = true;
   var fr = /^fr/i.test(document.documentElement.lang || "");
   var T = fr ? {
-    text: "Ce site affiche de la publicité Google pour couvrir l'hébergement. Acceptez-vous les témoins publicitaires personnalisés de Google? Refuser affiche des publicités non personnalisées; Google peut tout de même utiliser des témoins pour la mesure et la prévention de la fraude.",
+    text: "Ce site peut afficher de la publicité Google pour couvrir l'hébergement. Acceptez-vous les témoins publicitaires de Google, y compris pour des annonces personnalisées? Si vous refusez, aucune publicité ni aucun script de Google n'est chargé.",
     accept: "Accepter", decline: "Refuser", change: "Choix de témoins", more: "En savoir plus", label: "Publicité et témoins"
   } : {
-    text: "This site shows Google ads to help pay for hosting. Do you accept Google's personalised advertising cookies? Declining still shows ads, but not personalised ones; Google may still set cookies for measurement and fraud prevention.",
+    text: "This site can show Google ads to help pay for hosting. Do you accept Google's advertising cookies, including for personalised ads? If you decline, no ads and no Google script are loaded.",
     accept: "Accept", decline: "Decline", change: "Cookie choices", more: "Learn more", label: "Advertising and cookies"
   };
   var memory = null;
   function read() { try { return window.localStorage.getItem(KEY); } catch (e) { return memory; } }
   function write(value) { memory = value; try { window.localStorage.setItem(KEY, value); } catch (e) { /* kept for this page only */ } }
-  function loadAds(personalised) {
+  // Google's ad script loads only after Accept. Nothing is loaded before a choice or after Decline.
+  function loadAds() {
     if (document.getElementById("guilded-adsense")) return;
     window.adsbygoogle = window.adsbygoogle || [];
-    if (!personalised) window.adsbygoogle.requestNonPersonalizedAds = 1;
     var s = document.createElement("script");
     s.id = "guilded-adsense"; s.async = true; s.crossOrigin = "anonymous";
     s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + CLIENT;
     document.head.appendChild(s);
   }
   function apply(choice) {
-    if (choice === "accept") loadAds(true);
-    else if (choice === "decline" && LOAD_AFTER_DECLINE) loadAds(false);
+    if (choice === "accept") loadAds();
   }
   var css = document.createElement("style");
   css.textContent = ".gc-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;padding:16px;border:1px solid #d4af37;border-radius:10px;background:#15171a;color:#f2efe6;font:15px/1.45 system-ui,sans-serif;box-shadow:0 6px 28px rgba(0,0,0,.5)}.gc-banner p{margin:0 0 12px}.gc-banner a{color:#e8c766}.gc-row{display:flex;gap:10px;flex-wrap:wrap}.gc-btn{flex:1 1 140px;min-height:44px;padding:10px 16px;border:2px solid #d4af37;border-radius:8px;background:#d4af37;color:#15171a;font:inherit;font-weight:700;cursor:pointer}.gc-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}.gc-link{background:none;border:0;padding:4px 0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}";
