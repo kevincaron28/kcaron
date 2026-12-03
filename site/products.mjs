@@ -111,7 +111,7 @@ export const products = [
         b('Run cards land in Discord and on the <a href="https://guildedwow.com/leaderboards/">guildedwow.com leaderboards</a>.', 'Les cartes de sortie arrivent dans Discord et dans les <a href="https://guildedwow.com/leaderboards/">classements de guildedwow.com</a>.')
       ] }
     ],
-    more: b('Full guides for members and officers live on <a href="https://guildedwow.com/">guildedwow.com</a>. Guilded also comes in two smaller addons: <a href="/addons/#guilded-dungeons">Guilded Dungeons</a> and <a href="/addons/#guilded-games">Guilded Games</a>.', 'Les guides complets pour les membres et les officiers sont sur <a href="https://guildedwow.com/">guildedwow.com</a>. Guilded existe aussi en deux addons plus légers : <a href="/fr/addons/#guilded-dungeons">Guilded Dungeons</a> et <a href="/fr/addons/#guilded-games">Guilded Games</a>.')
+    more: b('Full guides for members and officers live on <a href="https://guildedwow.com/">guildedwow.com</a>. Guilded also comes in two smaller addons: <a href="/addons/#guilded-dungeons">Guilded Dungeons</a> and <a href="/addons/#guilded-games">Guilded Games</a>. <a href="/addons/#guilded-duels">Guilded Duels</a>, for duels only, is coming soon.', 'Les guides complets pour les membres et les officiers sont sur <a href="https://guildedwow.com/">guildedwow.com</a>. Guilded existe aussi en deux addons plus légers : <a href="/fr/addons/#guilded-dungeons">Guilded Dungeons</a> et <a href="/fr/addons/#guilded-games">Guilded Games</a>. <a href="/fr/addons/#guilded-duels">Guilded Duels</a>, juste pour les duels, s’en vient bientôt.')
   },
   {
     slug: 'cardstead', name: 'Cardstead', theme: 'cardstead', icon: 'cardstead/icon.webp',
@@ -240,7 +240,11 @@ export const products = [
       { href: 'https://github.com/kevincaron28/Lantern-Deck/releases', label: b('Download from GitHub', 'Télécharger sur GitHub'), primary: true },
       { href: 'https://github.com/kevincaron28/Lantern-Deck', label: b('Source code', 'Code source') }
     ],
-    shots: [],
+    shots: [
+      phone('lantern-deck/deck', b('Lantern Deck on a phone: scene buttons with the current scene lit, and mic and desktop sound buttons', 'Lantern Deck sur un téléphone : boutons de scène avec la scène en cours allumée, et boutons du micro et du son du bureau'), b('The deck on your phone, in rehearsal', 'La console sur votre téléphone, en répétition')),
+      wide('lantern-deck/control', b('Lantern Deck control center on Windows with the setup checklist', 'Centre de contrôle de Lantern Deck sur Windows avec la liste de configuration'), b('The control center and its setup checklist', 'Le centre de contrôle et sa liste de configuration'), 1280, 800, true),
+      wide('lantern-deck/steps', b('Lantern Deck button editor: a multi-step button that switches to BRB and mutes the mic', 'Éditeur de boutons de Lantern Deck : un bouton à plusieurs étapes qui passe à la scène BRB et coupe le micro'), b('One button, several steps', 'Un bouton, plusieurs étapes'), 773, 632, true)
+    ],
     features: [
       [b('Direct studio control', 'Contrôle direct du studio'), b('Scene buttons light up on the current scene; mute buttons show Muted or On. No hotkeys needed.', 'Les boutons de scène s’allument sur la scène en cours; ceux du son affichent Coupé ou Actif. Aucun raccourci clavier requis.')],
       [b('Phone and tablet deck', 'Panneau sur téléphone et tablette'), b('Scan a QR code, enter a one-time code, done. Paired devices stay paired.', 'Scannez un code QR, entrez un code unique, c’est tout. Les appareils jumelés le restent.')],
@@ -260,6 +264,11 @@ export const products = [
         b('Pair your phone: scan the QR code and enter the pairing code. Phone and PC must be on the same home network.', 'Jumelez votre téléphone : scannez le code QR et entrez le code de jumelage. Le téléphone et le PC doivent être sur le même réseau.'),
         b('<strong>Edit buttons → Match scenes by name</strong>, check, save.', '<strong>Modifier les boutons → Associer les scènes par nom</strong>, vérifiez, enregistrez.'),
         b('Run the studio test while offline, then flip <strong>Live control</strong> on.', 'Lancez le test du studio hors ligne, puis activez le <strong>contrôle en direct</strong>.')
+      ] },
+      { title: b('Make a one-tap BRB button', 'Créer un bouton de pause en un toucher'), steps: [
+        b('In the control center, click <strong>Edit buttons</strong>.', 'Dans le centre de contrôle, cliquez sur <strong>Modifier les boutons</strong>.'),
+        b('Click <strong>+ BRB and mute mic</strong>. It switches to your BRB scene, then mutes the mic. Add or remove steps as you like.', 'Cliquez sur <strong>+ Pause et micro coupé</strong>. Le bouton passe à votre scène de pause, puis coupe le micro. Ajoutez ou retirez des étapes au besoin.'),
+        b('Click <strong>Save changes</strong>. The button shows up on every paired phone right away.', 'Cliquez sur <strong>Enregistrer</strong>. Le bouton apparaît tout de suite sur chaque téléphone jumelé.')
       ] }
     ],
     more: b('The phone link is plain HTTP on your home network: never forward its port to the internet. Lantern Deck is independent and not affiliated with TikTok.', 'Le lien du téléphone est en HTTP simple sur votre réseau : ne redirigez jamais son port vers Internet. Lantern Deck est indépendant et n’est pas affilié à TikTok.')
@@ -304,6 +313,11 @@ export const addons = [
   { name: 'Wayledger', slug: 'wayledger', en: 'Wishlists and planning for item and recipe runs.', fr: 'Listes d’objets et de recettes à obtenir, et planification de sorties.' },
   { name: 'Unfinished Business', slug: 'unfinished-business', en: 'Track personal goals for items, levels, quests and reputation.', fr: 'Suivi des objectifs d’objets, de niveaux, de quêtes et de réputation.' },
   { name: 'Spellscript', slug: 'spellscript', en: 'A guided macro editor with saved drafts.', fr: 'Un éditeur guidé de macros avec sauvegarde des brouillons.' }
+];
+
+// Addons that are not on CurseForge yet: listed with a "Coming soon" badge and no download link.
+export const comingAddons = [
+  { name: 'Guilded Duels', slug: 'guilded-duels', image: 'guilded-duels.png', en: 'Records your duels and keeps score: a rating each season, your record against each player and a card after every duel. No guild needed.', fr: 'Enregistre vos duels et tient le score : une cote à chaque saison, votre bilan contre chaque joueur et une carte après chaque duel. Aucune guilde requise.' }
 ];
 
 export const addonInstall = { curseforge: curseforgeSteps, manual: manualSteps };

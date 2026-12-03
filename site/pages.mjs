@@ -1,5 +1,5 @@
 import { copy, github, origin } from './content.mjs';
-import { addonInstall, addons, discord, goblinTesterSteps, products, statusLabels } from './products.mjs';
+import { addonInstall, addons, comingAddons, discord, goblinTesterSteps, products, statusLabels } from './products.mjs';
 import { french, goblinLedgerApp } from '../worker/routes.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
@@ -19,13 +19,14 @@ function layout(lang, path, { title, description, theme = '', body, consent = tr
   const url = at(lang, path);
   const fullTitle = path === '/' ? t.title : `${title} — Kevin Caron`;
   const current = slug => path.startsWith(`/${slug}/`) ? ' aria-current="page"' : '';
+  const footerProducts = products.map(product => `<li><a href="${at(lang, `/${product.slug}/`)}">${escape(product.name)}</a></li>`).join('');
   return `<!doctype html>
 <html lang="${lang}-CA">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)">
   <meta name="google-adsense-account" content="ca-pub-6948243189424271">
   <title>${escape(fullTitle)}</title>
   <meta name="description" content="${escape(description)}">
@@ -65,7 +66,11 @@ function layout(lang, path, { title, description, theme = '', body, consent = tr
   </header>
   ${body}
   <footer class="footer">
-    <div class="shell footer-inner"><span>Kevin Caron · ${t.footer}</span><a href="${at(lang, '/addons/')}">${t.addonsTitle}</a><a href="${discord}">Discord</a><a href="${github}">GitHub</a><a href="${at(lang, '/privacy/')}">${t.privacy}</a></div>
+    <div class="shell footer-inner">
+      <div class="footer-brand"><a class="wordmark" href="${at(lang, '/')}"><span class="mark" aria-hidden="true">KC</span><span>Kevin Caron</span></a><p>${t.footer}</p></div>
+      <nav aria-label="${t.products}"><p class="label">${t.products}</p><ul>${footerProducts}<li><a href="${at(lang, '/addons/')}">${t.addonsTitle}</a></li></ul></nav>
+      <nav aria-label="${t.elsewhere}"><p class="label">${t.elsewhere}</p><ul><li><a href="${discord}">Discord</a></li><li><a href="${github}">GitHub</a></li><li><a href="${at(lang, '/privacy/')}">${t.privacy}</a></li></ul></nav>
+    </div>
   </footer>
   ${consent ? '<script src="/consent.js" defer></script>' : ''}
 </body>
@@ -77,8 +82,8 @@ function shotSrc(shot, lang) {
   return `/assets/products/${shot.src}${shot.lang ? `-${lang}` : ''}.webp`;
 }
 
-function image(shot, lang, eager = false) {
-  return `<img src="${shotSrc(shot, lang)}" width="${shot.width}" height="${shot.height}" alt="${escape(shot.alt[lang])}"${eager ? '' : ' loading="lazy"'}>`;
+function image(shot, lang, eager = false, alt = true) {
+  return `<img src="${shotSrc(shot, lang)}" width="${shot.width}" height="${shot.height}" alt="${alt ? escape(shot.alt[lang]) : ''}"${eager ? '' : ' loading="lazy"'}>`;
 }
 
 function framed(shot, lang, eager = false) {
@@ -90,74 +95,141 @@ function badges(product, lang) {
     `<span class="badge badge-${kind}">${escape(what[lang])} <b>${escape(statusLabels[kind][lang])}</b></span>`).join('')}</div>`;
 }
 
-function card(product, lang) {
+const number = index => String(index + 1).padStart(2, '0');
+const label = (index, text) => `<p class="label"><span class="num">${number(index)}</span> ${text}</p>`;
+
+// The home page's table of contents: every product, with each platform's status.
+function indexRow(product, lang, index) {
+  const icon = product.icon ? `<img src="/assets/products/${product.icon}" width="40" height="40" alt="">` : `<span class="initial" aria-hidden="true">${product.name[0]}</span>`;
+  return `<li><a class="index-row theme-${product.theme}" href="${at(lang, `/${product.slug}/`)}">
+      <span class="num">${number(index)}</span>${icon}
+      <span class="index-text"><strong>${escape(product.name)}</strong><small>${escape(product.category[lang])}</small></span>
+      <span class="dots">${product.statuses.map(([kind, what]) => `<span class="dot dot-${kind}" title="${escape(what[lang])} · ${escape(statusLabels[kind][lang])}"></span>`).join('')}</span>
+      <span class="go" aria-hidden="true">→</span>
+    </a></li>`;
+}
+
+function panel(product, lang, index) {
   const t = copy[lang];
-  const phones = product.shots.filter(shot => shot.frame === 'phone').slice(0, 2);
-  const media = phones.length
-    ? `<div class="card-media">${phones.map(shot => image(shot, lang)).join('')}</div>`
-    : product.shots.length ? `<div class="card-media wide">${image(product.shots[0], lang)}</div>` : '';
-  return `<a class="card theme-${product.theme}" href="${at(lang, `/${product.slug}/`)}">
-    ${media}
-    <div class="card-body">
-      <p class="eyebrow">${escape(product.category[lang])}</p>
-      <div class="card-title">${product.icon ? `<img src="/assets/products/${product.icon}" width="32" height="32" alt="">` : ''}<h3>${escape(product.name)}</h3></div>
-      ${badges(product, lang)}
-      <p>${product.tagline[lang]}</p>
-      <span class="more-link">${t.details} ${arrow}</span>
+  const phones = product.shots.filter(shot => shot.frame === 'phone').slice(0, 3);
+  const primary = product.links.find(link => link.primary);
+  const href = primary && (primary.href.startsWith('/') ? primary.href : primary.href);
+  return `<article class="panel theme-${product.theme}${index % 2 ? ' flip' : ''}" aria-labelledby="panel-${product.slug}">
+    <div class="panel-text">
+      <p class="label"><span class="num">${number(index)}</span> ${escape(product.category[lang])}</p>
+      <div class="panel-name"><img src="/assets/products/${product.icon}" width="56" height="56" alt=""><h3 id="panel-${product.slug}">${escape(product.name)}</h3></div>
+      <p class="panel-tagline">${product.tagline[lang]}</p>
+      <ul class="platforms">${product.statuses.map(([kind, what]) => `<li><span>${escape(what[lang])}</span><span class="badge badge-${kind}"><b>${escape(statusLabels[kind][lang])}</b></span></li>`).join('')}</ul>
+      <div class="actions">${button(at(lang, `/${product.slug}/`), t.details)}${primary ? button(href, primary.label[lang], true) : ''}</div>
     </div>
-  </a>`;
+    <div class="panel-media" aria-hidden="true">${phones.map(shot => `<div class="phone">${image(shot, lang, false, false)}</div>`).join('')}</div>
+  </article>`;
+}
+
+function tile(lang, { href, theme = '', label: eyebrow, title, icon, text, status, media = '' }) {
+  const t = copy[lang];
+  const inner = `${media}<div class="tile-body">
+      <p class="label">${eyebrow}</p>
+      <div class="tile-name">${icon}<h3>${title}</h3></div>
+      <div class="badges">${status}</div>
+      <p>${text}</p>
+      ${href ? `<span class="more-link">${t.details} ${arrow}</span>` : ''}
+    </div>`;
+  return href ? `<a class="tile${theme ? ` theme-${theme}` : ''}" href="${href}">${inner}</a>` : `<div class="tile${theme ? ` theme-${theme}` : ''}">${inner}</div>`;
 }
 
 export function renderHome(lang) {
   const t = copy[lang];
   const featured = ['guilded', 'cardstead', 'goblin-ledger'].map(productBySlug);
-  const heroShots = [featured[2].shots[0], featured[1].shots[0], featured[0].shots[1]];
-  const addonsCard = `<a class="card" href="${at(lang, '/addons/')}">
-    <div class="card-body">
-      <p class="eyebrow">CurseForge</p>
-      <div class="card-title"><img src="/assets/catchkeeper.png" width="32" height="32" alt=""><h3>${t.addonsTitle}</h3></div>
-      <div class="badges"><span class="badge badge-live">10 addons <b>${statusLabels.live[lang]}</b></span></div>
-      <p>${t.addonsCard}</p>
-      <span class="more-link">${t.details} ${arrow}</span>
-    </div>
-  </a>`;
+  const lantern = productBySlug('lantern-deck');
+  const fishing = productBySlug('pied-marin');
+  const duels = comingAddons[0];
+  const all = [...products.filter(product => product.slug !== 'pied-marin'), fishing];
+  const productTile = product => tile(lang, {
+    href: at(lang, `/${product.slug}/`), theme: product.theme, label: escape(product.category[lang]), title: escape(product.name), icon: '',
+    text: product.tagline[lang], status: product.statuses.map(([kind, what]) => `<span class="badge badge-${kind}">${escape(what[lang])} <b>${escape(statusLabels[kind][lang])}</b></span>`).join(''),
+    media: `<div class="tile-media">${image(product.shots.find(shot => shot.frame === 'wide'), lang, false, false)}</div>`
+  });
+  const addonIcons = addons.map(addon => addon.image ? `<img src="/assets/${addon.image}" width="40" height="40" alt="">` : `<span class="initial" aria-hidden="true">${addon.name[0]}</span>`).join('');
   return layout(lang, '/', { description: t.description, body: `<main id="main">
-    <section class="hero">
-      <div class="shell hero-inner">
-        <div>
-          <p class="eyebrow">${t.role}</p>
+    <section class="intro">
+      <div class="shell intro-inner">
+        <div class="intro-text">
+          <p class="label">${t.role}</p>
           <h1>${t.heroTitle}</h1>
-          <p class="hero-copy">${t.intro}</p>
+          <p class="intro-copy">${t.intro}</p>
           <div class="actions"><a class="button" href="#products">${t.explore} <span aria-hidden="true">↓</span></a><a class="button button-outline" href="${discord}">Discord ${external}</a></div>
         </div>
-        <div class="hero-phones" aria-hidden="true">${heroShots.map(shot => `<div class="phone"><img src="${shotSrc(shot, lang)}" width="${shot.width}" height="${shot.height}" alt=""></div>`).join('')}</div>
+        <nav class="index" aria-labelledby="index-title">
+          <p class="label" id="index-title">${t.index}</p>
+          <ol>${all.map((product, index) => indexRow(product, lang, index)).join('')}
+            <li><a class="index-row" href="${at(lang, '/addons/')}"><span class="num">${number(all.length)}</span><img src="/assets/catchkeeper.png" width="40" height="40" alt=""><span class="index-text"><strong>${t.addonsTitle}</strong><small>${addons.length} ${t.addonsCount}</small></span><span class="dots"><span class="dot dot-live" title="${statusLabels.live[lang]}"></span><span class="dot dot-coming" title="${escape(duels.name)} · ${statusLabels.coming[lang]}"></span></span><span class="go" aria-hidden="true">→</span></a></li>
+          </ol>
+          <p class="legend"><span><span class="dot dot-live"></span>${statusLabels.live[lang]}</span><span><span class="dot dot-testing"></span>${statusLabels.testing[lang]}</span><span><span class="dot dot-coming"></span>${statusLabels.coming[lang]}</span></p>
+        </nav>
       </div>
     </section>
-    <div class="shell">
-      <section class="section" id="products" aria-labelledby="products-title">
-        <div class="section-head"><div><h2 id="products-title">${t.apps}</h2><p>${t.appsIntro}</p></div></div>
-        <div class="cards">${featured.map(product => card(product, lang)).join('')}</div>
-      </section>
-      <section class="section" id="more" aria-labelledby="more-title">
-        <div class="section-head"><div><h2 id="more-title">${t.moreWork}</h2></div></div>
-        <div class="cards">${card(productBySlug('lantern-deck'), lang)}${card(productBySlug('pied-marin'), lang)}${addonsCard}</div>
-      </section>
-      <section class="section split" id="about" aria-labelledby="about-title">
-        <div><p class="eyebrow">${t.about}</p><h2 id="about-title">${t.aboutTitle}</h2></div>
-        <p>${t.bio}</p>
-      </section>
-      <section class="section" id="contact" aria-labelledby="contact-title">
+    <section class="section" id="products" aria-labelledby="products-title">
+      <div class="shell">
+        <div class="section-head">${label(0, t.apps)}<h2 id="products-title">${t.appsIntro}</h2></div>
+        <div class="panels">${featured.map((product, index) => panel(product, lang, index)).join('')}</div>
+      </div>
+    </section>
+    <section class="section" id="more" aria-labelledby="more-title">
+      <div class="shell">
+        <div class="section-head">${label(1, t.moreWork)}<h2 id="more-title">${t.moreIntro}</h2></div>
+        <div class="tiles">
+          ${productTile(lantern)}
+          ${productTile(fishing)}
+          ${tile(lang, { href: at(lang, '/addons/'), label: 'World of Warcraft · CurseForge', title: t.addonsTitle, icon: '', text: t.addonsCard,
+            status: `<span class="badge badge-live">${addons.length} addons <b>${statusLabels.live[lang]}</b></span><span class="badge badge-coming">${escape(duels.name)} <b>${statusLabels.coming[lang]}</b></span>`,
+            media: `<div class="tile-media icons">${addonIcons}<img src="/assets/${duels.image}" width="40" height="40" alt=""></div>` })}
+        </div>
+      </div>
+    </section>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="shell split">
+        <div>${label(2, t.about)}<h2 id="about-title">${t.aboutTitle}</h2></div>
+        <p class="bio">${t.bio}</p>
+      </div>
+    </section>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="shell">
         <div class="contact">
           <div><h2 id="contact-title">${t.contactTitle}</h2><p>${t.contactCopy}</p></div>
           <div class="actions">${button(discord, t.discordLink)}${button(github, 'GitHub', true)}</div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>` });
 }
 
 function steps(list, lang) {
   return `<ol class="steps">${list.map(step => `<li>${step[lang]}</li>`).join('')}</ol>`;
+}
+
+function block(id, index, title, content) {
+  return `<section class="block" id="${id}" aria-labelledby="${id}-title">
+        <header class="block-head">${label(index, '')}<h2 id="${id}-title">${title}</h2></header>
+        <div class="block-body">${content}</div>
+      </section>`;
+}
+
+function productHero(lang, { crumb, eyebrow = '', name, icon = '', badgeHtml = '', tagline = '', summary = '', actions = '', media = '' }) {
+  return `<section class="band${media ? '' : ' no-media'}">
+      <div class="shell band-inner">
+        <div class="band-text">
+          ${crumb}
+          ${eyebrow ? `<p class="label">${eyebrow}</p>` : ''}
+          <div class="product-name">${icon}<h1>${name}</h1></div>
+          ${badgeHtml}
+          ${tagline ? `<p class="tagline">${tagline}</p>` : ''}
+          ${summary ? `<p class="summary">${summary}</p>` : ''}
+          ${actions ? `<div class="actions">${actions}</div>` : ''}
+        </div>
+        ${media}
+      </div>
+    </section>`;
 }
 
 export function renderProduct(slug, lang) {
@@ -166,56 +238,33 @@ export function renderProduct(slug, lang) {
   const path = `/${slug}/`;
   const resolve = href => isExternal(href) || href.startsWith('/') ? (href.startsWith('/') && !href.startsWith(goblinLedgerApp) ? at(lang, href) : href) : at(lang, path) + href;
   const phones = product.shots.filter(shot => shot.frame === 'phone').slice(0, 2);
-  const heroMedia = phones.length
-    ? `<div class="hero-media">${phones.map((shot, index) => framed(shot, lang, index === 0)).join('')}</div>`
-    : product.shots.length ? `<div class="hero-media wide">${framed(product.shots[0], lang, true)}</div>` : '';
+  const media = phones.length
+    ? `<div class="band-media">${phones.map((shot, index) => framed(shot, lang, index === 0)).join('')}</div>`
+    : product.shots.length ? `<div class="band-media wide">${framed(product.shots[0], lang, true)}</div>` : '';
   const sections = [
-    product.shots.length && ['screenshots', t.screenshots],
-    ['features', t.features],
-    product.install.length && ['install', t.install],
-    ['guides', t.guides]
-  ].filter(Boolean);
-  const body = `<main id="main">
-    <section class="product-hero${heroMedia ? '' : ' no-media'}">
-      <div class="shell product-hero-inner">
-        <div>
-          <a class="crumb" href="${at(lang, '/')}#products"><span aria-hidden="true">←</span> ${t.allProducts}</a>
-          <p class="eyebrow">${escape(product.category[lang])}</p>
-          <div class="product-name">${product.icon ? `<img src="/assets/products/${product.icon}" width="64" height="64" alt="">` : ''}<h1>${escape(product.name)}</h1></div>
-          ${badges(product, lang)}
-          <p class="tagline">${product.tagline[lang]}</p>
-          <p class="summary">${product.summary[lang]}</p>
-          <div class="actions">${product.links.map(link => button(resolve(link.href), link.label[lang], !link.primary)).join('')}</div>
-        </div>
-        ${heroMedia}
-      </div>
-    </section>
-    <nav class="page-nav" aria-label="${escape(product.name)}"><div class="shell">${sections.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</div></nav>
-    <div class="shell">
-      ${product.shots.length ? `<section class="section" id="screenshots" aria-labelledby="screenshots-title">
-        <div class="section-head"><h2 id="screenshots-title">${t.screenshots}</h2></div>
-        <div class="gallery">${product.shots.map(shot => `<figure class="is-${shot.frame}">${framed(shot, lang)}<figcaption>${escape(shot.caption[lang])}</figcaption></figure>`).join('')}</div>
-      </section>` : ''}
-      <section class="section" id="features" aria-labelledby="features-title">
-        <div class="section-head"><h2 id="features-title">${t.features}</h2></div>
-        <div class="feature-grid">${product.features.map(([title, text]) => `<div class="feature"><h3>${title[lang]}</h3><p>${text[lang]}</p></div>`).join('')}</div>
-      </section>
-      ${product.install.length ? `<section class="section" id="install" aria-labelledby="install-title">
-        <div class="section-head"><h2 id="install-title">${t.install}</h2></div>
-        <div class="install-list">${product.install.map(platform => `<article class="platform${platform.image ? '' : ' no-image'}">
+    product.shots.length && ['screenshots', t.screenshots, `<div class="gallery">${product.shots.map(shot => `<figure class="is-${shot.frame}">${framed(shot, lang)}<figcaption>${escape(shot.caption[lang])}</figcaption></figure>`).join('')}</div>`],
+    ['features', t.features, `<div class="feature-list">${product.features.map(([title, text]) => `<div class="feature"><h3>${title[lang]}</h3><p>${text[lang]}</p></div>`).join('')}</div>`],
+    product.install.length && ['install', t.install, `<div class="install-list">${product.install.map(platform => `<article class="platform${platform.image ? '' : ' no-image'}">
           <div>
-            <div class="platform-head"><h3>${platform.title[lang]}</h3><span class="badge badge-${platform.status}">${statusLabels[platform.status][lang]}</span></div>
+            <div class="platform-head"><h3>${platform.title[lang]}</h3><span class="badge badge-${platform.status}"><b>${statusLabels[platform.status][lang]}</b></span></div>
             ${steps(platform.steps, lang)}
             ${platform.more ? `<p class="note">${platform.more[lang]}</p>` : ''}
           </div>
           ${platform.image ? `<figure>${framed(platform.image, lang)}<figcaption>${escape(platform.image.caption[lang])}</figcaption></figure>` : ''}
-        </article>`).join('')}</div>
-      </section>` : ''}
-      <section class="section" id="guides" aria-labelledby="guides-title">
-        <div class="section-head"><h2 id="guides-title">${t.guides}</h2></div>
-        <div class="guide-grid">${product.guides.map(guide => `<article class="guide"><h3>${guide.title[lang]}</h3>${steps(guide.steps, lang)}</article>`).join('')}</div>
-        ${product.more ? `<p class="note">${product.more[lang]}</p>` : ''}
-      </section>
+        </article>`).join('')}</div>`],
+    ['guides', t.guides, `<div class="guide-grid">${product.guides.map(guide => `<article class="guide"><h3>${guide.title[lang]}</h3>${steps(guide.steps, lang)}</article>`).join('')}</div>${product.more ? `<p class="note">${product.more[lang]}</p>` : ''}`]
+  ].filter(Boolean);
+  const body = `<main id="main">
+    ${productHero(lang, {
+      crumb: `<a class="crumb" href="${at(lang, '/')}#products"><span aria-hidden="true">←</span> ${t.allProducts}</a>`,
+      eyebrow: escape(product.category[lang]), name: escape(product.name),
+      icon: product.icon ? `<img src="/assets/products/${product.icon}" width="72" height="72" alt="">` : '',
+      badgeHtml: badges(product, lang), tagline: product.tagline[lang], summary: product.summary[lang],
+      actions: product.links.map(link => button(resolve(link.href), link.label[lang], !link.primary)).join(''), media
+    })}
+    <nav class="page-nav" aria-label="${escape(product.name)}"><div class="shell">${sections.map(([id, title], index) => `<a href="#${id}"><span class="num">${number(index)}</span> ${title}</a>`).join('')}</div></nav>
+    <div class="shell blocks">
+      ${sections.map(([id, title, content], index) => block(id, index, title, content)).join('\n      ')}
     </div>
   </main>`;
   return layout(lang, path, { title: `${product.name} — ${product.category[lang]}`, description: product.tagline[lang].replace(/<[^>]+>/g, ''), theme: product.theme, body });
@@ -225,62 +274,48 @@ export function renderGoblinTesters(lang) {
   const t = copy[lang];
   const product = productBySlug('goblin-ledger');
   const body = `<main id="main">
-    <section class="product-hero">
-      <div class="shell product-hero-inner">
-        <div>
-          <a class="crumb" href="${at(lang, '/goblin-ledger/')}"><span aria-hidden="true">←</span> Goblin Ledger</a>
-          <div class="product-name"><img src="/assets/products/${product.icon}" width="64" height="64" alt=""><h1>${t.testersTitle}</h1></div>
-          <div class="badges"><span class="badge badge-testing">Android <b>${statusLabels.testing[lang]}</b></span></div>
-          <p class="tagline">${t.testersIntro}</p>
-        </div>
-        <div class="hero-media">${framed(product.shots[2], lang, true)}${framed(product.shots[1], lang, true)}</div>
-      </div>
-    </section>
-    <div class="shell">
-      <section class="section" id="steps" aria-labelledby="steps-title">
-        <div class="section-head"><h2 id="steps-title">${t.testersSteps}</h2></div>
-        <ol class="big-steps">${goblinTesterSteps.slice(0, 3).map(step => `<li>${step[lang]}</li>`).join('')}</ol>
-        <p class="note">${goblinTesterSteps[3][lang]} ${t.testersHelp} <a href="${discord}">Discord</a>.</p>
-      </section>
-      <section class="section" aria-labelledby="web-title">
-        <div class="section-head"><div><h2 id="web-title">${t.testersWeb}</h2></div></div>
-        <div class="actions">${button(goblinLedgerApp, t.openApp)}${button(at(lang, '/goblin-ledger/'), product.name, true)}</div>
-      </section>
+    ${productHero(lang, {
+      crumb: `<a class="crumb" href="${at(lang, '/goblin-ledger/')}"><span aria-hidden="true">←</span> Goblin Ledger</a>`,
+      eyebrow: 'Goblin Ledger · Android', name: t.testersTitle,
+      icon: `<img src="/assets/products/${product.icon}" width="72" height="72" alt="">`,
+      badgeHtml: `<div class="badges"><span class="badge badge-testing">Android <b>${statusLabels.testing[lang]}</b></span></div>`,
+      tagline: t.testersIntro,
+      media: `<div class="band-media">${framed(product.shots[2], lang, true)}${framed(product.shots[1], lang, true)}</div>`
+    })}
+    <div class="shell blocks">
+      ${block('steps', 0, t.testersSteps, `<ol class="big-steps">${goblinTesterSteps.slice(0, 3).map(step => `<li>${step[lang]}</li>`).join('')}</ol>
+        <p class="note">${goblinTesterSteps[3][lang]} ${t.testersHelp} <a href="${discord}">Discord</a>.</p>`)}
+      ${block('web', 1, t.testersWeb, `<div class="actions">${button(goblinLedgerApp, t.openApp)}${button(at(lang, '/goblin-ledger/'), product.name, true)}</div>`)}
     </div>
   </main>`;
   return layout(lang, '/goblin-ledger/testers/', { title: t.testersTitle, description: t.testersIntro, theme: 'goblin', body });
 }
 
-export function renderAddons(lang) {
+function addonCard(addon, lang, coming = false) {
   const t = copy[lang];
-  const catalog = addons.map(addon => `<article class="addon" id="${addon.slug}">
+  return `<article class="addon" id="${addon.slug}">
     ${addon.image ? `<img src="/assets/${addon.image}" width="48" height="48" alt="" loading="lazy">` : `<span class="addon-initial" aria-hidden="true">${addon.name[0]}</span>`}
     <div><h3>${escape(addon.name)}</h3><p>${escape(addon[lang])}</p>
-      <a class="text-link" href="https://www.curseforge.com/wow/addons/${addon.slug}">${t.getAddon} ${external}</a></div>
-  </article>`).join('');
+      ${coming ? `<span class="badge badge-coming"><b>${statusLabels.coming[lang]}</b></span>` : `<a class="text-link" href="https://www.curseforge.com/wow/addons/${addon.slug}">${t.getAddon} ${external}</a>`}</div>
+  </article>`;
+}
+
+export function renderAddons(lang) {
+  const t = copy[lang];
   const body = `<main id="main">
-    <section class="product-hero no-media">
-      <div class="shell product-hero-inner">
-        <div>
-          <a class="crumb" href="${at(lang, '/')}#more"><span aria-hidden="true">←</span> ${t.allProducts}</a>
-          <p class="eyebrow">World of Warcraft · CurseForge</p>
-          <h1>${t.addonsTitle}</h1>
-          <p class="tagline">${t.addonsIntro}</p>
-        </div>
-      </div>
-    </section>
-    <div class="shell">
-      <section class="section" aria-labelledby="catalog-title">
-        <div class="section-head"><h2 id="catalog-title">${addons.length} addons</h2></div>
-        <div class="addon-grid">${catalog}</div>
-      </section>
-      <section class="section" id="install" aria-labelledby="install-title">
-        <div class="section-head"><h2 id="install-title">${t.install}</h2></div>
-        <div class="guide-grid">
+    ${productHero(lang, {
+      crumb: `<a class="crumb" href="${at(lang, '/')}#more"><span aria-hidden="true">←</span> ${t.allProducts}</a>`,
+      eyebrow: 'World of Warcraft · CurseForge', name: t.addonsTitle,
+      badgeHtml: `<div class="badges"><span class="badge badge-live">${addons.length} addons <b>${statusLabels.live[lang]}</b></span>${comingAddons.map(addon => `<span class="badge badge-coming">${escape(addon.name)} <b>${statusLabels.coming[lang]}</b></span>`).join('')}</div>`,
+      tagline: t.addonsIntro
+    })}
+    <div class="shell blocks">
+      ${block('catalog', 0, `${addons.length} ${t.addonsCount}`, `<div class="addon-grid">${addons.map(addon => addonCard(addon, lang)).join('')}</div>`)}
+      ${block('coming', 1, t.comingTitle, `<div class="addon-grid">${comingAddons.map(addon => addonCard(addon, lang, true)).join('')}</div>`)}
+      ${block('install', 2, t.install, `<div class="guide-grid">
           <article class="guide"><h3>${t.curseforge}</h3>${steps(addonInstall.curseforge(lang === 'fr' ? 'le nom de l’addon' : 'the addon’s name'), lang)}</article>
           <article class="guide"><h3>${t.manual}</h3>${steps(addonInstall.manual, lang)}</article>
-        </div>
-      </section>
+        </div>`)}
     </div>
   </main>`;
   return layout(lang, '/addons/', { title: t.addonsTitle, description: t.addonsIntro, body });

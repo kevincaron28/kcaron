@@ -27,7 +27,7 @@ Also served:
 
 ## Where things are
 
-- `site/products.mjs`: each product's text, screenshots, features, install steps and guides (EN and FR).
+- `site/products.mjs`: each product's text, screenshots, features, install steps and guides (EN and FR). Addons not on CurseForge yet go in `comingAddons`: they show a Coming soon badge and no download link.
 - `site/content.mjs`: site wording and the privacy policies. `site/pages.mjs`: the page templates.
 - `site/headers.mjs`: security headers (CSP, HSTS and others) for the site and for the web app.
 - `public/`: static files copied as they are: styles (`portfolio.css`), the self-hosted Inter font, screenshots in `public/assets/products/` (real captures, saved as WebP) and `consent.js`.
