@@ -40,11 +40,13 @@ function layout(lang, path, { title, description, theme = '', body, consent = tr
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:url" content="${origin}${url}">
   <meta property="og:locale" content="${t.locale}">
-  <meta property="og:image" content="${origin}/assets/social.png">
+  <meta property="og:image" content="${origin}/assets/${lang === 'fr' ? 'social-fr.png' : 'social.png'}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escape(t.socialAlt)}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/portfolio.css">
 </head>

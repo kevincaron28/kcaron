@@ -31,6 +31,7 @@ Also served:
 - `site/content.mjs`: site wording and the privacy policies. `site/pages.mjs`: the page templates.
 - `site/headers.mjs`: security headers (CSP, HSTS and others) for the site and for the web app.
 - `public/`: static files copied as they are: styles (`portfolio.css`), the self-hosted Inter font, screenshots in `public/assets/products/` (real captures, saved as WebP) and `consent.js`.
+- Social previews: `public/assets/social.png` (English) and `social-fr.png` (French), 1200 × 630, in the site's paper, ink and vermilion. The favicon and `apple-touch-icon.png` are the KC mark. The Lantern Deck icon was drawn for this site; the Pied Marin icon is the team's crest from piedmarinfishing.com.
 - `public/consent.js`: the ad consent banner. Google's AdSense script loads only after **Accept**; nothing loads before a choice or after **Decline**. "Cookie choices" in the footer reopens it. The privacy pages carry no ads and no scripts.
 
 ## Build and test
