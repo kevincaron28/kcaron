@@ -26,7 +26,7 @@
     if (choice === "accept") loadAds();
   }
   var css = document.createElement("style");
-  css.textContent = ".gc-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;padding:16px;border:1px solid #d4af37;border-radius:10px;background:#15171a;color:#f2efe6;font:15px/1.45 system-ui,sans-serif;box-shadow:0 6px 28px rgba(0,0,0,.5)}.gc-banner p{margin:0 0 12px}.gc-banner a{color:#e8c766}.gc-row{display:flex;gap:10px;flex-wrap:wrap}.gc-btn{flex:1 1 140px;min-height:44px;padding:10px 16px;border:2px solid #d4af37;border-radius:8px;background:#d4af37;color:#15171a;font:inherit;font-weight:700;cursor:pointer}.gc-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}.gc-link{background:none;border:0;padding:4px 0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}";
+  css.textContent = ".gc-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:620px;margin:0 auto;padding:18px 20px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#15171a;color:#efece4;font:15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 18px 44px -12px rgba(0,0,0,.55)}.gc-banner p{margin:0 0 14px}.gc-banner a{color:#ff8a5c;text-underline-offset:3px}.gc-row{display:flex;gap:10px;flex-wrap:wrap}.gc-btn{flex:1 1 140px;min-height:44px;padding:10px 18px;border:1px solid #efece4;border-radius:999px;background:#efece4;color:#15171a;font:inherit;font-weight:600;cursor:pointer}.gc-btn:hover{background:#fff}.gc-btn:focus-visible{outline:3px solid #ff8a5c;outline-offset:2px}.gc-link{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.gc-link:hover{color:CanvasText}";
   document.head.appendChild(css);
   var banner = null;
   function close() { if (banner && banner.parentNode) banner.parentNode.removeChild(banner); banner = null; }
@@ -42,7 +42,7 @@
     banner = document.createElement("div");
     banner.className = "gc-banner"; banner.setAttribute("role", "dialog"); banner.setAttribute("aria-label", T.label);
     var p = document.createElement("p"); p.textContent = T.text + " ";
-    var a = document.createElement("a"); a.href = fr ? "/docs/PRIVACY?lang=fr#publicit%C3%A9-et-t%C3%A9moins" : "/docs/PRIVACY#advertising-and-cookies"; a.textContent = T.more; p.appendChild(a);
+    var a = document.createElement("a"); a.href = fr ? "/fr/privacy/#publicit%C3%A9-et-t%C3%A9moins" : "/privacy/#advertising-and-cookies"; a.textContent = T.more; p.appendChild(a);
     var row = document.createElement("div"); row.className = "gc-row";
     [["accept", T.accept], ["decline", T.decline]].forEach(function (pair) {
       var b = document.createElement("button"); b.type = "button"; b.className = "gc-btn"; b.textContent = pair[1];
@@ -55,7 +55,7 @@
   function footerLink() {
     var b = document.createElement("button"); b.type = "button"; b.className = "gc-link"; b.textContent = T.change;
     b.addEventListener("click", show);
-    var host = document.querySelector("footer") || document.body;
+    var host = document.querySelector(".footer-brand") || document.querySelector("footer") || document.body;
     var wrap = document.createElement("p"); wrap.appendChild(b); host.appendChild(wrap);
   }
   function start() {

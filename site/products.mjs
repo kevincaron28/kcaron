@@ -231,7 +231,7 @@ export const products = [
     more: b('Prefer not to use Google Play? The <a href="https://github.com/kevincaron28/Trading-Wow/releases/latest/download/goldline.apk">APK is on GitHub</a>. Privacy: <a href="/goldline/privacy/">Goblin Ledger privacy policy</a>. Goblin Ledger is an independent fan project, not affiliated with Blizzard Entertainment.', 'Vous préférez éviter Google Play? L’<a href="https://github.com/kevincaron28/Trading-Wow/releases/latest/download/goldline.apk">APK est sur GitHub</a>. Confidentialité : <a href="/fr/goldline/privacy/">politique de confidentialité de Goblin Ledger</a>. Goblin Ledger est un projet de fan indépendant, sans affiliation avec Blizzard Entertainment.')
   },
   {
-    slug: 'lantern-deck', name: 'Lantern Deck', theme: 'lantern',
+    slug: 'lantern-deck', name: 'Lantern Deck', theme: 'lantern', icon: 'lantern-deck/icon.webp',
     category: b('Windows app for streamers', 'Application Windows pour streamers'),
     tagline: b('Control TikTok LIVE Studio from your phone or tablet: switch scenes, mute audio and see what’s live at a glance.', 'Contrôlez TikTok LIVE Studio depuis votre téléphone ou votre tablette : changez de scène, coupez le son et voyez ce qui est actif d’un coup d’œil.'),
     summary: b('Lantern Deck is a free, open-source control deck for TikTok LIVE Studio on Windows. It talks to LIVE Studio directly, so buttons light up on the real scene and mute state. No account, no subscription, no telemetry.', 'Lantern Deck est un panneau de contrôle gratuit et libre pour TikTok LIVE Studio sur Windows. Il parle directement à LIVE Studio : les boutons s’allument selon la vraie scène et le vrai état du son. Aucun compte, aucun abonnement, aucune télémétrie.'),
@@ -274,7 +274,7 @@ export const products = [
     more: b('The phone link is plain HTTP on your home network: never forward its port to the internet. Lantern Deck is independent and not affiliated with TikTok.', 'Le lien du téléphone est en HTTP simple sur votre réseau : ne redirigez jamais son port vers Internet. Lantern Deck est indépendant et n’est pas affilié à TikTok.')
   },
   {
-    slug: 'pied-marin', name: 'Pied Marin Fishing', theme: 'fishing',
+    slug: 'pied-marin', name: 'Pied Marin Fishing', theme: 'fishing', icon: 'pied-marin/icon.webp',
     category: b('Community website', 'Site communautaire'),
     tagline: b('A bilingual home for our Québec fishing team, with a tournament guide, our best catches and a log of our days on the water.', 'Le site bilingue de notre équipe de pêche québécoise, avec un guide des tournois, nos plus belles prises et un journal de nos sorties sur l’eau.'),
     summary: b('Pied Marin Fishing is a crew from Québec that fishes pike, bass and walleye. I built the team’s website, including a directory of fishing tournaments across the province that any angler can use.', 'Pied Marin Fishing est une équipe du Québec qui pêche le brochet, l’achigan et le doré. J’ai bâti le site de l’équipe, avec un répertoire des tournois de pêche de la province que tout pêcheur peut utiliser.'),

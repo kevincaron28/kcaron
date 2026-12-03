@@ -36,6 +36,23 @@ test('all published pages resolve assets, links, section anchors and their trans
   }
 });
 
+test('every page has the social preview in its language and the touch icon, and the home index shows every product icon', async () => {
+  for (const [path, lang] of routes) {
+    const html = await page(path);
+    const image = lang === 'fr-CA' ? 'social-fr.png' : 'social.png';
+    assert.ok(html.includes(`<meta property="og:image" content="https://kcaron.top/assets/${image}">`), path);
+    assert.match(html, /<meta property="og:image:alt" content="[^"]+">/);
+    assert.ok(html.includes('<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">'));
+  }
+  for (const file of ['social.png', 'social-fr.png', 'favicon.png', 'apple-touch-icon.png']) await access(new URL(`assets/${file}`, dist));
+  // The home index shows each product's own icon (Lantern Deck and Pied Marin used to show a letter).
+  for (const home of ['/', '/fr/']) {
+    const rows = (await page(home)).match(/<a class="index-row[\s\S]*?<\/a>/g) ?? [];
+    assert.equal(rows.length, 6);
+    for (const row of rows) assert.match(row, /<img src="\/assets\//, row.slice(0, 80));
+  }
+});
+
 test('legacy URLs and www redirect to their canonical page', async () => {
   const cases = [
     ['https://kcaron.top/?lang=fr&ref=discord', 'https://kcaron.top/fr/?ref=discord'],
@@ -79,9 +96,9 @@ test('consent script loads Google only after Accept, never before a choice or af
     runInNewContext(consent, { document, window });
     assert.equal(nodes.filter(node => node.tag === 'script').length, 0);
     const learn = new URL(nodes.find(node => node.tag === 'a').href, 'https://kcaron.top');
-    const privacy = await worker.fetch(new Request(learn), {});
-    const destination = new URL(privacy.headers.get('location'));
-    assert.ok((await page(destination.pathname)).includes(`id="${decodeURIComponent(learn.hash.slice(1))}"`));
+    // "Learn more" goes straight to the privacy page in the banner's language, at the advertising section.
+    assert.equal(learn.pathname, lang === 'fr' ? '/fr/privacy/' : '/privacy/');
+    assert.ok((await page(learn.pathname)).includes(`id="${decodeURIComponent(learn.hash.slice(1))}"`));
     nodes.find(node => node.tag === 'button' && node.textContent === button).click();
     const scripts = nodes.filter(node => node.tag === 'script');
     if (!loads) {
