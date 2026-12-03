@@ -31,6 +31,8 @@ test('all published pages resolve assets, links, section anchors and their trans
   for (const lang of ['en', 'fr']) {
     const html = await page(lang === 'fr' ? '/fr/addons/' : '/addons/');
     assert.equal((html.match(/https:\/\/www\.curseforge\.com\/wow\/addons\//g) ?? []).length, 10);
+    // Guilded Duels is listed as coming, with no download link yet.
+    assert.match(html, /id="guilded-duels"[\s\S]*?badge-coming/);
   }
 });
 
@@ -138,7 +140,7 @@ test('every product has its own page in both languages, with real screenshots an
     for (const path of [`/${slug}/`, `/fr/${slug}/`]) {
       const html = await page(path);
       assert.ok(html.includes('id="features"') && html.includes('id="guides"'), path);
-      if (slug !== 'lantern-deck') assert.match(html, /<img src="\/assets\/products\/[^"]+\.webp"/, path);
+      assert.match(html, /<img src="\/assets\/products\/[^"]+\.webp"/, path);
     }
   }
   const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');

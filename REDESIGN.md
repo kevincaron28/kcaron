@@ -55,3 +55,15 @@ Design: a light, neutral site (dark when the system is dark) with Inter. Each pr
 Screenshots are real: the Guilded Play and Microsoft Store listings and in-game captures from the Guilded repo, and fresh captures of the Cardstead web app, the Goblin Ledger web app and piedmarinfishing.com in both languages. Lantern Deck has no screenshots yet, so its page shows none rather than a drawing of the UI.
 
 Unchanged: `/privacy/`, `/goldline/privacy/` (linked from Google Play) and their French pages, ads.txt, consent and AdSense tags, `/owner`, `/support/` and the Search Console file. The sitemap is now generated from `worker/routes.mjs`.
+
+## December 2026: new look
+
+Same pages and URLs, new design.
+
+- Type: a serif for headlines (Iowan Old Style or Palatino, from the system, so nothing new to download), Inter for reading and a monospace for labels and step numbers. Paper and ink colours, with vermilion as the site colour.
+- Home: the intro sits next to an index of every product with a status dot for each platform. Each app then gets a wide panel in its own colours, with its platforms and their status. Lantern Deck, Pied Marin and the addons follow as tiles.
+- Product pages open on a dark band in the product's colours. The sections are numbered, with the heading in a left column on wide screens.
+- Guilded Duels is listed on the addons page and the home page as Coming soon, with no download link until its CurseForge page exists.
+- Lantern Deck now has real screenshots: the phone deck, the control center and the button editor, captured from v3.0.0 running against its own test version of LIVE Studio, in English and French.
+- Fresh captures of Goblin Ledger (Market, Watchlist, Chart, Explore), Cardstead (Prices, Sets, Drops) and piedmarinfishing.com.
+- The bio no longer says the projects are free of tracking: the Android apps show Google ads.
