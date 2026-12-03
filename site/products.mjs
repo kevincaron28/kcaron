@@ -116,8 +116,8 @@ export const products = [
   {
     slug: 'cardstead', name: 'Cardstead', theme: 'cardstead', icon: 'cardstead/icon.webp',
     category: b('Pokémon TCG prices for Canada', 'Prix Pokémon TCG pour le Canada'),
-    tagline: b('Price checks in Canadian dollars and drop alerts for Pokémon TCG collectors in Canada.', 'Des prix en dollars canadiens et des alertes d’arrivage pour les collectionneurs Pokémon TCG au Canada.'),
-    summary: b('Cardstead shows what cards and sealed products are worth in CA$, with where the price comes from, how recent it is and how sure it is. It also tracks drops and restocks at Canadian shops, your watchlist and your set checklists. No account needed, no ads.', 'Cardstead montre ce que valent les cartes et les produits scellés en $ CA, avec la source du prix, sa date et son niveau de confiance. Il suit aussi les arrivages dans les boutiques canadiennes, votre liste de suivi et vos listes d’extensions. Aucun compte requis, aucune pub.'),
+    tagline: b('Price checks in Canadian dollars, plus drop alerts in beta, for Pokémon TCG collectors in Canada.', 'Des prix en dollars canadiens, et des alertes d’arrivage en bêta, pour les collectionneurs Pokémon TCG au Canada.'),
+    summary: b('Cardstead shows what cards and sealed products are worth in CA$, with where the price comes from, how recent it is and how sure it is. It also keeps your watchlist and set checklists, and follows drops and restocks at Canadian shops (Drops is in beta, so it can miss a restock). No account needed. The web app has no ads; the Android app shows one banner ad on the Prices and Sets screens.', 'Cardstead montre ce que valent les cartes et les produits scellés en $ CA, avec la source du prix, sa date et son niveau de confiance. Il garde aussi votre liste de suivi et vos listes d’extensions, et suit les arrivages dans les boutiques canadiennes (Arrivages est en bêta : un arrivage peut lui échapper). Aucun compte requis. L’application Web n’a aucune publicité; l’application Android affiche une bannière publicitaire sur les écrans Prix et Extensions.'),
     statuses: [['live', b('Web app', 'Application Web')], ['testing', b('Android app', 'Application Android')]],
     links: [
       { href: 'https://pokeflip-studio.vercel.app/', label: b('Open Cardstead', 'Ouvrir Cardstead'), primary: true },
@@ -136,7 +136,7 @@ export const products = [
       [b('eBay.ca asking prices', 'Prix demandés sur eBay.ca'), b('The typical price of listings that ship to Canada, with a link to the cheapest. Asking prices, clearly labelled, never called sales.', 'Le prix typique des annonces livrées au Canada, avec un lien vers la moins chère. Des prix demandés, bien indiqués, jamais présentés comme des ventes.')],
       [b('Watchlist', 'Liste de suivi'), b('Pick the printing, condition or grade, then a target price or an “under value” level.', 'Choisissez l’impression, l’état ou la note, puis un prix cible ou un seuil « sous la valeur ».')],
       [b('Set checklists', 'Listes d’extensions'), b('Value owned, value missing, cost to complete, Master set mode, and whether a booster pack is worth opening.', 'Valeur possédée, valeur manquante, coût pour compléter, mode Master set, et si un booster vaut la peine d’être ouvert.')],
-      [b('Drops in Canada', 'Arrivages au Canada'), b('Coming drops, recent restocks at Canadian shops and optional drop and price alerts.', 'Prochaines sorties, arrivages récents dans les boutiques canadiennes et alertes facultatives d’arrivage et de prix.')]
+      [b('Drops in Canada (beta)', 'Arrivages au Canada (bêta)'), b('Beta: coming drops, recent restocks at Canadian shops and optional drop and price alerts. Shop checks can lag or miss a restock.', 'Bêta : prochaines sorties, arrivages récents dans les boutiques canadiennes et alertes facultatives d’arrivage et de prix. La vérification des boutiques peut avoir du retard ou manquer un arrivage.')]
     ],
     install: [
       { title: b('On the web (any phone or computer)', 'Sur le Web (téléphone ou ordinateur)'), status: 'live', steps: [
@@ -161,7 +161,7 @@ export const products = [
         b('Pick the exact card and printing, with a grade and the price you paid if you like.', 'Choisissez la carte et l’impression exactes, avec une note et le prix payé si vous voulez.'),
         b('Set a target price or a “% under value” level. Cardstead checks once a day while it’s open.', 'Fixez un prix cible ou un seuil « % sous la valeur ». Cardstead vérifie une fois par jour quand il est ouvert.')
       ] },
-      { title: b('Follow drops and get alerts', 'Suivre les arrivages et recevoir des alertes'), steps: [
+      { title: b('Follow drops and get alerts (beta)', 'Suivre les arrivages et recevoir des alertes (bêta)'), steps: [
         b('Open <strong>Drops</strong> for coming drops and the last 7 days of restocks at Canadian shops.', 'Ouvrez <strong>Arrivages</strong> pour les prochaines sorties et les arrivages des 7 derniers jours en boutique.'),
         b('Watch a product with a maximum price, your province and the stores you want.', 'Suivez un produit avec un prix maximum, votre province et les boutiques voulues.'),
         b('For alerts, go to <strong>Settings</strong>, <strong>Sign in</strong> with your email (no password), then turn on <strong>Drop alerts on this device</strong>.', 'Pour les alertes, allez dans <strong>Réglages</strong>, <strong>Se connecter</strong> avec votre courriel (sans mot de passe), puis activez <strong>Alertes d’arrivage sur cet appareil</strong>.')

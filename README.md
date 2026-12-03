@@ -1,18 +1,57 @@
 # K Caron Projects
 
-Independent portfolio for [kcaron.top](https://kcaron.top/). English lives at `/` and Québec French at `/fr/`. Both homepages and addon catalogs are generated from the same templates and project data.
+Source of [kcaron.top](https://kcaron.top/), Kevin Caron's portfolio: the apps, websites and World of Warcraft addons he builds in Québec. English lives at `/` and Québec French at `/fr/`; every page is generated in both languages from the same templates and product data.
 
-`npm run build` renders the site to `dist/`. Serve that directory at the web root for a public preview. Use Node 24 and `npm test` to check the generated site and Worker routing.
+## Pages
 
-Each product has its own page (EN and FR) with screenshots, features, install steps and usage guides. Edit products in `site/products.mjs`, site wording and privacy text in `site/content.mjs`, and the page list in `worker/routes.mjs` (the build, sitemap and `?lang=` redirects all read it). Styles are in `public/portfolio.css`. Screenshots in `public/assets/products/` are real captures from the apps, their store listings and the live websites, saved as WebP.
+Listed in `worker/routes.mjs`, which the build, the sitemap and the Worker's `?lang=` redirects all read. Each one also exists under `/fr/`.
 
-The Goblin Ledger web app is served at `/goblin-ledger/app/` from the build in `vendor/goblin-ledger/` (see `vendor/README.md` to update it). It gets its own Content-Security-Policy, without ads.
+| Path | Page |
+| --- | --- |
+| `/` | Home: featured products (Guilded, Cardstead, Goblin Ledger) and the smaller projects |
+| `/guilded/` | Guilded: the WoW Forever guild suite (addon, Discord bot, companion and phone app) |
+| `/cardstead/` | Cardstead: Pokémon TCG prices in CA$ and drops (beta), web app and Android app |
+| `/goblin-ledger/` | Goblin Ledger: WoW Forever auction house prices, web and Android |
+| `/goblin-ledger/testers/` | How to join the Goblin Ledger Android test |
+| `/lantern-deck/`, `/pied-marin/` | Lantern Deck (Windows app for streamers) and Pied Marin Fishing (community website) |
+| `/addons/` | The WoW addon catalog, with CurseForge links |
+| `/privacy/` | Site privacy policy, including advertising and cookies |
+| `/goldline/privacy/` | Goblin Ledger privacy policy (the address on its Play listing) |
 
-## Cloudflare Pages preview and cutover
+Also served:
 
-1. Create the Pages project `kcaron` in the existing Cloudflare account, with GitHub repo `kevincaron28/kcaron`, production branch `main`, build command `npm run build`, output `dist`, and Node 24. For Direct Upload, run `npm test` and `npx wrangler pages deploy dist --project-name=kcaron --branch=main` after creating the Pages project. The build emits the advanced-mode Pages Function under `dist/_worker.js/`.
-2. Use the existing `OWNER_RESOURCES` KV binding and configure the Pages project's `OWNER_ACCESS_ISSUER`, `OWNER_ACCESS_AUD` and `OWNER_EMAIL` from the current owner setup. Keep the Cloudflare Access application protecting both `/owner` and `/owner/*` on the apex host. Private bytes stay in KV. Preview hosts reject owner requests.
-3. Verify the `pages.dev` deployment for both languages, ads.txt, consent, privacy, support redirect, robots and sitemap. Kevin handles the custom-domain transfer of `kcaron.top` and `www.kcaron.top` and Search Console. On the live domain, also verify both languages, `?lang=fr`, the `www` redirect, verification and a signed-in owner download. In a signed-out session, confirm the owner index and direct download are blocked.
-4. Leave `guilded.kcaron.top`, `bot.kcaron.top`, `dl.kcaron.top` and the Search Console DNS TXT record in place. Remove the old creator build and route wiring from Guilded only after both deployments pass. To roll back, reassign the two creator hostnames to the existing Guilded Worker.
+- `/goblin-ledger/app/`: the Goblin Ledger web app, one build for both languages. It is a copied build in `vendor/goblin-ledger/` (see `vendor/README.md` to update it) and gets its own Content-Security-Policy, without ads.
+- `ads.txt` and `app-ads.txt` (identical; AdMob reads `app-ads.txt` for the Android apps), `robots.txt`, `sitemap.xml`, `404.html` and the Search Console verification file.
+- Redirects in `worker/index.mjs`: `?lang=en|fr` to the right page, `www` to the apex, `/creator/` (the old site) to `/`, `/docs/PRIVACY` to `/privacy/`, `/support` to Ko-fi.
+- `/owner` and `/owner/*`: owner-only downloads behind Cloudflare Access, with the files in the `OWNER_RESOURCES` KV namespace (`worker/private-resources.mjs`, `worker/owner-manifest.mjs`). Requests without a valid Access token are refused before storage or static files are read.
 
-Google requires a certified CMP for personalised AdSense in the EEA, UK and Switzerland. Confirm regional ad settings in AdSense before enabling Auto ads.
+## Where things are
+
+- `site/products.mjs`: each product's text, screenshots, features, install steps and guides (EN and FR).
+- `site/content.mjs`: site wording and the privacy policies. `site/pages.mjs`: the page templates.
+- `site/headers.mjs`: security headers (CSP, HSTS and others) for the site and for the web app.
+- `public/`: static files copied as they are: styles (`portfolio.css`), the self-hosted Inter font, screenshots in `public/assets/products/` (real captures, saved as WebP) and `consent.js`.
+- `public/consent.js`: the ad consent banner. Google's AdSense script loads only after **Accept**; nothing loads before a choice or after **Decline**. "Cookie choices" in the footer reopens it. The privacy pages carry no ads and no scripts.
+
+## Build and test
+
+Use Node 24 (`.node-version`). There are no dependencies to install.
+
+```sh
+npm run build   # renders every page into dist/, copies public/ and the web app, writes dist/_worker.js/ and sitemap.xml
+npm test        # builds, then runs test/portfolio.test.mjs against dist/ and the Worker
+```
+
+GitHub Actions runs `npm test` on every pull request (`.github/workflows/test.yml`). To preview, serve `dist/` at the web root; the redirects and headers need the Worker (`npx wrangler pages dev dist`).
+
+## Deploy
+
+The site is a Cloudflare Pages project, `kcaron` (`wrangler.jsonc`), with an advanced-mode Pages Function: the build emits it to `dist/_worker.js/`, and it applies the redirects, the owner gate and the security headers. Cloudflare builds `main` with `npm run build` (output `dist`, Node 24), so merging a pull request into `main` deploys kcaron.top. `main` is protected: changes go through a pull request.
+
+The Pages project needs the `OWNER_RESOURCES` KV binding and the `OWNER_ACCESS_ISSUER`, `OWNER_ACCESS_AUD` and `OWNER_EMAIL` variables, and the Cloudflare Access application must protect both `/owner` and `/owner/*`. Preview hosts reject owner requests.
+
+`guilded.kcaron.top`, `bot.kcaron.top`, `dl.kcaron.top` and `data.kcaron.top` are separate services and are not part of this repo.
+
+## Advertising
+
+AdSense publisher `pub-6948243189424271`. Google requires a certified CMP for personalised AdSense in the EEA, the UK and Switzerland; check the regional settings in AdSense before turning on Auto ads.

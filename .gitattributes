@@ -1,2 +1,4 @@
 /public/consent.js -text
-/public/ads.txt -text
+# ads.txt and app-ads.txt must be byte-identical and LF on every checkout (Windows included).
+/public/ads.txt text eol=lf
+/public/app-ads.txt text eol=lf

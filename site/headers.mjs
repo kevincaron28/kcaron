@@ -11,6 +11,7 @@ export function publicHeaders(consent) {
   return {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
     'Content-Security-Policy': `default-src 'none'; script-src 'self' ${scripts}; style-src 'self' 'sha256-${hash}'; frame-src ${frames}; connect-src ${connections}; font-src 'self'; img-src 'self' https:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`
   };
 }
@@ -21,6 +22,7 @@ export function appHeaders() {
   return {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
     'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://data.kcaron.top https://raw.githubusercontent.com https://github.com; img-src 'self' data: blob: https://render.worldofwarcraft.com; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
   };
 }
