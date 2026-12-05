@@ -3,7 +3,8 @@ import { access, readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import test from 'node:test';
 import worker from '../dist/_worker.js/index.js';
-import { french, pages } from '../worker/routes.mjs';
+import { articles } from '../site/articles.mjs';
+import { adFreePages, articleSlugs, french, noindexPages, pages } from '../worker/routes.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const routes = pages.flatMap(path => [[path, 'en-CA', french(path)], [french(path), 'fr-CA', path]]);
@@ -16,7 +17,7 @@ test('all published pages resolve assets, links, section anchors and their trans
     assert.ok(html.includes(`rel="canonical" href="https://kcaron.top${path}"`));
     assert.ok(html.includes(`href="https://kcaron.top${alternate}"`));
     assert.doesNotMatch(html, /\{\{GUILDED_VERSION\}\}|guilded\.kcaron\.top|googlesyndication\.com/);
-    if (path.endsWith('/privacy/')) assert.doesNotMatch(html, /<script/);
+    if (adFreePages.has(path.replace(/^\/fr\//, '/'))) assert.doesNotMatch(html, /<script/, path);
     else assert.ok(html.includes('<script src="/consent.js" defer></script>'));
 
     for (const [, value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -161,7 +162,55 @@ test('every product has its own page in both languages, with real screenshots an
     }
   }
   const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
-  for (const [path] of routes) assert.ok(sitemap.includes(`<loc>https://kcaron.top${path}</loc>`), path);
+  for (const [path] of routes) {
+    const listed = sitemap.includes(`<loc>https://kcaron.top${path}</loc>`);
+    assert.equal(listed, !noindexPages.has(path.replace(/^\/fr\//, '/')), path);
+  }
+  assert.ok(!sitemap.includes('/goblin-ledger/app/'));
+});
+
+test('thin pages are noindex, the web app is noindex, and ads load only on pages with substantial text', async () => {
+  for (const [path] of routes) {
+    const html = await page(path);
+    const english = path.replace(/^\/fr\//, '/');
+    assert.equal(html.includes('<meta name="robots" content="noindex,follow">'), noindexPages.has(english), path);
+    const words = html.match(/<main[\s\S]*<\/main>/)[0].replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    // The ad script (loaded by consent.js) belongs only on pages with several hundred words of text.
+    if (!adFreePages.has(english)) assert.ok(words >= 350, `${path} has ${words} words`);
+    if (english.startsWith('/articles/') && english !== '/articles/') assert.ok(words >= 550, `${path} has ${words} words`);
+    assert.match(html, /<meta name="google-adsense-account" content="ca-pub-6948243189424271">/);
+    for (const link of ['/about/', '/contact/', '/privacy/']) assert.ok(html.includes(`href="${path.startsWith('/fr/') ? '/fr' : ''}${link}"`), `${path} links ${link}`);
+  }
+  const env = { ASSETS: { fetch: () => new Response('asset') } };
+  const app = await worker.fetch(new Request('https://kcaron.top/goblin-ledger/app/'), env);
+  assert.equal(app.headers.get('X-Robots-Tag'), 'noindex');
+});
+
+test('every article exists in both languages, matches the route list and links a real product', async () => {
+  assert.deepEqual(articles.map(item => item.slug), articleSlugs);
+  const slugs = new Set(['guilded', 'cardstead', 'goblin-ledger', 'lantern-deck', 'pied-marin']);
+  for (const item of articles) {
+    assert.ok(slugs.has(item.related), item.slug);
+    for (const lang of ['en', 'fr']) assert.ok(item[lang].title && item[lang].intro && item[lang].sections.length >= 5, `${item.slug} ${lang}`);
+  }
+});
+
+test('privacy, robots and ads.txt satisfy the AdSense publisher requirements', async () => {
+  for (const path of ['/privacy/', '/fr/privacy/']) {
+    const html = await page(path);
+    assert.match(html, /cookies|témoins/i);
+    assert.match(html, /Google AdSense/);
+    assert.ok(html.includes('https://adssettings.google.com'), path);
+    assert.ok(html.includes('https://www.aboutads.info'), path);
+  }
+  const robots = await readFile(new URL('robots.txt', dist), 'utf8');
+  assert.match(robots, /User-agent: Mediapartners-Google\s+Allow: \//);
+  assert.match(robots, /Sitemap: https:\/\/kcaron\.top\/sitemap\.xml/);
+  assert.doesNotMatch(robots, /Disallow: \/\s*$/m);
+  const env = { ASSETS: { fetch: () => new Response('google.com, pub-6948243189424271, DIRECT, f08c47fec0942fa0') } };
+  const ads = await worker.fetch(new Request('https://kcaron.top/ads.txt'), env);
+  assert.equal(ads.status, 200);
+  assert.match(await ads.text(), /pub-6948243189424271, DIRECT, f08c47fec0942fa0/);
 });
 
 test('the Goblin Ledger tester page gives the three steps and links the web app', async () => {

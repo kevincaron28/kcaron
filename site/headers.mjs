@@ -20,6 +20,7 @@ export function publicHeaders(consent) {
 // sets styles from script (chart library). It carries no ads, so Google is not allowed here.
 export function appHeaders() {
   return {
+    'X-Robots-Tag': 'noindex',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
