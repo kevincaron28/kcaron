@@ -15,6 +15,8 @@ Listed in `worker/routes.mjs`, which the build, the sitemap and the Worker's `?l
 | `/goblin-ledger/testers/` | How to join the Goblin Ledger Android test |
 | `/lantern-deck/`, `/pied-marin/` | Lantern Deck (Windows app for streamers) and Pied Marin Fishing (community website) |
 | `/addons/` | The WoW addon catalog, with CurseForge links |
+| `/about/`, `/contact/` | About Kevin Caron and how to reach him (no ads) |
+| `/articles/`, `/articles/<slug>/` | Six general guides (text in `site/articles.mjs`, slugs in `worker/routes.mjs`) |
 | `/privacy/` | Site privacy policy, including advertising and cookies |
 | `/goldline/privacy/` | Goblin Ledger privacy policy (the address on its Play listing) |
 

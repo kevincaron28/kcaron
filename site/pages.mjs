@@ -1,6 +1,7 @@
 import { copy, github, origin } from './content.mjs';
 import { addonInstall, addons, comingAddons, discord, goblinTesterSteps, products, statusLabels } from './products.mjs';
-import { french, goblinLedgerApp } from '../worker/routes.mjs';
+import { adFreePages, french, goblinLedgerApp, noindexPages } from '../worker/routes.mjs';
+import { articles } from './articles.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -14,7 +15,7 @@ const button = (href, label, outline = false) =>
 const productBySlug = slug => products.find(product => product.slug === slug);
 const nav = ['guilded', 'cardstead', 'goblin-ledger'];
 
-function layout(lang, path, { title, description, theme = '', body, consent = true }) {
+function layout(lang, path, { title, description, theme = '', body, consent = !adFreePages.has(path) }) {
   const t = copy[lang];
   const url = at(lang, path);
   const fullTitle = path === '/' ? t.title : `${title} — Kevin Caron`;
@@ -30,7 +31,7 @@ function layout(lang, path, { title, description, theme = '', body, consent = tr
   <meta name="google-adsense-account" content="ca-pub-6948243189424271">
   <title>${escape(fullTitle)}</title>
   <meta name="description" content="${escape(description)}">
-  <link rel="canonical" href="${origin}${url}">
+  ${noindexPages.has(path) ? '<meta name="robots" content="noindex,follow">\n  ' : ''}<link rel="canonical" href="${origin}${url}">
   <link rel="alternate" hreflang="en-CA" href="${origin}${path}">
   <link rel="alternate" hreflang="fr-CA" href="${origin}${french(path)}">
   <link rel="alternate" hreflang="x-default" href="${origin}${path}">
@@ -58,7 +59,8 @@ function layout(lang, path, { title, description, theme = '', body, consent = tr
       <nav class="navigation" aria-label="${t.menu}">
         ${nav.map(slug => `<a href="${at(lang, `/${slug}/`)}"${current(slug)}>${productBySlug(slug).name}</a>`).join('\n        ')}
         <a href="${at(lang, '/')}#more">${lang === 'fr' ? 'Autres projets' : 'More'}</a>
-        <a href="${at(lang, '/')}#about">${t.about}</a>
+        <a href="${at(lang, '/articles/')}">${t.articlesNav}</a>
+        <a href="${at(lang, '/about/')}"${path === '/about/' ? ' aria-current="page"' : ''}>${t.about}</a>
       </nav>
       <div class="languages" aria-label="Language / Langue">
         <a href="${path}" lang="en-CA" hreflang="en-CA" aria-label="English"${lang === 'en' ? ' aria-current="page"' : ''}>EN</a>
@@ -71,7 +73,7 @@ function layout(lang, path, { title, description, theme = '', body, consent = tr
     <div class="shell footer-inner">
       <div class="footer-brand"><a class="wordmark" href="${at(lang, '/')}"><span class="mark" aria-hidden="true">KC</span><span>Kevin Caron</span></a><p>${t.footer}</p></div>
       <nav aria-label="${t.products}"><p class="label">${t.products}</p><ul>${footerProducts}<li><a href="${at(lang, '/addons/')}">${t.addonsTitle}</a></li></ul></nav>
-      <nav aria-label="${t.elsewhere}"><p class="label">${t.elsewhere}</p><ul><li><a href="${discord}">Discord</a></li><li><a href="${github}">GitHub</a></li><li><a href="${at(lang, '/privacy/')}">${t.privacy}</a></li></ul></nav>
+      <nav aria-label="${t.elsewhere}"><p class="label">${t.elsewhere}</p><ul><li><a href="${at(lang, '/about/')}">${t.about}</a></li><li><a href="${at(lang, '/contact/')}">${t.contact}</a></li><li><a href="${at(lang, '/articles/')}">${t.articlesNav}</a></li><li><a href="${discord}">Discord</a></li><li><a href="${github}">GitHub</a></li><li><a href="${at(lang, '/privacy/')}">${t.privacy}</a></li></ul></nav>
     </div>
   </footer>
   ${consent ? '<script src="/consent.js" defer></script>' : ''}
@@ -192,14 +194,14 @@ export function renderHome(lang) {
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="shell split">
         <div>${label(2, t.about)}<h2 id="about-title">${t.aboutTitle}</h2></div>
-        <p class="bio">${t.bio}</p>
+        <div><p class="bio">${t.bio}</p><p><a class="text-link" href="${at(lang, '/about/')}">${t.aboutMore} ${arrow}</a></p></div>
       </div>
     </section>
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="shell">
         <div class="contact">
           <div><h2 id="contact-title">${t.contactTitle}</h2><p>${t.contactCopy}</p></div>
-          <div class="actions">${button(discord, t.discordLink)}${button(github, 'GitHub', true)}</div>
+          <div class="actions">${button(discord, t.discordLink)}${button(github, 'GitHub', true)}${button(at(lang, '/contact/'), t.contact, true)}</div>
         </div>
       </div>
     </section>
@@ -333,6 +335,11 @@ export function renderPrivacy(lang) {
       <p>${t.adsChange}</p>
       <p><a class="text-link" href="https://policies.google.com/technologies/partner-sites?hl=${lang}">${t.googlePrivacy} ${external}</a></p>
     </section>
+    ${[['cookies', 'cookiesHeading', 'cookiesAnchor'], ['optOut', 'optOutHeading', 'optOutAnchor'], ['pages', 'pagesHeading', 'pagesAnchor'], ['store', 'storeHeading', 'storeAnchor'], ['host', 'hostHeading', 'hostAnchor'], ['links', 'linksHeading', 'linksAnchor']].map(([body, heading, anchor]) => {
+      const x = t.privacySections;
+      const text = Array.isArray(x[body]) ? x[body].map(paragraph => `<p>${paragraph}</p>`).join('') : `<p>${x[body]}</p>`;
+      return `<section aria-labelledby="${x[anchor]}"><h2 id="${x[anchor]}">${x[heading]}</h2>${text}</section>`;
+    }).join('\n    ')}
     <section aria-labelledby="privacy-contact"><h2 id="privacy-contact">${t.contact}</h2>
       <p>${t.privacyContact} <strong>Kevin Caron</strong>.</p>
       <p><a class="text-link" href="${discord}">${t.discordLink} ${external}</a></p>
@@ -357,8 +364,74 @@ export function renderGoldlinePrivacy(lang) {
   </main>` });
 }
 
+const list = items => `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
+
+export function renderAbout(lang) {
+  const t = copy[lang];
+  const a = t.about_;
+  const productList = products.map(product => `<a class="text-link" href="${at(lang, `/${product.slug}/`)}">${escape(product.name)}</a>: ${a.products[product.slug]}`);
+  return layout(lang, '/about/', { title: t.about, description: a.description, body: `<main id="main" class="shell text-page">
+    <h1>${t.aboutPageTitle}</h1><p>${a.lead}</p>
+    <section aria-labelledby="about-who"><h2 id="about-who">${a.whoHeading}</h2>${a.who.map(text => `<p>${text}</p>`).join('')}</section>
+    <section aria-labelledby="about-make"><h2 id="about-make">${a.makeHeading}</h2><p>${a.makeIntro}</p>${list([...productList, `<a class="text-link" href="${at(lang, '/addons/')}">${t.addonsTitle}</a>: ${a.addons}`])}</section>
+    <section aria-labelledby="about-how"><h2 id="about-how">${a.howHeading}</h2>${a.how.map(text => `<p>${text}</p>`).join('')}</section>
+    <section aria-labelledby="about-money"><h2 id="about-money">${a.moneyHeading}</h2>${a.money.map(text => `<p>${text}</p>`).join('')}</section>
+    <section aria-labelledby="about-guides"><h2 id="about-guides">${a.guidesHeading}</h2><p>${a.guides} <a class="text-link" href="${at(lang, '/articles/')}">${t.articlesTitle} ${arrow}</a></p></section>
+    <section aria-labelledby="about-fan"><h2 id="about-fan">${a.fanHeading}</h2><p>${a.fan}</p></section>
+    <section aria-labelledby="about-reach"><h2 id="about-reach">${t.contact}</h2><p>${a.reach} <a class="text-link" href="${at(lang, '/contact/')}">${t.contact} ${arrow}</a></p></section>
+  </main>` });
+}
+
+export function renderContact(lang) {
+  const t = copy[lang];
+  const c = t.contact_;
+  return layout(lang, '/contact/', { title: t.contact, description: c.description, body: `<main id="main" class="shell text-page">
+    <h1>${t.contactPageTitle}</h1><p>${c.lead}</p>
+    <section aria-labelledby="contact-fastest"><h2 id="contact-fastest">${c.fastHeading}</h2><p>${c.fast}</p>
+      <p><a class="text-link" href="${discord}">${t.discordLink} ${external}</a></p></section>
+    <section aria-labelledby="contact-code"><h2 id="contact-code">${c.codeHeading}</h2><p>${c.code}</p>
+      <p><a class="text-link" href="${github}">GitHub ${external}</a></p></section>
+    <section aria-labelledby="contact-topic"><h2 id="contact-topic">${c.topicHeading}</h2>${list(c.topics)}</section>
+    <section aria-labelledby="contact-privacy"><h2 id="contact-privacy">${c.privacyHeading}</h2><p>${c.privacy} <a class="text-link" href="${at(lang, '/privacy/')}">${t.privacy} ${arrow}</a></p></section>
+    <section aria-labelledby="contact-write"><h2 id="contact-write">${c.writeHeading}</h2><p>${c.write}</p></section>
+  </main>` });
+}
+
+function articleText(item, lang) {
+  return item[lang].sections.map(([heading, blocks]) => `<section><h2>${heading}</h2>${blocks.map(blockItem =>
+    Array.isArray(blockItem) ? list(blockItem[1]) : `<p>${blockItem}</p>`).join('')}</section>`).join('\n    ');
+}
+
+export function renderArticles(lang) {
+  const t = copy[lang];
+  return layout(lang, '/articles/', { title: t.articlesTitle, description: t.articlesDescription, body: `<main id="main" class="shell text-page">
+    <h1>${t.articlesTitle}</h1><p>${t.articlesLead}</p>
+    ${articles.map(item => `<article aria-labelledby="a-${item.slug}"><h2 id="a-${item.slug}"><a class="text-link" href="${at(lang, `/articles/${item.slug}/`)}">${escape(item[lang].title)}</a></h2><p>${escape(item[lang].description)}</p></article>`).join('\n    ')}
+  </main>` });
+}
+
+export function renderArticle(slug, lang) {
+  const t = copy[lang];
+  const item = articles.find(entry => entry.slug === slug);
+  const product = productBySlug(item.related);
+  const others = articles.filter(entry => entry.slug !== slug).slice(0, 3);
+  return layout(lang, `/articles/${slug}/`, { title: item[lang].title, description: item[lang].description, body: `<main id="main" class="shell text-page">
+    <a class="crumb" href="${at(lang, '/articles/')}"><span aria-hidden="true">←</span> ${t.articlesTitle}</a>
+    <h1>${escape(item[lang].title)}</h1><p>${item[lang].intro}</p>
+    ${articleText(item, lang)}
+    <section aria-labelledby="related"><h2 id="related">${t.articleRelated}</h2>
+      <p>${t.articleRelatedText} <a class="text-link" href="${at(lang, `/${product.slug}/`)}">${escape(product.name)} ${arrow}</a></p>
+      ${list(others.map(entry => `<a class="text-link" href="${at(lang, `/articles/${entry.slug}/`)}">${escape(entry[lang].title)}</a>`))}
+    </section>
+  </main>` });
+}
+
 export function renderPage(path, lang) {
   if (path === '/') return renderHome(lang);
+  if (path === '/about/') return renderAbout(lang);
+  if (path === '/contact/') return renderContact(lang);
+  if (path === '/articles/') return renderArticles(lang);
+  if (path.startsWith('/articles/')) return renderArticle(path.split('/')[2], lang);
   if (path === '/addons/') return renderAddons(lang);
   if (path === '/privacy/') return renderPrivacy(lang);
   if (path === '/goldline/privacy/') return renderGoldlinePrivacy(lang);

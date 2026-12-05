@@ -116,3 +116,157 @@ export const copy = {
     googlePrivacy: 'Comment Google utilise les données des sites qui emploient ses services', privacyContact: 'Responsable de la confidentialité :',
   }
 };
+
+// About, Contact, articles and the longer privacy text. Only facts already stated on the product pages.
+Object.assign(copy.en, {
+  articlesNav: 'Guides', articlesTitle: 'Guides and articles', aboutMore: 'More about me', aboutPageTitle: 'About Kevin Caron', contactPageTitle: 'Contact',
+  articlesDescription: 'Plain-language guides on running a World of Warcraft guild, planning raids, reading card and auction house prices, streaming and fishing tournaments.',
+  articlesLead: 'Practical guides from the same topics as my projects: guilds and raids, trading card and auction house prices, live streaming and fishing tournaments. They are general advice, written to be useful on their own.',
+  articleRelated: 'Keep going', articleRelatedText: 'A tool built around this topic:',
+  about_: {
+    description: 'Kevin Caron is an independent developer in Québec who builds apps, websites and World of Warcraft addons for the communities he plays in.',
+    lead: 'I’m Kevin Caron, an independent developer in Québec, Canada. This site is the home of the apps, websites and game addons I build.',
+    whoHeading: 'Who I am',
+    who: [
+      'I build software for groups I’m part of. The projects here usually start with something I want to make easier for a community I play in: running a guild, checking a card price, controlling a stream or finding the next fishing tournament. Guilded, for example, started as an addon for my own guild and grew into a suite with a Discord bot, a Windows companion and a phone app.',
+      'I work on my own, in English and French. Every page on this site, and most of my apps, come in both languages, in Québec French for French readers.'
+    ],
+    makeHeading: 'What I make',
+    makeIntro: 'Each project has its own page with screenshots, features, install steps and how-to guides:',
+    products: {
+      guilded: 'a WoW Forever guild suite: addon, Discord bot, Windows companion and phone app, for raids, loot, dungeons and crafting.',
+      cardstead: 'Pokémon TCG prices in Canadian dollars, watchlists, set checklists and drop alerts (beta), on the web and Android.',
+      'goblin-ledger': 'auction house price charts, watchlists, deals and flips for WoW Forever, on the web and Android.',
+      'lantern-deck': 'a free, open-source Windows app that controls TikTok LIVE Studio from a phone or tablet.',
+      'pied-marin': 'the bilingual website of a Québec fishing team, with a directory of tournaments across the province.'
+    },
+    addons: 'ten free World of Warcraft addons on CurseForge, from fishing journals to raid planning and macros.',
+    howHeading: 'How I work',
+    how: [
+      'I use what I build. The screenshots on the product pages are real captures from the apps, the store listings or the live websites, and the guides describe the steps I follow myself.',
+      'I try to keep things simple for the people who use them: no account where one is not needed, and clear statements about what an app collects. Cardstead and Goblin Ledger need no account, and Lantern Deck has no telemetry. Where an app does something that needs a privacy explanation, it has its own privacy page.'
+    ],
+    moneyHeading: 'How this site is paid for',
+    money: [
+      'Hosting and development cost money. This website can show Google AdSense ads on its longer pages, only after you accept advertising cookies, and the Goblin Ledger and Cardstead Android apps show a small banner ad. Lantern Deck is free and open source. The privacy page explains the choices you have.'
+    ],
+    guidesHeading: 'Guides',
+    guides: 'Alongside the product pages I write general guides on the topics behind them, such as running a guild, reading card prices and preparing for a fishing tournament.',
+    fanHeading: 'Independence and trademarks',
+    fan: 'My World of Warcraft projects are independent fan projects. They are not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc. Other product names belong to their owners.',
+    reach: 'The project Discord is the fastest way to reach me for questions, feedback or bug reports.'
+  },
+  contact_: {
+    description: 'How to reach Kevin Caron about Guilded, Cardstead, Goblin Ledger, Lantern Deck, the WoW addons or this website: the project Discord and GitHub.',
+    lead: 'Questions, feedback, a bug or a request about one of my projects? Here is how to reach me.',
+    fastHeading: 'The fastest way: the project Discord',
+    fast: 'Most questions are answered fastest in the project Discord. You can write in English or in French.',
+    codeHeading: 'Code and issues: GitHub',
+    code: 'My code and public issue trackers are on GitHub. Lantern Deck, for instance, is open source, with its code there.',
+    topicHeading: 'Where to go for what',
+    topics: [
+      'Installing or using an app: start with its page on this site, then ask in the Discord.',
+      'Becoming a Goblin Ledger tester on Android: the Goblin Ledger testers page has the three steps; help is in the Discord.',
+      'A bug in the Goblin Ledger Android app: the app’s “Report a problem or send feedback” option prepares a message you send yourself, by e-mail or as a GitHub issue.',
+      'An addon problem: say which addon, your game version and what you saw on screen.',
+      'Advertising, cookies or your data on this site: see the privacy page, then write to me in the Discord.'
+    ],
+    privacyHeading: 'Privacy requests',
+    privacy: 'For a question about how this site or one of the apps handles information, read the privacy page first. If it does not answer your question, write to me in the Discord.',
+    writeHeading: 'When you write',
+    write: 'Tell me which project and which device or game version you use, and what you expected to happen. A screenshot helps. Please do not send passwords or payment details to anyone, including me.'
+  },
+  privacySections: {
+    storeHeading: 'What this site stores', storeAnchor: 'what-this-site-stores',
+    store: 'The site has no accounts and no analytics of its own. The only thing it saves in your browser is your advertising choice (Accept or Decline), in local storage, so that it does not ask you again. Clearing this site’s data in your browser removes it.',
+    cookiesHeading: 'Cookies and Google AdSense', cookiesAnchor: 'cookies-and-google-adsense',
+    cookies: [
+      'Google, as a third-party vendor, uses cookies to serve ads on this site. Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and to other sites on the internet. Google AdSense loads only on pages that carry advertising, and only after you choose Accept.',
+      'If you choose Decline, or make no choice, no ad and no Google script is loaded from this site, and Google sets no cookies through it.'
+    ],
+    optOutHeading: 'How to opt out of personalised ads', optOutAnchor: 'opt-out',
+    optOut: 'You can turn off personalised advertising from Google at <a class="text-link" href="https://adssettings.google.com">adssettings.google.com</a>. You can also opt out of other companies’ personalised ads at <a class="text-link" href="https://www.aboutads.info">aboutads.info</a>. You can change your choice on this site at any time with Cookie choices in the footer of a page that carries advertising.',
+    pagesHeading: 'Where ads can appear', pagesAnchor: 'where-ads-appear',
+    pages: 'Ads can appear on the longer guide and product pages. They do not appear on this page, the About and Contact pages, the Goblin Ledger web app or the Goblin Ledger privacy page. The Goblin Ledger and Cardstead Android apps use Google AdMob, described in their own privacy policies.',
+    hostHeading: 'Hosting and server logs', hostAnchor: 'hosting',
+    host: 'The site is hosted by Cloudflare. Like any web host, it processes request information such as your IP address and browser type to deliver pages and protect the site.',
+    linksHeading: 'Links to other sites', linksAnchor: 'other-sites',
+    links: 'Pages link to services such as CurseForge, GitHub, Discord and Google Play. They have their own privacy policies, which apply once you leave this site.'
+  }
+});
+Object.assign(copy.fr, {
+  articlesNav: 'Guides', articlesTitle: 'Guides et articles', aboutMore: 'En savoir plus sur moi', aboutPageTitle: 'À propos de Kevin Caron', contactPageTitle: 'Contact',
+  articlesDescription: 'Des guides en langage clair sur la gestion d’une guilde World of Warcraft, la planification de raids, les prix des cartes et de l’hôtel des ventes, la diffusion en direct et les tournois de pêche.',
+  articlesLead: 'Des guides pratiques sur les sujets de mes projets : guildes et raids, prix des cartes à collectionner et de l’hôtel des ventes, diffusion en direct et tournois de pêche. Ce sont des conseils généraux, écrits pour être utiles par eux-mêmes.',
+  articleRelated: 'Pour aller plus loin', articleRelatedText: 'Un outil conçu autour de ce sujet :',
+  about_: {
+    description: 'Kevin Caron est un développeur indépendant du Québec qui crée des applications, des sites Web et des addons World of Warcraft pour les communautés où il joue.',
+    lead: 'Je m’appelle Kevin Caron, développeur indépendant au Québec, Canada. Ce site est la maison des applications, sites Web et addons de jeu que je crée.',
+    whoHeading: 'Qui je suis',
+    who: [
+      'Je crée des logiciels pour des groupes dont je fais partie. Les projets d’ici partent généralement d’une envie de simplifier quelque chose pour une communauté où je joue : gérer une guilde, vérifier le prix d’une carte, contrôler une diffusion ou trouver le prochain tournoi de pêche. Guilded, par exemple, a commencé comme un addon pour ma propre guilde, puis est devenu une suite avec un robot Discord, un compagnon Windows et une application mobile.',
+      'Je travaille seul, en français et en anglais. Chaque page de ce site, et la plupart de mes applications, existent dans les deux langues, en français québécois pour les lecteurs francophones.'
+    ],
+    makeHeading: 'Ce que je crée',
+    makeIntro: 'Chaque projet a sa propre page avec captures d’écran, fonctions, étapes d’installation et guides pratiques :',
+    products: {
+      guilded: 'une suite pour guildes WoW Forever : addon, robot Discord, compagnon Windows et application mobile, pour les raids, le butin, les donjons et l’artisanat.',
+      cardstead: 'les prix des cartes Pokémon en dollars canadiens, listes de suivi, listes de cartes par extension et alertes de sorties (bêta), sur le Web et Android.',
+      'goblin-ledger': 'des graphiques de prix de l’hôtel des ventes, des listes de suivi, des aubaines et des reventes pour WoW Forever, sur le Web et Android.',
+      'lantern-deck': 'une application Windows gratuite et libre qui contrôle TikTok LIVE Studio depuis un téléphone ou une tablette.',
+      'pied-marin': 'le site bilingue d’une équipe de pêche du Québec, avec un répertoire de tournois de la province.'
+    },
+    addons: 'dix addons gratuits pour World of Warcraft sur CurseForge, du journal de pêche à la planification de raids et aux macros.',
+    howHeading: 'Ma façon de travailler',
+    how: [
+      'J’utilise ce que je crée. Les captures d’écran des pages de produits sont de vraies captures des applications, des fiches de boutique ou des sites en ligne, et les guides décrivent les étapes que je suis moi-même.',
+      'J’essaie de garder les choses simples pour les gens qui les utilisent : pas de compte quand il n’en faut pas, et des énoncés clairs sur ce qu’une application recueille. Cardstead et Goblin Ledger n’exigent aucun compte, et Lantern Deck n’a aucune télémétrie. Quand une application fait quelque chose qui demande une explication sur la vie privée, elle a sa propre page de confidentialité.'
+    ],
+    moneyHeading: 'Comment ce site est financé',
+    money: [
+      'L’hébergement et le développement coûtent de l’argent. Ce site peut afficher des annonces Google AdSense sur ses pages plus longues, seulement après que vous avez accepté les témoins publicitaires, et les applications Android Goblin Ledger et Cardstead affichent une petite bannière publicitaire. Lantern Deck est gratuit et libre. La page de confidentialité explique les choix qui s’offrent à vous.'
+    ],
+    guidesHeading: 'Guides',
+    guides: 'En plus des pages de produits, j’écris des guides généraux sur les sujets qui les entourent, comme gérer une guilde, lire les prix des cartes et se préparer pour un tournoi de pêche.',
+    fanHeading: 'Indépendance et marques de commerce',
+    fan: 'Mes projets World of Warcraft sont des projets de fan indépendants. Ils ne sont pas affiliés à Blizzard Entertainment. World of Warcraft est une marque de commerce de Blizzard Entertainment, Inc. Les autres noms de produits appartiennent à leurs propriétaires.',
+    reach: 'Le Discord des projets est le moyen le plus rapide de me joindre pour une question, un commentaire ou un rapport de bogue.'
+  },
+  contact_: {
+    description: 'Comment joindre Kevin Caron au sujet de Guilded, Cardstead, Goblin Ledger, Lantern Deck, des addons WoW ou de ce site : le Discord des projets et GitHub.',
+    lead: 'Une question, un commentaire, un bogue ou une demande au sujet d’un de mes projets? Voici comment me joindre.',
+    fastHeading: 'Le plus rapide : le Discord des projets',
+    fast: 'La plupart des questions trouvent réponse plus vite dans le Discord des projets. Vous pouvez écrire en français ou en anglais.',
+    codeHeading: 'Code et tickets : GitHub',
+    code: 'Mon code et mes suivis de problèmes publics sont sur GitHub. Lantern Deck, par exemple, est libre, avec son code à cet endroit.',
+    topicHeading: 'Où aller selon le sujet',
+    topics: [
+      'Installer ou utiliser une application : commencez par sa page sur ce site, puis posez votre question dans le Discord.',
+      'Devenir testeur de Goblin Ledger sur Android : la page des testeurs de Goblin Ledger donne les trois étapes; l’aide est dans le Discord.',
+      'Un bogue dans l’application Android Goblin Ledger : l’option « Signaler un problème ou commenter » de l’application prépare un message que vous envoyez vous-même, par courriel ou comme ticket GitHub.',
+      'Un problème d’addon : dites de quel addon il s’agit, votre version du jeu et ce que vous avez vu à l’écran.',
+      'La publicité, les témoins ou vos données sur ce site : consultez la page de confidentialité, puis écrivez-moi dans le Discord.'
+    ],
+    privacyHeading: 'Demandes sur la vie privée',
+    privacy: 'Pour une question sur la façon dont ce site ou une application traite l’information, lisez d’abord la page de confidentialité. Si elle ne répond pas à votre question, écrivez-moi dans le Discord.',
+    writeHeading: 'Quand vous m’écrivez',
+    write: 'Dites-moi de quel projet il s’agit, quel appareil ou quelle version du jeu vous utilisez et ce que vous espériez voir. Une capture d’écran aide. N’envoyez jamais de mots de passe ni de détails de paiement à personne, moi compris.'
+  },
+  privacySections: {
+    storeHeading: 'Ce que ce site conserve', storeAnchor: 'ce-que-ce-site-conserve',
+    store: 'Le site n’a ni comptes ni statistiques d’utilisation à lui. La seule chose qu’il enregistre dans votre navigateur est votre choix publicitaire (Accepter ou Refuser), dans le stockage local, pour ne pas vous le redemander. Effacer les données de ce site dans votre navigateur le supprime.',
+    cookiesHeading: 'Témoins et Google AdSense', cookiesAnchor: 'temoins-et-google-adsense',
+    cookies: [
+      'Google, en tant que fournisseur tiers, utilise des témoins (cookies) pour diffuser des annonces sur ce site. L’utilisation de témoins publicitaires par Google lui permet, ainsi qu’à ses partenaires, de diffuser des annonces selon vos visites sur ce site et sur d’autres sites Internet. Google AdSense ne se charge que sur les pages qui comportent de la publicité, et seulement après que vous avez choisi Accepter.',
+      'Si vous choisissez Refuser, ou ne faites aucun choix, aucune annonce et aucun script de Google n’est chargé depuis ce site, et Google n’y dépose aucun témoin.'
+    ],
+    optOutHeading: 'Comment refuser les annonces personnalisées', optOutAnchor: 'refuser',
+    optOut: 'Vous pouvez désactiver la publicité personnalisée de Google à <a class="text-link" href="https://adssettings.google.com">adssettings.google.com</a>. Vous pouvez aussi refuser les annonces personnalisées d’autres entreprises à <a class="text-link" href="https://www.aboutads.info">aboutads.info</a>. Vous pouvez changer votre choix sur ce site en tout temps avec Choix de témoins au bas d’une page qui comporte de la publicité.',
+    pagesHeading: 'Où les annonces peuvent apparaître', pagesAnchor: 'ou-les-annonces-apparaissent',
+    pages: 'Des annonces peuvent apparaître sur les pages de guides et de produits plus longues. Elles n’apparaissent pas sur cette page, sur les pages À propos et Contact, dans l’application Web Goblin Ledger ni sur la page de confidentialité de Goblin Ledger. Les applications Android Goblin Ledger et Cardstead utilisent Google AdMob, décrit dans leurs propres politiques de confidentialité.',
+    hostHeading: 'Hébergement et journaux du serveur', hostAnchor: 'hebergement',
+    host: 'Le site est hébergé par Cloudflare. Comme tout hébergeur Web, il traite des informations de requête comme votre adresse IP et votre type de navigateur pour livrer les pages et protéger le site.',
+    linksHeading: 'Liens vers d’autres sites', linksAnchor: 'autres-sites',
+    links: 'Les pages renvoient à des services comme CurseForge, GitHub, Discord et Google Play. Ils ont leurs propres politiques de confidentialité, qui s’appliquent dès que vous quittez ce site.'
+  }
+});

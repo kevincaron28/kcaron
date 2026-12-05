@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { renderPage } from '../site/pages.mjs';
 import { appHeaders, publicHeaders } from '../site/headers.mjs';
 import { origin } from '../site/content.mjs';
-import { french, goblinLedgerApp, pages } from '../worker/routes.mjs';
+import { french, goblinLedgerApp, noindexPages, pages } from '../worker/routes.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 await rm(output, { recursive: true, force: true });
@@ -23,6 +23,6 @@ for (const path of pages) {
   }
 }
 
-const urls = pages.flatMap(path => [path, french(path)]).map(path => `  <url><loc>${origin}${path}</loc></url>`);
-urls.push(`  <url><loc>${origin}${goblinLedgerApp}</loc></url>`);
+// Only pages worth indexing: not the tester how-to sheet and not the web app (a tool without text of its own).
+const urls = pages.filter(path => !noindexPages.has(path)).flatMap(path => [path, french(path)]).map(path => `  <url><loc>${origin}${path}</loc></url>`);
 await writeFile(new URL('sitemap.xml', output), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
