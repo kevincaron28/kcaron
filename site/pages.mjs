@@ -73,7 +73,7 @@ function layout(lang, path, { title, description, theme = '', body, consent = !a
     <div class="shell footer-inner">
       <div class="footer-brand"><a class="wordmark" href="${at(lang, '/')}"><span class="mark" aria-hidden="true">KC</span><span>Kevin Caron</span></a><p>${t.footer}</p></div>
       <nav aria-label="${t.products}"><p class="label">${t.products}</p><ul>${footerProducts}<li><a href="${at(lang, '/addons/')}">${t.addonsTitle}</a></li></ul></nav>
-      <nav aria-label="${t.elsewhere}"><p class="label">${t.elsewhere}</p><ul><li><a href="${at(lang, '/about/')}">${t.about}</a></li><li><a href="${at(lang, '/contact/')}">${t.contact}</a></li><li><a href="${at(lang, '/articles/')}">${t.articlesNav}</a></li><li><a href="${discord}">Discord</a></li><li><a href="${github}">GitHub</a></li><li><a href="${at(lang, '/privacy/')}">${t.privacy}</a></li></ul></nav>
+      <nav aria-label="${t.elsewhere}"><p class="label">${t.elsewhere}</p><ul><li><a href="${at(lang, '/about/')}">${t.about}</a></li><li><a href="${at(lang, '/contact/')}">${t.contact}</a></li><li><a href="${at(lang, '/articles/')}">${t.articlesNav}</a></li><li><a href="${discord}">Discord</a></li><li><a href="${github}">GitHub</a></li><li><a href="${at(lang, '/privacy/')}">${t.privacy}</a></li><li><a href="${at(lang, '/remove-ads/')}">${t.removeAds}</a></li></ul></nav>
     </div>
   </footer>
   ${consent ? '<script src="/consent.js" defer></script>' : ''}
@@ -325,6 +325,24 @@ export function renderAddons(lang) {
   return layout(lang, '/addons/', { title: t.addonsTitle, description: t.addonsIntro, body });
 }
 
+// The way to turn ads off (no close button on ads). The messages show through the address (#removed...), without script.
+export function renderRemoveAds(lang) {
+  const t = copy[lang];
+  const r = t.removeAds_;
+  const path = at(lang, '/remove-ads/');
+  const notice = id => `<p class="notice" id="${id}" role="status">${r[id]}</p>`;
+  return layout(lang, '/remove-ads/', { title: t.removeAds, description: r.description, consent: false, body: `<main id="main" class="shell text-page">
+    <h1>${t.removeAds}</h1><p>${r.lead}</p>
+    ${['removed', 'shown', 'invalid', 'unavailable'].map(notice).join('')}
+    <section aria-labelledby="remove-how"><h2 id="remove-how">${r.howHeading}</h2><ol>${r.how.map(step => `<li>${step}</li>`).join('')}</ol></section>
+    <section aria-labelledby="remove-code"><h2 id="remove-code">${r.codeHeading}</h2>
+      <form class="code-form" method="post" action="${path}"><label for="code">${r.codeLabel}</label> <input id="code" name="code" maxlength="30" autocomplete="off" autocapitalize="characters" placeholder="KC-XXXX-XXXX-XXXX-XXXX" required> <button class="button" type="submit">${r.codeButton}</button></form>
+      <form class="code-form" method="post" action="${path}"><input type="hidden" name="action" value="show"><button class="button button-outline" type="submit">${r.showButton}</button></form></section>
+    <section aria-labelledby="remove-know"><h2 id="remove-know">${r.knowHeading}</h2>${list(r.know)}
+      <p><a class="text-link" href="${at(lang, '/privacy/')}">${t.privacy} ${arrow}</a></p></section>
+  </main>` });
+}
+
 export function renderPrivacy(lang) {
   const t = copy[lang];
   return layout(lang, '/privacy/', { title: t.privacy, description: t.privacyDescription, consent: false, body: `<main id="main" class="shell text-page">
@@ -434,6 +452,7 @@ export function renderPage(path, lang) {
   if (path.startsWith('/articles/')) return renderArticle(path.split('/')[2], lang);
   if (path === '/addons/') return renderAddons(lang);
   if (path === '/privacy/') return renderPrivacy(lang);
+  if (path === '/remove-ads/') return renderRemoveAds(lang);
   if (path === '/goldline/privacy/') return renderGoldlinePrivacy(lang);
   if (path === '/goblin-ledger/testers/') return renderGoblinTesters(lang);
   return renderProduct(path.slice(1, -1), lang);

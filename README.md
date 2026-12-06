@@ -19,6 +19,7 @@ Listed in `worker/routes.mjs`, which the build, the sitemap and the Worker's `?l
 | `/articles/`, `/articles/<slug>/` | Six general guides (text in `site/articles.mjs`, slugs in `worker/routes.mjs`) |
 | `/privacy/` | Site privacy policy, including advertising and cookies |
 | `/goldline/privacy/` | Goblin Ledger privacy policy (the address on its Play listing) |
+| `/remove-ads/` | Supporters turn ads off with a code (no ads, not in search results) |
 
 Also served:
 
@@ -52,6 +53,20 @@ GitHub Actions runs `npm test` on every pull request (`.github/workflows/test.ym
 The site is a Cloudflare Pages project, `kcaron` (`wrangler.jsonc`), with an advanced-mode Pages Function: the build emits it to `dist/_worker.js/`, and it applies the redirects, the owner gate and the security headers. Cloudflare builds `main` with `npm run build` (output `dist`, Node 24), so merging a pull request into `main` deploys kcaron.top. `main` is protected: changes go through a pull request.
 
 The Pages project needs the `OWNER_RESOURCES` KV binding and the `OWNER_ACCESS_ISSUER`, `OWNER_ACCESS_AUD` and `OWNER_EMAIL` variables, and the Cloudflare Access application must protect both `/owner` and `/owner/*`. Preview hosts reject owner requests.
+
+## Supporters see no ads
+
+Ads have no close button (Google's rule); supporters turn them off instead. kcaron.top has no accounts, so a Ko-fi supporter gets a code and types it at `/remove-ads/`. The Worker (`worker/supporter.mjs`) checks the code and sets the cookie `__Host-kcaron_noads`; with that cookie, pages are sent without `consent.js`, so Google is never loaded. Nothing is stored on the server and no card data comes near the site.
+
+Setup, once: in the Cloudflare Pages project `kcaron`, add the secret `KCARON_SUPPORTER_SECRET` (32 or more random characters) and keep a copy. Without it the page answers that codes are not set up.
+
+For each supporter (CA$3 or more on Ko-fi, mentioning kcaron.top: 12 months), make a code with the same secret in your shell and send it to them:
+
+```sh
+node scripts/supporter-code.mjs --days 365
+```
+
+A code ends on its date wherever it is typed, and can be typed in several browsers. One code cannot be cancelled on its own: changing the secret cancels them all (browsers already without ads stay so until their cookie ends). Guilded's `GLD-` codes belong to guildedwow.com and do not work here.
 
 `guilded.kcaron.top`, `bot.kcaron.top`, `dl.kcaron.top` and `data.kcaron.top` are separate services and are not part of this repo.
 

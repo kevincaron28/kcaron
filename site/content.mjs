@@ -28,6 +28,29 @@ export const copy = {
     testersWeb: 'No Android phone? The web app has the same features:', openApp: 'Open the web app',
     curseforge: 'With the CurseForge app (recommended)', manual: 'By hand', getAddon: 'Get it on CurseForge',
     privacy: 'Privacy', privacyDescription: 'How kcaron.top handles advertising and your cookie choices.',
+    removeAds: 'Remove ads',
+    removeAds_: {
+      description: 'Supporters see no ads on kcaron.top.',
+      lead: 'Some longer pages on this site can show a Google ad to help pay for hosting. Supporters see none.',
+      removed: 'Thank you! Ads are off in this browser.',
+      shown: 'Ads are back on in this browser.',
+      invalid: 'This code is not valid or has ended.',
+      unavailable: 'Supporter codes are not set up yet. Please try again later.',
+      howHeading: 'How to become a supporter',
+      how: [
+        'Leave a tip of CA$3 or more on <a class="text-link" href="https://ko-fi.com/wowguilded" rel="noopener">Ko-fi</a>. It removes ads for 12 months.',
+        'In the Ko-fi message, write “kcaron.top” and how to send you the code (your Discord name, for example).',
+        'You receive a code. Type it below, once in each browser you use.'
+      ],
+      codeHeading: 'Use your code', codeLabel: 'Supporter code', codeButton: 'Remove ads', showButton: 'Show ads again',
+      knowHeading: 'Good to know',
+      know: [
+        'Nothing else changes: everything on this site stays free, and a tip buys no priority.',
+        'Ads never have a close button: that is Google’s rule. This page is the way to turn them off.',
+        'One cookie in your browser remembers it. Clearing this site’s data brings ads back until you type the code again.',
+        'Guilded supporter codes (GLD-…) are for guildedwow.com and do not work here.'
+      ]
+    },
     goldlinePrivacyTitle: "Goblin Ledger privacy policy",
     goldlinePrivacyDescription: "Goblin Ledger (on Google Play: Goblin Ledger: WoW Forever AH) is a free app that charts WoW Forever auction house prices. The developer collects no personal data; from version 1.3.0 the Android app shows a banner ad from Google.",
     gpCollectHeading: "What Goblin Ledger collects",
@@ -84,6 +107,29 @@ export const copy = {
     testersWeb: 'Pas de téléphone Android ? L’application Web a les mêmes fonctions :', openApp: 'Ouvrir l’application Web',
     curseforge: 'Avec l’application CurseForge (recommandé)', manual: 'À la main', getAddon: 'Obtenir sur CurseForge',
     privacy: 'Confidentialité', privacyDescription: 'Comment kcaron.top gère la publicité et vos choix de témoins.',
+    removeAds: 'Retirer les publicités',
+    removeAds_: {
+      description: 'Les personnes qui soutiennent le site ne voient aucune publicité sur kcaron.top.',
+      lead: 'Certaines pages plus longues de ce site peuvent afficher une annonce Google qui aide à payer l’hébergement. Les personnes qui soutiennent le site n’en voient aucune.',
+      removed: 'Merci! Les publicités sont désactivées dans ce navigateur.',
+      shown: 'Les publicités sont réactivées dans ce navigateur.',
+      invalid: 'Ce code n’est pas valide ou est expiré.',
+      unavailable: 'Les codes de soutien ne sont pas encore activés. Réessayez plus tard.',
+      howHeading: 'Comment soutenir le site',
+      how: [
+        'Laissez un pourboire de 3 $ CA ou plus sur <a class="text-link" href="https://ko-fi.com/wowguilded" rel="noopener">Ko-fi</a>. Il retire les publicités pendant 12 mois.',
+        'Dans le message Ko-fi, écrivez « kcaron.top » et comment vous envoyer le code (votre nom Discord, par exemple).',
+        'Vous recevez un code. Entrez-le ci-dessous, une fois dans chaque navigateur utilisé.'
+      ],
+      codeHeading: 'Utiliser votre code', codeLabel: 'Code de soutien', codeButton: 'Retirer les publicités', showButton: 'Réafficher les publicités',
+      knowHeading: 'Bon à savoir',
+      know: [
+        'Rien d’autre ne change : tout reste gratuit sur ce site, et un pourboire ne donne aucune priorité.',
+        'Les publicités n’ont jamais de bouton pour les fermer : c’est une règle de Google. Cette page est la façon de les désactiver.',
+        'Un témoin dans votre navigateur s’en souvient. Si vous effacez les données du site, les publicités reviennent jusqu’à ce que vous entriez de nouveau le code.',
+        'Les codes de soutien Guilded (GLD-…) sont pour guildedwow.com et ne fonctionnent pas ici.'
+      ]
+    },
     goldlinePrivacyTitle: "Politique de confidentialité de Goblin Ledger",
     goldlinePrivacyDescription: "Goblin Ledger (sur Google Play : Goblin Ledger: WoW Forever AH) est une application gratuite qui affiche en graphiques les prix de l’hôtel des ventes de WoW Forever. Le développeur ne recueille aucune donnée personnelle; à partir de la version 1.3.0, l’application Android affiche une bannière publicitaire de Google.",
     gpCollectHeading: "Ce que Goblin Ledger recueille",
@@ -178,7 +224,7 @@ Object.assign(copy.en, {
   },
   privacySections: {
     storeHeading: 'What this site stores', storeAnchor: 'what-this-site-stores',
-    store: 'The site has no accounts and no analytics of its own. The only thing it saves in your browser is your advertising choice (Accept or Decline), in local storage, so that it does not ask you again. Clearing this site’s data in your browser removes it.',
+    store: 'The site has no accounts and no analytics of its own. The only thing it saves in your browser is your advertising choice (Accept or Decline), in local storage, so that it does not ask you again. Clearing this site’s data in your browser removes it. If you enter a supporter code on the Remove ads page, one cookie (__Host-kcaron_noads, up to 400 days) records that this browser sees no ads; it holds no name or identifier, and the code is not kept.',
     cookiesHeading: 'Cookies and Google AdSense', cookiesAnchor: 'cookies-and-google-adsense',
     cookies: [
       'Google, as a third-party vendor, uses cookies to serve ads on this site. Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and to other sites on the internet. Google AdSense loads only on pages that carry advertising, and only after you choose Accept.',
@@ -254,7 +300,7 @@ Object.assign(copy.fr, {
   },
   privacySections: {
     storeHeading: 'Ce que ce site conserve', storeAnchor: 'ce-que-ce-site-conserve',
-    store: 'Le site n’a ni comptes ni statistiques d’utilisation à lui. La seule chose qu’il enregistre dans votre navigateur est votre choix publicitaire (Accepter ou Refuser), dans le stockage local, pour ne pas vous le redemander. Effacer les données de ce site dans votre navigateur le supprime.',
+    store: 'Le site n’a ni comptes ni statistiques d’utilisation à lui. La seule chose qu’il enregistre dans votre navigateur est votre choix publicitaire (Accepter ou Refuser), dans le stockage local, pour ne pas vous le redemander. Effacer les données de ce site dans votre navigateur le supprime. Si vous entrez un code de soutien à la page Retirer les publicités, un témoin (__Host-kcaron_noads, 400 jours au maximum) note que ce navigateur ne voit pas de publicité; il ne contient ni nom ni identifiant, et le code n’est pas conservé.',
     cookiesHeading: 'Témoins et Google AdSense', cookiesAnchor: 'temoins-et-google-adsense',
     cookies: [
       'Google, en tant que fournisseur tiers, utilise des témoins (cookies) pour diffuser des annonces sur ce site. L’utilisation de témoins publicitaires par Google lui permet, ainsi qu’à ses partenaires, de diffuser des annonces selon vos visites sur ce site et sur d’autres sites Internet. Google AdSense ne se charge que sur les pages qui comportent de la publicité, et seulement après que vous avez choisi Accepter.',
