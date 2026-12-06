@@ -249,7 +249,7 @@ export const articles = [
   },
   {
     slug: 'auction-house-price-basics',
-    related: 'goblin-ledger',
+    related: 'goldcandle',
     en: {
       title: 'Auction house price basics: reading a chart before you buy or sell',
       description: 'Market value, listed quantity, averages and flipping risk: how to read World of Warcraft auction house price charts with a clear head.',
@@ -283,7 +283,7 @@ export const articles = [
           'Different realm groups and factions can have different prices for the same item, since each has its own players and supply. Comparing two houses can show an opportunity, but moving goods between them may be limited or costly, so check that the difference is large enough to survive the costs.'
         ]],
         ['A simple routine', [
-          'Pick a short watchlist of items you know, such as herbs, ores or consumables you use yourself. Check them at similar times for a week to learn their normal range. Buy only when the price is clearly under that range and sell when it is clearly above. Goblin Ledger charts the official auction house data for WoW Forever hourly to make this kind of routine easier, but the habit matters more than the tool.'
+          'Pick a short watchlist of items you know, such as herbs, ores or consumables you use yourself. Check them at similar times for a week to learn their normal range. Buy only when the price is clearly under that range and sell when it is clearly above. GoldCandle charts the official auction house data for WoW Forever hourly to make this kind of routine easier, but the habit matters more than the tool.'
         ]]
       ]
     },
@@ -320,7 +320,7 @@ export const articles = [
           'Des groupes de royaumes et des factions différents peuvent avoir des prix différents pour le même objet, puisque chacun a ses joueurs et son offre. Comparer deux hôtels peut révéler une occasion, mais déplacer des biens de l’un à l’autre peut être limité ou coûteux : vérifiez que l’écart est assez grand pour survivre aux coûts.'
         ]],
         ['Une routine simple', [
-          'Choisissez une courte liste de suivi d’objets que vous connaissez, comme des herbes, des minerais ou des consommables que vous utilisez vous-même. Consultez-les à des moments semblables pendant une semaine pour apprendre leur fourchette normale. N’achetez que lorsque le prix est nettement sous cette fourchette et ne vendez que lorsqu’il est nettement au-dessus. Goblin Ledger affiche en graphiques, chaque heure, les données officielles de l’hôtel des ventes de WoW Forever pour faciliter cette routine, mais l’habitude compte plus que l’outil.'
+          'Choisissez une courte liste de suivi d’objets que vous connaissez, comme des herbes, des minerais ou des consommables que vous utilisez vous-même. Consultez-les à des moments semblables pendant une semaine pour apprendre leur fourchette normale. N’achetez que lorsque le prix est nettement sous cette fourchette et ne vendez que lorsqu’il est nettement au-dessus. GoldCandle affiche en graphiques, chaque heure, les données officielles de l’hôtel des ventes de WoW Forever pour faciliter cette routine, mais l’habitude compte plus que l’outil.'
         ]]
       ]
     }

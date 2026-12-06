@@ -8,22 +8,22 @@ Listed in `worker/routes.mjs`, which the build, the sitemap and the Worker's `?l
 
 | Path | Page |
 | --- | --- |
-| `/` | Home: featured products (Guilded, Cardstead, Goblin Ledger) and the smaller projects |
+| `/` | Home: featured products (Guilded, Cardstead, GoldCandle) and the smaller projects |
 | `/guilded/` | Guilded: the WoW Forever guild suite (addon, Discord bot, companion and phone app) |
 | `/cardstead/` | Cardstead: Pokémon TCG prices in CA$ and drops (beta), web app and Android app |
-| `/goblin-ledger/` | Goblin Ledger: WoW Forever auction house prices, web and Android |
-| `/goblin-ledger/testers/` | How to join the Goblin Ledger Android test |
+| `/goldcandle/` | GoldCandle: WoW Forever auction house prices, web and Android |
+| `/goldcandle/testers/` | How to join the GoldCandle Android test |
 | `/lantern-deck/`, `/pied-marin/` | Lantern Deck (Windows app for streamers) and Pied Marin Fishing (community website) |
 | `/addons/` | The WoW addon catalog, with CurseForge links |
 | `/about/`, `/contact/` | About Kevin Caron and how to reach him (no ads) |
 | `/articles/`, `/articles/<slug>/` | Six general guides (text in `site/articles.mjs`, slugs in `worker/routes.mjs`) |
 | `/privacy/` | Site privacy policy, including advertising and cookies |
-| `/goldline/privacy/` | Goblin Ledger privacy policy (the address on its Play listing) |
+| `/goldline/privacy/` | GoldCandle privacy policy (the address on its Play listing) |
 | `/remove-ads/` | Supporters turn ads off with a code (no ads, not in search results) |
 
 Also served:
 
-- `/goblin-ledger/app/`: the Goblin Ledger web app, one build for both languages. It is a copied build in `vendor/goblin-ledger/` (see `vendor/README.md` to update it) and gets its own Content-Security-Policy, without ads.
+- `/goldcandle/app/`: the GoldCandle web app, one build for both languages. It is a copied build in `vendor/goldcandle/` (see `vendor/README.md` to update it) and gets its own Content-Security-Policy, without ads.
 - `ads.txt` and `app-ads.txt` (identical; AdMob reads `app-ads.txt` for the Android apps), `robots.txt`, `sitemap.xml`, `404.html` and the Search Console verification file.
 - Redirects in `worker/index.mjs`: `?lang=en|fr` to the right page, `www` to the apex, `/creator/` (the old site) to `/`, `/docs/PRIVACY` to `/privacy/`, `/support` to Ko-fi.
 - `/owner` and `/owner/*`: owner-only downloads behind Cloudflare Access, with the files in the `OWNER_RESOURCES` KV namespace (`worker/private-resources.mjs`, `worker/owner-manifest.mjs`). Requests without a valid Access token are refused before storage or static files are read.

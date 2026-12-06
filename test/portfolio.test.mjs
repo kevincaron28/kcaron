@@ -62,8 +62,14 @@ test('legacy URLs and www redirect to their canonical page', async () => {
     ['https://www.kcaron.top/?lang=fr', 'https://kcaron.top/fr/'],
     ['https://kcaron.top/fr/addons/?lang=en', 'https://kcaron.top/addons/'],
     ['https://kcaron.top/guilded/?lang=fr', 'https://kcaron.top/fr/guilded/'],
-    ['https://kcaron.top/fr/goblin-ledger/testers/?lang=en', 'https://kcaron.top/goblin-ledger/testers/'],
-    ['https://kcaron.top/fr/goblin-ledger/app/?house=113&item=22457', 'https://kcaron.top/goblin-ledger/app/?house=113&item=22457']
+    ['https://kcaron.top/fr/goldcandle/testers/?lang=en', 'https://kcaron.top/goldcandle/testers/'],
+    ['https://kcaron.top/fr/goldcandle/app/?house=113&item=22457', 'https://kcaron.top/goldcandle/app/?house=113&item=22457'],
+    // Goblin Ledger's old addresses (renamed GoldCandle, 6 Dec 2026).
+    ['https://kcaron.top/goblin-ledger/', 'https://kcaron.top/goldcandle/'],
+    ['https://kcaron.top/goblin-ledger', 'https://kcaron.top/goldcandle/'],
+    ['https://kcaron.top/fr/goblin-ledger/testers/', 'https://kcaron.top/fr/goldcandle/testers/'],
+    ['https://www.kcaron.top/goblin-ledger/app/?house=113&item=22457', 'https://kcaron.top/goldcandle/app/?house=113&item=22457'],
+    ['https://kcaron.top/goblin-ledger/app/assets/main.js', 'https://kcaron.top/goldcandle/app/assets/main.js']
   ];
   for (const [from, to] of cases) {
     const response = await worker.fetch(new Request(from), {});
@@ -78,7 +84,7 @@ test('consent script loads Google only after Accept, never before a choice or af
   const consent = await readFile(new URL('consent.js', dist), 'utf8');
   const ads = await readFile(new URL('ads.txt', dist), 'utf8');
   assert.equal(ads.trim(), 'google.com, pub-6948243189424271, DIRECT, f08c47fec0942fa0');
-  // AdMob reads this one for the Goblin Ledger Android app (the website on its Play listing).
+  // AdMob reads this one for the GoldCandle Android app (the website on its Play listing).
   assert.equal(await readFile(new URL('app-ads.txt', dist), 'utf8'), ads);
   for (const [lang, button, loads] of [['en', 'Accept', true], ['fr', 'Accepter', true], ['en', 'Decline', false], ['fr', 'Refuser', false]]) {
     const nodes = [];
@@ -154,7 +160,7 @@ test('owner requests fail closed before static assets or private storage are rea
 });
 
 test('every product has its own page in both languages, with real screenshots and guides', async () => {
-  for (const slug of ['guilded', 'cardstead', 'goblin-ledger', 'lantern-deck', 'pied-marin']) {
+  for (const slug of ['guilded', 'cardstead', 'goldcandle', 'lantern-deck', 'pied-marin']) {
     for (const path of [`/${slug}/`, `/fr/${slug}/`]) {
       const html = await page(path);
       assert.ok(html.includes('id="features"') && html.includes('id="guides"'), path);
@@ -166,7 +172,7 @@ test('every product has its own page in both languages, with real screenshots an
     const listed = sitemap.includes(`<loc>https://kcaron.top${path}</loc>`);
     assert.equal(listed, !noindexPages.has(path.replace(/^\/fr\//, '/')), path);
   }
-  assert.ok(!sitemap.includes('/goblin-ledger/app/'));
+  assert.ok(!sitemap.includes('/goldcandle/app/'));
 });
 
 test('thin pages are noindex, the web app is noindex, and ads load only on pages with substantial text', async () => {
@@ -182,13 +188,13 @@ test('thin pages are noindex, the web app is noindex, and ads load only on pages
     for (const link of ['/about/', '/contact/', '/privacy/']) assert.ok(html.includes(`href="${path.startsWith('/fr/') ? '/fr' : ''}${link}"`), `${path} links ${link}`);
   }
   const env = { ASSETS: { fetch: () => new Response('asset') } };
-  const app = await worker.fetch(new Request('https://kcaron.top/goblin-ledger/app/'), env);
+  const app = await worker.fetch(new Request('https://kcaron.top/goldcandle/app/'), env);
   assert.equal(app.headers.get('X-Robots-Tag'), 'noindex');
 });
 
 test('every article exists in both languages, matches the route list and links a real product', async () => {
   assert.deepEqual(articles.map(item => item.slug), articleSlugs);
-  const slugs = new Set(['guilded', 'cardstead', 'goblin-ledger', 'lantern-deck', 'pied-marin']);
+  const slugs = new Set(['guilded', 'cardstead', 'goldcandle', 'lantern-deck', 'pied-marin']);
   for (const item of articles) {
     assert.ok(slugs.has(item.related), item.slug);
     for (const lang of ['en', 'fr']) assert.ok(item[lang].title && item[lang].intro && item[lang].sections.length >= 5, `${item.slug} ${lang}`);
@@ -213,25 +219,25 @@ test('privacy, robots and ads.txt satisfy the AdSense publisher requirements', a
   assert.match(await ads.text(), /pub-6948243189424271, DIRECT, f08c47fec0942fa0/);
 });
 
-test('the Goblin Ledger tester page gives the three steps and links the web app', async () => {
-  for (const path of ['/goblin-ledger/testers/', '/fr/goblin-ledger/testers/']) {
+test('the GoldCandle tester page gives the three steps and links the web app', async () => {
+  for (const path of ['/goldcandle/testers/', '/fr/goldcandle/testers/']) {
     const html = await page(path);
     assert.ok(html.includes('testers-community@googlegroups.com'));
     assert.ok(html.includes('https://play.google.com/apps/testing/top.kcaron.goldline'));
     assert.ok(html.includes('https://play.google.com/store/apps/details?id=top.kcaron.goldline'));
-    assert.ok(html.includes('href="/goblin-ledger/app/"'));
+    assert.ok(html.includes('href="/goldcandle/app/"'));
   }
 });
 
-test('the Goblin Ledger web app is published with its own security headers', async () => {
-  const app = await readFile(new URL('goblin-ledger/app/index.html', dist), 'utf8');
-  for (const [, asset] of app.matchAll(/(?:href|src)="\.\/([^"]+)"/g)) await access(new URL('goblin-ledger/app/' + asset, dist));
+test('the GoldCandle web app is published with its own security headers', async () => {
+  const app = await readFile(new URL('goldcandle/app/index.html', dist), 'utf8');
+  for (const [, asset] of app.matchAll(/(?:href|src)="\.\/([^"]+)"/g)) await access(new URL('goldcandle/app/' + asset, dist));
   const env = { ASSETS: { fetch: () => new Response('asset') } };
-  const response = await worker.fetch(new Request('https://kcaron.top/goblin-ledger/app/?house=113&item=22457'), env);
+  const response = await worker.fetch(new Request('https://kcaron.top/goldcandle/app/?house=113&item=22457'), env);
   const policy = response.headers.get('Content-Security-Policy');
   assert.match(policy, /connect-src 'self' https:\/\/data\.kcaron\.top/);
   assert.doesNotMatch(policy, /googlesyndication/);
-  const home = await worker.fetch(new Request('https://kcaron.top/goblin-ledger/'), env);
+  const home = await worker.fetch(new Request('https://kcaron.top/goldcandle/'), env);
   assert.match(home.headers.get('Content-Security-Policy'), /googlesyndication/);
 });
 
@@ -239,7 +245,7 @@ function page(path) {
   return readFile(new URL(path.slice(1) + 'index.html', dist), 'utf8');
 }
 
-test('the Goblin Ledger privacy page says the Android app shows ads, in both languages', async () => {
+test('the GoldCandle privacy page says the Android app shows ads, in both languages', async () => {
   for (const path of ['goldline/privacy/index.html', 'fr/goldline/privacy/index.html']) {
     const html = await readFile(new URL(path, dist), 'utf8');
     assert.match(html, /Google AdMob/);

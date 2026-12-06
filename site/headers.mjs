@@ -16,7 +16,7 @@ export function publicHeaders(consent) {
   };
 }
 
-// The Goblin Ledger web app reads prices from data.kcaron.top (GitHub as a backup), shows Blizzard's item icons and
+// The GoldCandle web app reads prices from data.kcaron.top (GitHub as a backup), shows Blizzard's item icons and
 // sets styles from script (chart library). It carries no ads, so Google is not allowed here.
 export function appHeaders() {
   return {

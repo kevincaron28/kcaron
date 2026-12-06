@@ -2,14 +2,14 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { renderPage } from '../site/pages.mjs';
 import { appHeaders, publicHeaders } from '../site/headers.mjs';
 import { origin } from '../site/content.mjs';
-import { french, goblinLedgerApp, noindexPages, pages } from '../worker/routes.mjs';
+import { french, goldCandleApp, noindexPages, pages } from '../worker/routes.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 await rm(output, { recursive: true, force: true });
 await cp(new URL('../public/', import.meta.url), output, { recursive: true });
 await cp(new URL('../worker/', import.meta.url), new URL('_worker.js/', output), { recursive: true });
-// The Goblin Ledger web app, built in the wow-trading repo and copied in by scripts/sync-goblin-ledger.mjs.
-await cp(new URL('../vendor/goblin-ledger/', import.meta.url), new URL(goblinLedgerApp.slice(1), output), { recursive: true });
+// The GoldCandle web app, built in the wow-trading repo and copied in by scripts/sync-goldcandle.mjs.
+await cp(new URL('../vendor/goldcandle/', import.meta.url), new URL(goldCandleApp.slice(1), output), { recursive: true });
 
 const consent = await readFile(new URL('consent.js', output), 'utf8');
 const headers = { site: publicHeaders(consent), app: appHeaders() };

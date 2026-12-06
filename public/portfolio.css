@@ -49,7 +49,7 @@
     --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 18px 40px -18px rgb(0 0 0 / 70%);
   }
 }
-/* Each product keeps its own brand colour, so Guilded, Cardstead and Goblin Ledger never blur together. */
+/* Each product keeps its own brand colour, so Guilded, Cardstead and GoldCandle never blur together. */
 .theme-guilded { --accent: #94650f; --accent-soft: #f4e8cf; --deep: #1d1709; --glow: #e8c47c; --on-glow: #1d1507; }
 .theme-cardstead { --accent: #c2303d; --accent-soft: #f9e1e3; --deep: #250b11; --glow: #ff7a84; --on-glow: #2a0b0f; }
 .theme-goblin { --accent: #846500; --accent-soft: #f3ead0; --deep: #1a1606; --glow: #e2b13c; --on-glow: #1d1704; }
