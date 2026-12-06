@@ -1,6 +1,6 @@
 import { createOwnerResources } from './private-resources.mjs';
 import { resources } from './owner-manifest.mjs';
-import { french, goblinLedgerApp, pages } from './routes.mjs';
+import { french, goldCandleApp, pages } from './routes.mjs';
 import { isSupporter, redeem, REMOVE_ADS_PATHS, withoutAds } from './supporter.mjs';
 
 const ownerResources = createOwnerResources({ resources });
@@ -9,7 +9,7 @@ const languagePaths = new Map([
   ['/creator/', { en: '/', fr: '/fr/' }]
 ]);
 
-// headers: { site, app } security headers; the Goblin Ledger web app gets its own.
+// headers: { site, app } security headers; the GoldCandle web app gets its own.
 export function createSite({ site: headers, app: appHeaders }) {
   return { async fetch(request, env) {
     const ownerResponse = await ownerResources(request, env);
@@ -29,10 +29,17 @@ export function createSite({ site: headers, app: appHeaders }) {
     const path = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
     const language = url.searchParams.get('lang');
     if (path === '/support/') return Response.redirect('https://ko-fi.com/wowguilded', 302);
-    // One web app for both languages: the French address keeps its query (item links) and lands on the same app.
-    if (path === '/fr' + goblinLedgerApp) {
+    // Goblin Ledger became GoldCandle (6 Dec 2026): old pages, item links and the web app keep working, query included.
+    const renamed = url.pathname.match(/^(\/fr)?\/goblin-ledger(\/.*)?$/);
+    if (renamed) {
       if (url.hostname === 'www.kcaron.top') url.hostname = 'kcaron.top';
-      url.pathname = goblinLedgerApp;
+      url.pathname = `${renamed[1] ?? ''}/goldcandle${renamed[2] ?? '/'}`;
+      return Response.redirect(url.href, 308);
+    }
+    // One web app for both languages: the French address keeps its query (item links) and lands on the same app.
+    if (path === '/fr' + goldCandleApp) {
+      if (url.hostname === 'www.kcaron.top') url.hostname = 'kcaron.top';
+      url.pathname = goldCandleApp;
       return Response.redirect(url.href, 308);
     }
     if (path === '/docs/PRIVACY/') {
@@ -56,7 +63,7 @@ export function createSite({ site: headers, app: appHeaders }) {
       url.pathname = '/googlefc463a9e1454c920.txt';
       return env.ASSETS.fetch(new Request(url, request));
     }
-    const app = url.pathname.startsWith(goblinLedgerApp);
+    const app = url.pathname.startsWith(goldCandleApp);
     const asset = !app && isSupporter(request) ? await withoutAds(request, env) : await env.ASSETS.fetch(request);
     const response = new Response(asset.body, asset);
     for (const [name, value] of Object.entries(app ? appHeaders : headers)) response.headers.set(name, value);

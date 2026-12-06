@@ -45,14 +45,14 @@ kcaron.top became the hub for every product, with one page per product in Englis
 | Page | What it has |
 | --- | --- |
 | Home (`/`, `/fr/`) | Short intro, the three apps with real screenshots and status badges, then Lantern Deck, Pied Marin and the addons |
-| Guilded, Cardstead, Goblin Ledger, Lantern Deck, Pied Marin (`/<product>/`) | What it is, screenshots, features, install steps per platform with a status (live, closed testing, coming), how to use the main features |
-| Goblin Ledger testers (`/goblin-ledger/testers/`) | The three tester steps: Google Group, Play opt-in, install |
-| Goblin Ledger web app (`/goblin-ledger/app/`) | The real app, with item links `?house=<id>&item=<id>` |
+| Guilded, Cardstead, GoldCandle, Lantern Deck, Pied Marin (`/<product>/`) | What it is, screenshots, features, install steps per platform with a status (live, closed testing, coming), how to use the main features |
+| GoldCandle testers (`/goldcandle/testers/`) | The three tester steps: Google Group, Play opt-in, install |
+| GoldCandle web app (`/goldcandle/app/`) | The real app, with item links `?house=<id>&item=<id>` |
 | WoW addons (`/addons/`) | All ten addons, each with an anchor, and how to install with CurseForge or by hand |
 
-Design: a light, neutral site (dark when the system is dark) with Inter. Each product page takes its own brand colour, so Guilded, Cardstead and Goblin Ledger stay separate brands. The pages need no JavaScript beyond the existing consent script.
+Design: a light, neutral site (dark when the system is dark) with Inter. Each product page takes its own brand colour, so Guilded, Cardstead and GoldCandle stay separate brands. The pages need no JavaScript beyond the existing consent script.
 
-Screenshots are real: the Guilded Play and Microsoft Store listings and in-game captures from the Guilded repo, and fresh captures of the Cardstead web app, the Goblin Ledger web app and piedmarinfishing.com in both languages. Lantern Deck has no screenshots yet, so its page shows none rather than a drawing of the UI.
+Screenshots are real: the Guilded Play and Microsoft Store listings and in-game captures from the Guilded repo, and fresh captures of the Cardstead web app, the GoldCandle web app and piedmarinfishing.com in both languages. Lantern Deck has no screenshots yet, so its page shows none rather than a drawing of the UI.
 
 Unchanged: `/privacy/`, `/goldline/privacy/` (linked from Google Play) and their French pages, ads.txt, consent and AdSense tags, `/owner`, `/support/` and the Search Console file. The sitemap is now generated from `worker/routes.mjs`.
 
@@ -65,5 +65,5 @@ Same pages and URLs, new design.
 - Product pages open on a dark band in the product's colours. The sections are numbered, with the heading in a left column on wide screens.
 - Guilded Duels is listed on the addons page and the home page as Coming soon, with no download link until its CurseForge page exists.
 - Lantern Deck now has real screenshots: the phone deck, the control center and the button editor, captured from v3.0.0 running against its own test version of LIVE Studio, in English and French.
-- Fresh captures of Goblin Ledger (Market, Watchlist, Chart, Explore), Cardstead (Prices, Sets, Drops) and piedmarinfishing.com.
+- Fresh captures of GoldCandle (Market, Watchlist, Chart, Explore), Cardstead (Prices, Sets, Drops) and piedmarinfishing.com.
 - The bio no longer says the projects are free of tracking: the Android apps show Google ads.

@@ -11,7 +11,7 @@ export const statusLabels = {
   coming: b('Coming soon', 'Bientôt')
 };
 
-// Phone screenshots are 9:16; wide ones keep their own ratio. Goblin Ledger's French pages show the English
+// Phone screenshots are 9:16; wide ones keep their own ratio. GoldCandle's French pages show the English
 // screenshots: money on the site is always written g s c (3g 65s), never po/pa/pc.
 const phone = (src, alt, caption, lang = true) => ({ src, alt, caption, lang, frame: 'phone', width: 540, height: 960 });
 const wide = (src, alt, caption, width, height, lang = false) => ({ src, alt, caption, lang, frame: 'wide', width, height });
@@ -170,24 +170,25 @@ export const products = [
     more: b('Prices are for information only; they are not appraisals or financial advice. Cardstead is independent and not affiliated with Nintendo, The Pokémon Company, eBay, TCGplayer or Cardmarket.', 'Les prix sont donnés à titre informatif; ce ne sont ni des évaluations ni des conseils financiers. Cardstead est indépendant et n’est affilié ni à Nintendo, ni à The Pokémon Company, ni à eBay, TCGplayer ou Cardmarket.')
   },
   {
-    slug: 'goblin-ledger', name: 'Goblin Ledger', theme: 'goblin', icon: 'goblin-ledger/icon.webp',
+    slug: 'goldcandle', name: 'GoldCandle', theme: 'goblin', icon: 'goldcandle/icon.webp',
     category: b('WoW Forever auction house prices', 'Prix de l’hôtel des ventes de WoW Forever'),
     tagline: b('Live auction house prices, charts and market indexes for WoW Forever, on the web and on Android.', 'Les prix de l’hôtel des ventes en direct, des graphiques et des indices de marché pour WoW Forever, sur le Web et sur Android.'),
-    summary: b('Goblin Ledger reads Blizzard’s official auction house data for WoW Forever every hour and turns it into charts you can actually use: watchlists, movers, deals, flips between houses and a weekly recap. Free, no account; the Android app shows a small banner ad.', 'Goblin Ledger lit les données officielles de l’hôtel des ventes de WoW Forever chaque heure et en fait des graphiques vraiment utiles : listes de suivi, variations, aubaines, reventes entre hôtels et un résumé de la semaine. Gratuit, sans compte; l’application Android affiche une petite bannière publicitaire.'),
+    summary: b('GoldCandle reads Blizzard’s official auction house data for WoW Forever every hour and turns it into charts you can actually use: watchlists, movers, deals, flips between houses and a weekly recap. Free, no account; the Android app shows a small banner ad.', 'GoldCandle lit les données officielles de l’hôtel des ventes de WoW Forever chaque heure et en fait des graphiques vraiment utiles : listes de suivi, variations, aubaines, reventes entre hôtels et un résumé de la semaine. Gratuit, sans compte; l’application Android affiche une petite bannière publicitaire.'),
     statuses: [['live', b('Web app', 'Application Web')], ['testing', b('Android app', 'Application Android')]],
     links: [
-      { href: '/goblin-ledger/app/', label: b('Open the web app', 'Ouvrir l’application Web'), primary: true },
+      { href: '/goldcandle/app/', label: b('Open the web app', 'Ouvrir l’application Web'), primary: true },
       { href: 'testers/', label: b('Become an Android tester', 'Devenir testeur Android'), local: true }
     ],
     shots: [
-      phone('goblin-ledger/overview-en', b('Goblin Ledger Market tab with the weekly summary and the Ledger 100 index', 'Onglet Marché de Goblin Ledger avec le résumé de la semaine et l’indice Ledger 100'), b('Market: the week and the Ledger 100 index', 'Marché : la semaine et l’indice Ledger 100'), false),
-      phone('goblin-ledger/watchlist-en', b('Goblin Ledger Flipping watchlist with prices and 24h change', 'Liste de suivi Revente de Goblin Ledger avec prix et variation sur 24 h'), b('Watchlists with 24h change', 'Listes de suivi avec variation sur 24 h'), false),
-      phone('goblin-ledger/chart-en', b('Goblin Ledger candle chart for Black Lotus', 'Graphique en chandeliers du Lotus noir dans Goblin Ledger'), b('Charts for every item', 'Un graphique pour chaque objet'), false),
-      phone('goblin-ledger/explore-en', b('Goblin Ledger Explore tab with item categories', 'Onglet Explorer de Goblin Ledger avec les catégories d’objets'), b('Explore every item on sale', 'Explorez tout ce qui est en vente'), false),
-      phone('goblin-ledger/alerts-en', b('Goblin Ledger price and deal alerts', 'Alertes de prix et d’aubaines de Goblin Ledger'), b('Price and deal alerts', 'Alertes de prix et d’aubaines'), false)
+      wide('goldcandle/feature', b('The GoldCandle kobold, a gold candle on his helmet and a gold coin in his paws, beside a rising price chart', 'Le kobold de GoldCandle, une chandelle dorée sur son casque et une pièce d’or dans les pattes, à côté d’un graphique de prix en hausse'), b('Meet the GoldCandle kobold', 'Voici le kobold de GoldCandle'), 1024, 500),
+      phone('goldcandle/overview-en', b('GoldCandle Market tab with the weekly summary and the GoldCandle 100 index', 'Onglet Marché de GoldCandle avec le résumé de la semaine et l’indice GoldCandle 100'), b('Market: the week and the GoldCandle 100 index', 'Marché : la semaine et l’indice GoldCandle 100'), false),
+      phone('goldcandle/watchlist-en', b('GoldCandle Flipping watchlist with prices and 24h change', 'Liste de suivi Revente de GoldCandle avec prix et variation sur 24 h'), b('Watchlists with 24h change', 'Listes de suivi avec variation sur 24 h'), false),
+      phone('goldcandle/chart-en', b('GoldCandle candle chart for Black Lotus', 'Graphique en chandeliers du Lotus noir dans GoldCandle'), b('Charts for every item', 'Un graphique pour chaque objet'), false),
+      phone('goldcandle/explore-en', b('GoldCandle Explore tab with item categories', 'Onglet Explorer de GoldCandle avec les catégories d’objets'), b('Explore every item on sale', 'Explorez tout ce qui est en vente'), false),
+      phone('goldcandle/alerts-en', b('GoldCandle price and deal alerts', 'Alertes de prix et d’aubaines de GoldCandle'), b('Price and deal alerts', 'Alertes de prix et d’aubaines'), false)
     ],
     features: [
-      [b('Market overview', 'Aperçu du marché'), b('The week in a few lines, the Ledger 100 price index, gold traded and the biggest movers.', 'La semaine en quelques lignes, l’indice des prix Ledger 100, l’or échangé et les plus fortes variations.')],
+      [b('Market overview', 'Aperçu du marché'), b('The week in a few lines, the GoldCandle 100 price index, gold traded and the biggest movers.', 'La semaine en quelques lignes, l’indice des prix GoldCandle 100, l’or échangé et les plus fortes variations.')],
       [b('Watchlists', 'Listes de suivi'), b('Nine ready-made lists (flipping, herbs, ores, cloth, enchanting, raid consumables and more) plus your own.', 'Neuf listes prêtes (revente, herbes, minerais, tissus, enchantement, consommables de raid et plus) en plus des vôtres.')],
       [b('Real charts', 'De vrais graphiques'), b('Candles, line or area; 1H to 1W; moving averages, Bollinger bands, RSI and MACD; compare two items.', 'Chandeliers, ligne ou aire; de 1 h à 1 semaine; moyennes mobiles, bandes de Bollinger, RSI et MACD; comparez deux objets.')],
       [b('Deals and flips', 'Aubaines et reventes'), b('Items listed below their 7-day average, and a flip finder between your faction house and Blackwater.', 'Les objets sous leur moyenne de 7 jours, et un chercheur de reventes entre votre hôtel de faction et Blackwater.')],
@@ -196,7 +197,7 @@ export const products = [
     ],
     install: [
       { title: b('On the web', 'Sur le Web'), status: 'live', steps: [
-        b('Open <a href="/goblin-ledger/app/">kcaron.top/goblin-ledger/app</a> on a phone or a computer.', 'Ouvrez <a href="/goblin-ledger/app/">kcaron.top/goblin-ledger/app</a> sur un téléphone ou un ordinateur.'),
+        b('Open <a href="/goldcandle/app/">kcaron.top/goldcandle/app</a> on a phone or a computer.', 'Ouvrez <a href="/goldcandle/app/">kcaron.top/goldcandle/app</a> sur un téléphone ou un ordinateur.'),
         b('Pick your realm group and faction. You can change them any time from the house button at the top.', 'Choisissez votre groupe de royaumes et votre faction. Vous pouvez les changer en tout temps avec le bouton de l’hôtel, en haut.'),
         b('To keep it on your phone, use your browser’s <strong>Add to Home screen</strong>.', 'Pour le garder sur votre téléphone, utilisez <strong>Ajouter à l’écran d’accueil</strong> dans votre navigateur.')
       ] },
@@ -224,11 +225,11 @@ export const products = [
         b('For a whole list, use <strong>Deal alerts</strong> on the <strong>Alerts</strong> tab. On the web, keep the page open and allow notifications.', 'Pour une liste entière, utilisez <strong>Alertes d’aubaines</strong> dans l’onglet <strong>Alertes</strong>. Sur le Web, gardez la page ouverte et autorisez les notifications.')
       ] },
       { title: b('Link to an item', 'Partager un lien vers un objet'), steps: [
-        b('Every item has a stable address: <code>kcaron.top/goblin-ledger/app/?house=&lt;house&gt;&amp;item=&lt;item ID&gt;</code>.', 'Chaque objet a une adresse stable : <code>kcaron.top/goblin-ledger/app/?house=&lt;hôtel&gt;&amp;item=&lt;numéro&gt;</code>.'),
+        b('Every item has a stable address: <code>kcaron.top/goldcandle/app/?house=&lt;house&gt;&amp;item=&lt;item ID&gt;</code>.', 'Chaque objet a une adresse stable : <code>kcaron.top/goldcandle/app/?house=&lt;hôtel&gt;&amp;item=&lt;numéro&gt;</code>.'),
         b('The market recaps in Discord link every item this way, so a tap opens its chart.', 'Les résumés du marché dans Discord lient chaque objet ainsi : un toucher ouvre son graphique.')
       ] }
     ],
-    more: b('Prefer not to use Google Play? The <a href="https://github.com/kevincaron28/Trading-Wow/releases/latest/download/goldline.apk">APK is on GitHub</a>. Privacy: <a href="/goldline/privacy/">Goblin Ledger privacy policy</a>. Goblin Ledger is an independent fan project, not affiliated with Blizzard Entertainment.', 'Vous préférez éviter Google Play? L’<a href="https://github.com/kevincaron28/Trading-Wow/releases/latest/download/goldline.apk">APK est sur GitHub</a>. Confidentialité : <a href="/fr/goldline/privacy/">politique de confidentialité de Goblin Ledger</a>. Goblin Ledger est un projet de fan indépendant, sans affiliation avec Blizzard Entertainment.')
+    more: b('Prefer not to use Google Play? The <a href="https://github.com/kevincaron28/Trading-Wow/releases/latest/download/goldline.apk">APK is on GitHub</a>. Privacy: <a href="/goldline/privacy/">GoldCandle privacy policy</a>. GoldCandle is an independent fan project, not affiliated with Blizzard Entertainment.', 'Vous préférez éviter Google Play? L’<a href="https://github.com/kevincaron28/Trading-Wow/releases/latest/download/goldline.apk">APK est sur GitHub</a>. Confidentialité : <a href="/fr/goldline/privacy/">politique de confidentialité de GoldCandle</a>. GoldCandle est un projet de fan indépendant, sans affiliation avec Blizzard Entertainment.')
   },
   {
     slug: 'lantern-deck', name: 'Lantern Deck', theme: 'lantern', icon: 'lantern-deck/icon.webp',
@@ -321,4 +322,4 @@ export const comingAddons = [
 ];
 
 export const addonInstall = { curseforge: curseforgeSteps, manual: manualSteps };
-export const goblinTesterSteps = playTesterSteps('top.kcaron.goldline', b('Keep the app installed and opted in for at least 14 days. That’s what lets Goblin Ledger go public on Google Play.', 'Gardez l’application installée et restez inscrit au moins 14 jours. C’est ce qui permet à Goblin Ledger de sortir publiquement sur Google Play.'));
+export const goblinTesterSteps = playTesterSteps('top.kcaron.goldline', b('Keep the app installed and opted in for at least 14 days. That’s what lets GoldCandle go public on Google Play.', 'Gardez l’application installée et restez inscrit au moins 14 jours. C’est ce qui permet à GoldCandle de sortir publiquement sur Google Play.'));

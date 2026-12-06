@@ -14,8 +14,8 @@ export const pages = [
   '/',
   '/guilded/',
   '/cardstead/',
-  '/goblin-ledger/',
-  '/goblin-ledger/testers/',
+  '/goldcandle/',
+  '/goldcandle/testers/',
   '/lantern-deck/',
   '/pied-marin/',
   '/addons/',
@@ -31,13 +31,13 @@ export const pages = [
 // Pages that carry no ads (no consent banner, no Google script): short pages, forms of contact, legal text and
 // listings. Ads belong only on pages with substantial original text.
 export const adFreePages = new Set([
-  '/', '/goblin-ledger/testers/', '/pied-marin/', '/addons/', '/about/', '/contact/', '/articles/', '/privacy/', '/goldline/privacy/', '/remove-ads/'
+  '/', '/goldcandle/testers/', '/pied-marin/', '/addons/', '/about/', '/contact/', '/articles/', '/privacy/', '/goldline/privacy/', '/remove-ads/'
 ]);
 // Pages kept out of search results and out of the sitemap: thin by design (a how-to-join sheet, the supporter page).
-export const noindexPages = new Set(['/goblin-ledger/testers/', '/remove-ads/']);
+export const noindexPages = new Set(['/goldcandle/testers/', '/remove-ads/']);
 
-// The Goblin Ledger web app (one build for both languages; the app has its own language setting).
-// Item links: /goblin-ledger/app/?house=<house id>&item=<item id>
-export const goblinLedgerApp = '/goblin-ledger/app/';
+// The GoldCandle web app (one build for both languages; the app has its own language setting).
+// Item links: /goldcandle/app/?house=<house id>&item=<item id>
+export const goldCandleApp = '/goldcandle/app/';
 
 export const french = path => path === '/' ? '/fr/' : '/fr' + path;

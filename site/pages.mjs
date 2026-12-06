@@ -1,6 +1,6 @@
 import { copy, github, origin } from './content.mjs';
 import { addonInstall, addons, comingAddons, discord, goblinTesterSteps, products, statusLabels } from './products.mjs';
-import { adFreePages, french, goblinLedgerApp, noindexPages } from '../worker/routes.mjs';
+import { adFreePages, french, goldCandleApp, noindexPages } from '../worker/routes.mjs';
 import { articles } from './articles.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
@@ -13,7 +13,7 @@ const isExternal = href => /^https?:/.test(href);
 const button = (href, label, outline = false) =>
   `<a class="button${outline ? ' button-outline' : ''}" href="${escape(href)}">${escape(label)} ${isExternal(href) ? external : arrow}</a>`;
 const productBySlug = slug => products.find(product => product.slug === slug);
-const nav = ['guilded', 'cardstead', 'goblin-ledger'];
+const nav = ['guilded', 'cardstead', 'goldcandle'];
 
 function layout(lang, path, { title, description, theme = '', body, consent = !adFreePages.has(path) }) {
   const t = copy[lang];
@@ -144,7 +144,7 @@ function tile(lang, { href, theme = '', label: eyebrow, title, icon, text, statu
 
 export function renderHome(lang) {
   const t = copy[lang];
-  const featured = ['guilded', 'cardstead', 'goblin-ledger'].map(productBySlug);
+  const featured = ['guilded', 'cardstead', 'goldcandle'].map(productBySlug);
   const lantern = productBySlug('lantern-deck');
   const fishing = productBySlug('pied-marin');
   const duels = comingAddons[0];
@@ -240,7 +240,7 @@ export function renderProduct(slug, lang) {
   const t = copy[lang];
   const product = productBySlug(slug);
   const path = `/${slug}/`;
-  const resolve = href => isExternal(href) || href.startsWith('/') ? (href.startsWith('/') && !href.startsWith(goblinLedgerApp) ? at(lang, href) : href) : at(lang, path) + href;
+  const resolve = href => isExternal(href) || href.startsWith('/') ? (href.startsWith('/') && !href.startsWith(goldCandleApp) ? at(lang, href) : href) : at(lang, path) + href;
   const phones = product.shots.filter(shot => shot.frame === 'phone').slice(0, 2);
   const media = phones.length
     ? `<div class="band-media">${phones.map((shot, index) => framed(shot, lang, index === 0)).join('')}</div>`
@@ -276,11 +276,11 @@ export function renderProduct(slug, lang) {
 
 export function renderGoblinTesters(lang) {
   const t = copy[lang];
-  const product = productBySlug('goblin-ledger');
+  const product = productBySlug('goldcandle');
   const body = `<main id="main">
     ${productHero(lang, {
-      crumb: `<a class="crumb" href="${at(lang, '/goblin-ledger/')}"><span aria-hidden="true">←</span> Goblin Ledger</a>`,
-      eyebrow: 'Goblin Ledger · Android', name: t.testersTitle,
+      crumb: `<a class="crumb" href="${at(lang, '/goldcandle/')}"><span aria-hidden="true">←</span> GoldCandle</a>`,
+      eyebrow: 'GoldCandle · Android', name: t.testersTitle,
       icon: `<img src="/assets/products/${product.icon}" width="72" height="72" alt="">`,
       badgeHtml: `<div class="badges"><span class="badge badge-testing">Android <b>${statusLabels.testing[lang]}</b></span></div>`,
       tagline: t.testersIntro,
@@ -289,10 +289,10 @@ export function renderGoblinTesters(lang) {
     <div class="shell blocks">
       ${block('steps', 0, t.testersSteps, `<ol class="big-steps">${goblinTesterSteps.slice(0, 3).map(step => `<li>${step[lang]}</li>`).join('')}</ol>
         <p class="note">${goblinTesterSteps[3][lang]} ${t.testersHelp} <a href="${discord}">Discord</a>.</p>`)}
-      ${block('web', 1, t.testersWeb, `<div class="actions">${button(goblinLedgerApp, t.openApp)}${button(at(lang, '/goblin-ledger/'), product.name, true)}</div>`)}
+      ${block('web', 1, t.testersWeb, `<div class="actions">${button(goldCandleApp, t.openApp)}${button(at(lang, '/goldcandle/'), product.name, true)}</div>`)}
     </div>
   </main>`;
-  return layout(lang, '/goblin-ledger/testers/', { title: t.testersTitle, description: t.testersIntro, theme: 'goblin', body });
+  return layout(lang, '/goldcandle/testers/', { title: t.testersTitle, description: t.testersIntro, theme: 'goblin', body });
 }
 
 function addonCard(addon, lang, coming = false) {
@@ -369,7 +369,7 @@ export function renderGoldlinePrivacy(lang) {
   const t = copy[lang];
   const section = (id, heading, body) => `<section aria-labelledby="${id}"><h2 id="${id}">${heading}</h2>${body}</section>`;
   return layout(lang, '/goldline/privacy/', { title: t.goldlinePrivacyTitle, description: t.goldlinePrivacyDescription, theme: 'goblin', consent: false, body: `<main id="main" class="shell text-page">
-    <a class="crumb" href="${at(lang, '/goblin-ledger/')}"><span aria-hidden="true">←</span> Goblin Ledger</a>
+    <a class="crumb" href="${at(lang, '/goldcandle/')}"><span aria-hidden="true">←</span> GoldCandle</a>
     <h1>${t.goldlinePrivacyTitle}</h1><p>${t.goldlinePrivacyDescription}</p>
     ${section('goldline-collect', t.gpCollectHeading, `<p>${t.gpCollect}</p>`)}
     ${section('goldline-ads', t.gpAdsHeading, t.gpAds)}
@@ -454,6 +454,6 @@ export function renderPage(path, lang) {
   if (path === '/privacy/') return renderPrivacy(lang);
   if (path === '/remove-ads/') return renderRemoveAds(lang);
   if (path === '/goldline/privacy/') return renderGoldlinePrivacy(lang);
-  if (path === '/goblin-ledger/testers/') return renderGoblinTesters(lang);
+  if (path === '/goldcandle/testers/') return renderGoblinTesters(lang);
   return renderProduct(path.slice(1, -1), lang);
 }
