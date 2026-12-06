@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-DH8oA3U9.js","./weekly-E9kr_XWs.js","./weekly-B0QrVfzU.css"])))=>i.map(i=>d[i]);
-import{Tt as e,qt as t}from"./weekly-E9kr_XWs.js";var n=t(`CapacitorBackgroundRunner`,{web:()=>e(()=>import(`./web-DH8oA3U9.js`).then(e=>new e.BackgroundRunnerWeb),__vite__mapDeps([0,1,2]),import.meta.url)});export{n as BackgroundRunner};
