@@ -1,6 +1,7 @@
 import { createOwnerResources } from './private-resources.mjs';
 import { resources } from './owner-manifest.mjs';
 import { french, goblinLedgerApp, pages } from './routes.mjs';
+import { isSupporter, redeem, REMOVE_ADS_PATHS, withoutAds } from './supporter.mjs';
 
 const ownerResources = createOwnerResources({ resources });
 const languagePaths = new Map([
@@ -15,6 +16,13 @@ export function createSite({ site: headers, app: appHeaders }) {
     if (ownerResponse) return ownerResponse;
 
     const url = new URL(request.url);
+    // The one form on the site: a supporter code on /remove-ads/ (supporter.mjs).
+    const form = request.method === 'POST' && REMOVE_ADS_PATHS.includes(url.pathname);
+    if (form) {
+      const answer = await redeem(request, env, url.pathname);
+      for (const [name, value] of Object.entries(headers)) if (!answer.headers.has(name)) answer.headers.set(name, value);
+      return answer;
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
@@ -48,10 +56,14 @@ export function createSite({ site: headers, app: appHeaders }) {
       url.pathname = '/googlefc463a9e1454c920.txt';
       return env.ASSETS.fetch(new Request(url, request));
     }
-    const asset = await env.ASSETS.fetch(request);
-    const response = new Response(asset.body, asset);
     const app = url.pathname.startsWith(goblinLedgerApp);
+    const asset = !app && isSupporter(request) ? await withoutAds(request, env) : await env.ASSETS.fetch(request);
+    const response = new Response(asset.body, asset);
     for (const [name, value] of Object.entries(app ? appHeaders : headers)) response.headers.set(name, value);
+    // Only the supporter page has a form, and it posts to itself.
+    if (REMOVE_ADS_PATHS.includes(path)) {
+      response.headers.set('Content-Security-Policy', response.headers.get('Content-Security-Policy').replace("form-action 'none'", "form-action 'self'"));
+    }
     if ((url.pathname === '/ads.txt' || url.pathname === '/app-ads.txt') && response.ok) {
       response.headers.set('Content-Type', 'text/plain; charset=utf-8');
     }

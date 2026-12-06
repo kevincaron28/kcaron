@@ -267,6 +267,11 @@ figcaption { margin-top: .6rem; color: var(--muted); font-size: .88rem; line-hei
 .text-page p + p, .text-page ul { margin-top: .8rem; }
 .text-page > p:first-of-type { color: var(--muted); font-size: 1.1rem; }
 .text-page li + li { margin-top: .4rem; }
+.text-page .notice { display: none; margin-top: 1.2rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
+.text-page .notice:target { display: block; }
+.code-form { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: .9rem; }
+.code-form input { flex: 1 1 16rem; min-height: 44px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; }
+.code-form button { cursor: pointer; font: inherit; }
 
 .footer { margin-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--line); background: var(--paper-2); }
 .footer-inner { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 2rem; padding: 2.6rem 0 3rem; }
