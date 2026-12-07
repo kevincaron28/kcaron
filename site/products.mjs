@@ -64,6 +64,7 @@ export const products = [
       [b('Dungeon runs and scores', 'Donjons et pointages'), b('Runs are recorded automatically, scored, posted as cards and ranked on guildedwow.com.', 'Les sorties sont enregistrées automatiquement, notées, publiées en cartes et classées sur guildedwow.com.')],
       [b('Crafting and the guild map', 'Artisanat et carte de guilde'), b('Find who can craft what, post crafting orders and see guildmates on the world map.', 'Trouvez qui peut fabriquer quoi, publiez des commandes et voyez vos membres sur la carte du monde.')],
       [b('Ready checks and gear', 'Appels et équipement'), b('Every ready check also checks gear, enchants and consumables, so the raid lead knows who to nudge.', 'Chaque appel vérifie aussi l’équipement, les enchantements et les consommables, pour savoir qui relancer.')],
+      [b('Auction house prices', 'Prix de l’hôtel des ventes'), b('<code>/craft market</code> shows GoldCandle prices in Discord and sends you a DM when an item crosses your price.', '<code>/craft market</code> affiche les prix de GoldCandle dans Discord et vous écrit quand un objet franchit votre prix.')],
       [b('Discord sync', 'Synchronisation Discord'), b('The companion uploads your saved data after each session; the bot turns it into posts, leaderboards and recaps.', 'Le compagnon envoie vos données après chaque session; le bot en fait des publications, des classements et des résumés.')]
     ],
     install: [
@@ -78,10 +79,10 @@ export const products = [
         b('Run <code>/setup start</code> for the guided setup. Guilded Lite works right away.', 'Lancez <code>/setup start</code> pour la configuration guidée. Guilded Lite fonctionne tout de suite.'),
         b('Addon sync and seasons unlock once your server is approved. Ask in the <a href="' + discord + '">project Discord</a>.', 'La synchro de l’addon et les saisons se débloquent une fois votre serveur approuvé. Demandez dans le <a href="' + discord + '">Discord des projets</a>.')
       ] },
-      { title: b('The Android app', 'L’application Android'), status: 'testing', steps: [
-        b('The app is in closed testing on Google Play. Ask for a tester spot in the <a href="' + discord + '">project Discord</a> so your Google account is added.', 'L’application est en test fermé sur Google Play. Demandez une place de testeur dans le <a href="' + discord + '">Discord des projets</a> pour que votre compte Google soit ajouté.'),
-        b('Open <a href="https://play.google.com/apps/testing/top.kcaron.guilded">the testing page</a> on your phone and tap <strong>Become a tester</strong>.', 'Ouvrez <a href="https://play.google.com/apps/testing/top.kcaron.guilded">la page de test</a> sur votre téléphone et touchez <strong>Devenir testeur</strong>.'),
-        b('Install <a href="https://play.google.com/store/apps/details?id=top.kcaron.guilded">Guilded from Google Play</a>, then sign in with Discord.', 'Installez <a href="https://play.google.com/store/apps/details?id=top.kcaron.guilded">Guilded depuis Google Play</a>, puis connectez-vous avec Discord.')
+      { title: b('The Android app', 'L’application Android'), status: 'live', steps: [
+        b('Install <a href="https://play.google.com/store/apps/details?id=top.kcaron.guilded">Guilded from Google Play</a>.', 'Installez <a href="https://play.google.com/store/apps/details?id=top.kcaron.guilded">Guilded depuis Google Play</a>.'),
+        b('Open it and sign in with Discord to see your guild, raids and characters.', 'Ouvrez-la et connectez-vous avec Discord pour voir votre guilde, vos raids et vos personnages.'),
+        b('For auction house prices, get <a href="/goldcandle/">GoldCandle</a> too: it shares your Guilded Market sales and profit on its <strong>My trading</strong> page.', 'Pour les prix de l’hôtel des ventes, prenez aussi <a href="/fr/goldcandle/">GoldCandle</a> : il montre vos ventes et profits de Guilded Market dans sa page <strong>Mon trading</strong>.')
       ] }
     ],
     guides: [
@@ -118,7 +119,7 @@ export const products = [
     category: b('Pokémon TCG prices for Canada', 'Prix Pokémon TCG pour le Canada'),
     tagline: b('Price checks in Canadian dollars, plus drop alerts in beta, for Pokémon TCG collectors in Canada.', 'Des prix en dollars canadiens, et des alertes d’arrivage en bêta, pour les collectionneurs Pokémon TCG au Canada.'),
     summary: b('Cardstead shows what cards and sealed products are worth in CA$, with where the price comes from, how recent it is and how sure it is. It also keeps your watchlist and set checklists, and follows drops and restocks at Canadian shops (Drops is in beta, so it can miss a restock). No account needed. The web app has no ads; the Android app shows one banner ad on the Prices and Sets screens.', 'Cardstead montre ce que valent les cartes et les produits scellés en $ CA, avec la source du prix, sa date et son niveau de confiance. Il garde aussi votre liste de suivi et vos listes d’extensions, et suit les arrivages dans les boutiques canadiennes (Arrivages est en bêta : un arrivage peut lui échapper). Aucun compte requis. L’application Web n’a aucune publicité; l’application Android affiche une bannière publicitaire sur les écrans Prix et Extensions.'),
-    statuses: [['live', b('Web app', 'Application Web')], ['testing', b('Android app', 'Application Android')]],
+    statuses: [['live', b('Web app', 'Application Web')], ['live', b('Android app', 'Application Android')]],
     links: [
       { href: 'https://pokeflip-studio.vercel.app/', label: b('Open Cardstead', 'Ouvrir Cardstead'), primary: true },
       { href: 'https://play.google.com/apps/testing/top.kcaron.cardstudio', label: b('Become an Android tester', 'Devenir testeur Android') }
@@ -177,7 +178,7 @@ export const products = [
     statuses: [['live', b('Web app', 'Application Web')], ['testing', b('Android app', 'Application Android')]],
     links: [
       { href: '/goldcandle/app/', label: b('Open the web app', 'Ouvrir l’application Web'), primary: true },
-      { href: 'testers/', label: b('Become an Android tester', 'Devenir testeur Android'), local: true }
+      { href: 'https://play.google.com/store/apps/details?id=top.kcaron.goldline', label: b('Get it on Google Play', 'Disponible sur Google Play') }
     ],
     shots: [
       wide('goldcandle/feature', b('The GoldCandle kobold, a gold candle on his helmet and a gold coin in his paws, beside a rising price chart', 'Le kobold de GoldCandle, une chandelle dorée sur son casque et une pièce d’or dans les pattes, à côté d’un graphique de prix en hausse'), b('Meet the GoldCandle kobold', 'Voici le kobold de GoldCandle'), 1024, 500),
@@ -193,7 +194,8 @@ export const products = [
       [b('Real charts', 'De vrais graphiques'), b('Candles, line or area; 1H to 1W; moving averages, Bollinger bands, RSI and MACD; compare two items.', 'Chandeliers, ligne ou aire; de 1 h à 1 semaine; moyennes mobiles, bandes de Bollinger, RSI et MACD; comparez deux objets.')],
       [b('Deals and flips', 'Aubaines et reventes'), b('Items listed below their 7-day average, and a flip finder between your faction house and Blackwater.', 'Les objets sous leur moyenne de 7 jours, et un chercheur de reventes entre votre hôtel de faction et Blackwater.')],
       [b('Alerts', 'Alertes'), b('Price above or below a level, and deal alerts on a whole list. On Android they run in the background.', 'Prix au-dessus ou en dessous d’un seuil, et alertes d’aubaines sur une liste entière. Sur Android, elles tournent en arrière-plan.')],
-      [b('Every realm group', 'Tous les groupes de royaumes'), b('PvP and the other realm groups, Alliance, Horde and Blackwater, in English or French, dark or light.', 'JcJ et les autres groupes de royaumes, Alliance, Horde et Blackwater, en français ou en anglais, sombre ou clair.')]
+      [b('Every region and realm group', 'Toutes les régions et tous les groupes de royaumes'), b('Americas, Europe, Korea and Taiwan; PvP and the other realm groups, Alliance, Horde and Blackwater, in English or French, dark or light.', 'Amériques, Europe, Corée et Taïwan; JcJ et les autres groupes de royaumes, Alliance, Horde et Blackwater, en français ou en anglais, sombre ou clair.')],
+      [b('With Guilded', 'Avec Guilded'), b('Price alerts in Discord through the Guilded bot, and your own sales and profit from the Guilded Market addon on <strong>My trading</strong>.', 'Des alertes de prix dans Discord par le bot Guilded, et vos ventes et profits de l’addon Guilded Market dans <strong>Mon trading</strong>.')]
     ],
     install: [
       { title: b('On the web', 'Sur le Web'), status: 'live', steps: [
@@ -201,7 +203,11 @@ export const products = [
         b('Pick your realm group and faction. You can change them any time from the house button at the top.', 'Choisissez votre groupe de royaumes et votre faction. Vous pouvez les changer en tout temps avec le bouton de l’hôtel, en haut.'),
         b('To keep it on your phone, use your browser’s <strong>Add to Home screen</strong>.', 'Pour le garder sur votre téléphone, utilisez <strong>Ajouter à l’écran d’accueil</strong> dans votre navigateur.')
       ] },
-      { title: b('Android app (closed testing)', 'Application Android (test fermé)'), status: 'testing', steps: playTesterSteps('top.kcaron.goldline'), more: b('The same steps on their own page: <a href="testers/">become a tester</a>.', 'Les mêmes étapes sur leur propre page : <a href="testers/">devenir testeur</a>.') }
+      { title: b('Android app', 'Application Android'), status: 'live', steps: [
+        b('Install <a href="https://play.google.com/store/apps/details?id=top.kcaron.goldline">GoldCandle from Google Play</a>.', 'Installez <a href="https://play.google.com/store/apps/details?id=top.kcaron.goldline">GoldCandle depuis Google Play</a>.'),
+        b('Pick your region, realm group and faction. Add the home-screen widget to keep an eye on your list.', 'Choisissez votre région, votre groupe de royaumes et votre faction. Ajoutez le widget d’écran d’accueil pour garder un œil sur votre liste.'),
+        b('Playing in a guild? <a href="/guilded/">Guilded</a> brings GoldCandle prices and alerts to your Discord with <code>/craft market</code>.', 'Vous jouez en guilde? <a href="/fr/guilded/">Guilded</a> amène les prix et les alertes de GoldCandle dans votre Discord avec <code>/craft market</code>.')
+      ] }
     ],
     guides: [
       { title: b('Follow an item', 'Suivre un objet'), steps: [
