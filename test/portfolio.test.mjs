@@ -4,6 +4,7 @@ import { runInNewContext } from 'node:vm';
 import test from 'node:test';
 import worker from '../dist/_worker.js/index.js';
 import { articles } from '../site/articles.mjs';
+import { products } from '../site/products.mjs';
 import { adFreePages, articleSlugs, french, noindexPages, pages } from '../worker/routes.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
@@ -217,6 +218,14 @@ test('privacy, robots and ads.txt satisfy the AdSense publisher requirements', a
   const ads = await worker.fetch(new Request('https://kcaron.top/ads.txt'), env);
   assert.equal(ads.status, 200);
   assert.match(await ads.text(), /pub-6948243189424271, DIRECT, f08c47fec0942fa0/);
+});
+
+test('GoldCandle Android production is live and Google Play is the primary CTA', () => {
+  const product = products.find(({ slug }) => slug === 'goldcandle');
+  assert.ok(product);
+  assert.equal(product.statuses.find(([, name]) => name.en === 'Android app')[0], 'live');
+  assert.equal(product.links.find(({ primary }) => primary).href, 'https://play.google.com/store/apps/details?id=top.kcaron.goldline');
+  assert.ok(product.links.some(({ href }) => href === '/goldcandle/app/'));
 });
 
 test('the GoldCandle tester page gives the three steps and links the web app', async () => {
