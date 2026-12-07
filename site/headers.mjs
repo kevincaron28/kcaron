@@ -16,7 +16,8 @@ export function publicHeaders(consent) {
   };
 }
 
-// The GoldCandle web app reads prices from data.kcaron.top (GitHub as a backup), shows Blizzard's item icons and
+// The GoldCandle web app reads prices from data.kcaron.top (GitHub as a backup) and a player's own trading summary
+// from the Guilded bot (guilded.kcaron.top, My trading), shows Blizzard's item icons and
 // sets styles from script (chart library). It carries no ads, so Google is not allowed here.
 export function appHeaders() {
   return {
@@ -24,6 +25,6 @@ export function appHeaders() {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
-    'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://data.kcaron.top https://raw.githubusercontent.com https://github.com; img-src 'self' data: blob: https://render.worldofwarcraft.com; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+    'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://data.kcaron.top https://guilded.kcaron.top https://raw.githubusercontent.com https://github.com; img-src 'self' data: blob: https://render.worldofwarcraft.com; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
   };
 }

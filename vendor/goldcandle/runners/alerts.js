@@ -9,17 +9,26 @@
 var BASES = ["https://data.kcaron.top/", "https://raw.githubusercontent.com/kevincaron28/Trading-Wow/data/"];
 var STALE_AFTER_SECONDS = 3 * 3600;
 
+// Houses outside the US are their ID plus the region's base (EU 113 is 1113, src/data/live.ts REGION_BASE); their
+// files are on R2 only, under the region's folder.
+var REGION_DIRS = { 1: "eu/", 2: "kr/", 3: "tw/" };
+function latestPath(house) {
+  var dir = REGION_DIRS[Math.floor(house / 1000)];
+  return dir ? dir + "latest/" + (house % 1000) + ".json" : "latest/" + house + ".json";
+}
+
 async function latestItems(house) {
-  for (var b = 0; b < BASES.length; b++) {
+  var bases = house >= 1000 ? BASES.slice(0, 1) : BASES;
+  for (var b = 0; b < bases.length; b++) {
     try {
-      var res = await fetch(BASES[b] + "latest/" + house + ".json?t=" + Math.floor(Date.now() / 600000));
+      var res = await fetch(bases[b] + latestPath(house) + "?t=" + Math.floor(Date.now() / 600000));
       if (!res.ok) continue;
       var file = await res.json();
       // A stalled R2 copy (snapshot over 3 hours old) must not hide newer prices on GitHub; and prices that are still
       // over 3 hours old on the last source fire nothing: an old lowest buyout is usually gone (src/lib/live.ts,
       // STALE_AFTER_SECONDS).
       var stale = (file.t || 0) < Date.now() / 1000 - STALE_AFTER_SECONDS;
-      if (stale && b < BASES.length - 1) continue;
+      if (stale && b < bases.length - 1) continue;
       if (stale) return null;
       return file.items || {};
     } catch (e) {
@@ -107,6 +116,59 @@ addEventListener("syncAlerts", function (resolve, reject, args) {
   }
 });
 
+// Home-screen widget (android/.../GoldCandleWidget.java): the app sends the watchlist's first items and their house;
+// each check below rewrites "widgetRows" (the widget reads this runner's preferences). Rows repeat src/lib/widget.ts.
+addEventListener("syncWidget", function (resolve, reject, args) {
+  try {
+    CapacitorKV.set("widgetConfig", JSON.stringify(args || {}));
+    resolve();
+  } catch (e) {
+    reject(e);
+  }
+});
+
+function changeText(pct, lang) {
+  if (pct == null || !isFinite(pct)) return "–";
+  var text = (pct > 0 ? "+" : "") + pct.toFixed(1);
+  return lang === "fr" ? text.replace(".", ",") + " %" : text + "%";
+}
+
+function fullMoney(copper, lang) {
+  var g = Math.floor(copper / 10000);
+  var s = Math.floor((copper % 10000) / 100);
+  var c = copper % 100;
+  var parts = [];
+  if (g > 0) parts.push(g.toLocaleString(lang === "fr" ? "fr-CA" : "en-US").replace(/ | /g, " ") + "g");
+  if (s > 0) parts.push(s + "s");
+  if (c > 0 || parts.length === 0) parts.push(c + "c");
+  return parts.join(" ");
+}
+
+function widgetRows(config, items, now) {
+  var lang = config.lang || "en";
+  var rows = (config.items || []).slice(0, 4).map(function (id) {
+    var row = items[id];
+    var market = row ? row[1] : 0;
+    var prev = row ? row[4] : 0;
+    var pct = market > 0 && prev > 0 ? ((market - prev) / prev) * 100 : null;
+    return {
+      name: (config.names || {})[id] || "#" + id,
+      price: market > 0 ? fullMoney(market, lang) : "–",
+      change: changeText(pct, lang),
+      dir: pct == null || Math.abs(pct) < 0.05 ? 0 : pct > 0 ? 1 : -1,
+    };
+  });
+  return { title: config.title || "GoldCandle", house: config.houseLabel || "", updated: now, rows: rows };
+}
+
+async function refreshWidget(now, quotes) {
+  var config = readJson("widgetConfig", null);
+  if (!config || !config.items || config.items.length === 0) return;
+  var items = quotes[config.house] || (await latestItems(config.house));
+  if (!items) return;
+  CapacitorKV.set("widgetRows", JSON.stringify(widgetRows(config, items, now)));
+}
+
 addEventListener("popFired", function (resolve, reject) {
   try {
     var fired = readJson("fired", []);
@@ -126,7 +188,10 @@ addEventListener("checkAlerts", async function (resolve, reject) {
       return a.active;
     });
     var watches = readJson("deals", []);
-    if (active.length === 0 && watches.length === 0) return resolve();
+    if (active.length === 0 && watches.length === 0) {
+      await refreshWidget(Math.floor(Date.now() / 1000), {});
+      return resolve();
+    }
     var lang = (CapacitorKV.get("lang") || {}).value || "en";
     var names = readJson("names", {});
     var houses = [];
@@ -185,6 +250,7 @@ addEventListener("checkAlerts", async function (resolve, reject) {
       CapacitorKV.set("dealFired", JSON.stringify(dealFired));
     }
     if (notes.length > 0) CapacitorNotifications.schedule(notes);
+    await refreshWidget(now, quotes);
     resolve();
   } catch (e) {
     reject(e);
