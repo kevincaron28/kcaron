@@ -175,10 +175,10 @@ export const products = [
     category: b('WoW Forever auction house prices', 'Prix de l’hôtel des ventes de WoW Forever'),
     tagline: b('Live auction house prices, charts and market indexes for WoW Forever, on the web and on Android.', 'Les prix de l’hôtel des ventes en direct, des graphiques et des indices de marché pour WoW Forever, sur le Web et sur Android.'),
     summary: b('GoldCandle reads Blizzard’s official auction house data for WoW Forever every hour and turns it into charts you can actually use: watchlists, movers, deals, flips between houses and a weekly recap. Free, no account; the Android app shows a small banner ad.', 'GoldCandle lit les données officielles de l’hôtel des ventes de WoW Forever chaque heure et en fait des graphiques vraiment utiles : listes de suivi, variations, aubaines, reventes entre hôtels et un résumé de la semaine. Gratuit, sans compte; l’application Android affiche une petite bannière publicitaire.'),
-    statuses: [['live', b('Web app', 'Application Web')], ['testing', b('Android app', 'Application Android')]],
+    statuses: [['live', b('Web app', 'Application Web')], ['live', b('Android app', 'Application Android')]],
     links: [
-      { href: '/goldcandle/app/', label: b('Open the web app', 'Ouvrir l’application Web'), primary: true },
-      { href: 'https://play.google.com/store/apps/details?id=top.kcaron.goldline', label: b('Get it on Google Play', 'Disponible sur Google Play') }
+      { href: 'https://play.google.com/store/apps/details?id=top.kcaron.goldline', label: b('Get it on Google Play', 'Disponible sur Google Play'), primary: true },
+      { href: '/goldcandle/app/', label: b('Open the web app', 'Ouvrir l’application Web') }
     ],
     shots: [
       wide('goldcandle/feature', b('The GoldCandle kobold, a gold candle on his helmet and a gold coin in his paws, beside a rising price chart', 'Le kobold de GoldCandle, une chandelle dorée sur son casque et une pièce d’or dans les pattes, à côté d’un graphique de prix en hausse'), b('Meet the GoldCandle kobold', 'Voici le kobold de GoldCandle'), 1024, 500),
