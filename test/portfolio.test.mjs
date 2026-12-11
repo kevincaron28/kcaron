@@ -5,7 +5,7 @@ import test from 'node:test';
 import worker from '../dist/_worker.js/index.js';
 import { articles } from '../site/articles.mjs';
 import { products } from '../site/products.mjs';
-import { adFreePages, articleSlugs, french, noindexPages, pages } from '../worker/routes.mjs';
+import { adFreePages, adLoader, articleSlugs, french, noindexPages, pages } from '../worker/routes.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const routes = pages.flatMap(path => [[path, 'en-CA', french(path)], [french(path), 'fr-CA', path]]);
@@ -17,9 +17,17 @@ test('all published pages resolve assets, links, section anchors and their trans
     assert.equal((html.match(/<h1>/g) ?? []).length, 1);
     assert.ok(html.includes(`rel="canonical" href="https://kcaron.top${path}"`));
     assert.ok(html.includes(`href="https://kcaron.top${alternate}"`));
-    assert.doesNotMatch(html, /\{\{GUILDED_VERSION\}\}|guilded\.kcaron\.top|googlesyndication\.com/);
-    if (adFreePages.has(path.replace(/^\/fr\//, '/'))) assert.doesNotMatch(html, /<script/, path);
-    else assert.ok(html.includes('<script src="/consent.js" defer></script>'));
+    assert.doesNotMatch(html, /\{\{GUILDED_VERSION\}\}|guilded\.kcaron\.top/);
+    const english = path.replace(/^\/fr\//, '/');
+    // The AdSense loader is in the <head> of every indexed page, so Google's reviewer finds it without a click.
+    if (noindexPages.has(english)) assert.doesNotMatch(html, /<script/, path);
+    else assert.ok(html.split('</head>')[0].includes(adLoader), path);
+    if (adFreePages.has(english)) {
+      assert.doesNotMatch(html, /consent\.js|data-ads="1"/, path);
+    } else {
+      assert.ok(html.includes('<script src="/ads-config.js" data-ads="1"></script>'), path);
+      assert.ok(html.includes('<script src="/consent.js" defer></script>'), path);
+    }
 
     for (const [, value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (!value.startsWith('/') && !value.startsWith('#')) continue;
@@ -81,13 +89,14 @@ test('legacy URLs and www redirect to their canonical page', async () => {
   assert.equal((await worker.fetch(new Request('https://www.kcaron.top/support'), {})).status, 302);
 });
 
-test('consent script loads Google only after Accept, never before a choice or after Decline', async () => {
+test('consent script only saves the choice; ads-config keeps ads non-personalised until Accept', async () => {
   const consent = await readFile(new URL('consent.js', dist), 'utf8');
+  const config = await readFile(new URL('ads-config.js', dist), 'utf8');
   const ads = await readFile(new URL('ads.txt', dist), 'utf8');
   assert.equal(ads.trim(), 'google.com, pub-6948243189424271, DIRECT, f08c47fec0942fa0');
   // AdMob reads this one for the GoldCandle Android app (the website on its Play listing).
   assert.equal(await readFile(new URL('app-ads.txt', dist), 'utf8'), ads);
-  for (const [lang, button, loads] of [['en', 'Accept', true], ['fr', 'Accepter', true], ['en', 'Decline', false], ['fr', 'Refuser', false]]) {
+  for (const [lang, button, saved] of [['en', 'Accept', 'accept'], ['fr', 'Accepter', 'accept'], ['en', 'Decline', 'decline'], ['fr', 'Refuser', 'decline']]) {
     const nodes = [];
     const element = tag => ({
       tag, children: [], appendChild(child) { this.children.push(child); child.parentNode = this; },
@@ -100,24 +109,25 @@ test('consent script loads Google only after Accept, never before a choice or af
       querySelector: () => null, getElementById: id => nodes.find(node => node.id === id)
     };
     const storage = new Map();
-    const window = { localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) } };
+    let reloads = 0;
+    const window = { localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) }, location: { reload: () => reloads++ } };
     runInNewContext(consent, { document, window });
-    assert.equal(nodes.filter(node => node.tag === 'script').length, 0);
     const learn = new URL(nodes.find(node => node.tag === 'a').href, 'https://kcaron.top');
     // "Learn more" goes straight to the privacy page in the banner's language, at the advertising section.
     assert.equal(learn.pathname, lang === 'fr' ? '/fr/privacy/' : '/privacy/');
     assert.ok((await page(learn.pathname)).includes(`id="${decodeURIComponent(learn.hash.slice(1))}"`));
     nodes.find(node => node.tag === 'button' && node.textContent === button).click();
-    const scripts = nodes.filter(node => node.tag === 'script');
-    if (!loads) {
-      assert.equal(scripts.length, 0);
-      assert.equal(window.adsbygoogle, undefined);
-      assert.equal(storage.get('kcaron_ad_consent'), 'decline');
-      continue;
-    }
-    assert.equal(scripts.length, 1);
-    assert.match(scripts[0].src, /client=ca-pub-6948243189424271$/);
-    assert.equal(window.adsbygoogle.requestNonPersonalizedAds, undefined);
+    // The loader is already in <head>: the banner never adds a script, and only a switch to Accept reloads.
+    assert.equal(nodes.filter(node => node.tag === 'script').length, 0);
+    assert.equal(storage.get('kcaron_ad_consent'), saved);
+    assert.equal(reloads, saved === 'accept' ? 1 : 0);
+  }
+  for (const [choice, ads, personalised, paused] of [[undefined, true, false, false], ['decline', true, false, false], ['accept', true, true, false], ['accept', false, true, true]]) {
+    const window = { localStorage: { getItem: () => choice } };
+    const document = { currentScript: { getAttribute: name => (name === 'data-ads' && ads ? '1' : null) } };
+    runInNewContext(config, { window, document });
+    assert.equal(window.adsbygoogle.requestNonPersonalizedAds, personalised ? undefined : 1);
+    assert.equal(window.adsbygoogle.pauseAdRequests, paused ? 1 : undefined);
   }
 });
 

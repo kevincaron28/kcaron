@@ -76,9 +76,9 @@ export const copy = {
     gpContact: "Questions about GoldCandle’s privacy:",
     gpUpdated: "Last updated 2 December 2026. GoldCandle is an independent fan project, not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc.",
     adsAnchor: 'advertising-and-cookies', adsHeading: 'Advertising and cookies',
-    adsIntro: 'This site uses Google AdSense to help pay for hosting. AdSense loads only after you choose Accept on a page that carries advertising. This site saves your choice in your browser.',
+    adsIntro: 'This site uses Google AdSense to help pay for hosting. The AdSense code is on every page, but ads are requested only on pages that carry advertising, and they are non-personalised until you choose Accept. This site saves your choice in your browser.',
     adsAccept: 'Accept allows Google to show personalised ads using information about your interests and activity.',
-    adsDecline: 'Decline loads no ads and no Google script, so Google sets no cookies through this site.',
+    adsDecline: 'Decline keeps ads non-personalised: Google does not use your interests or activity to choose them, but it may still use cookies for measurement and fraud prevention.',
     adsChange: 'To change your choice, use Cookie choices in the footer of a page that carries advertising. You can also clear this site’s data in your browser.',
     googlePrivacy: 'How Google uses information from sites that use its services', privacyContact: 'Privacy contact:',
   },
@@ -155,9 +155,9 @@ export const copy = {
     gpContact: "Questions sur la confidentialité de GoldCandle :",
     gpUpdated: "Dernière mise à jour : 2 décembre 2026. GoldCandle est un projet de fan indépendant, sans affiliation avec Blizzard Entertainment. World of Warcraft est une marque de commerce de Blizzard Entertainment, Inc.",
     adsAnchor: 'publicité-et-témoins', adsHeading: 'Publicité et témoins',
-    adsIntro: 'Ce site utilise Google AdSense pour aider à payer l’hébergement. AdSense se charge seulement si vous choisissez Accepter sur une page qui peut afficher des annonces. Ce site enregistre votre choix dans votre navigateur.',
+    adsIntro: 'Ce site utilise Google AdSense pour aider à payer l’hébergement. Le code AdSense est présent sur chaque page, mais les annonces ne sont demandées que sur les pages qui peuvent en afficher, et elles restent non personnalisées tant que vous n’avez pas choisi Accepter. Ce site enregistre votre choix dans votre navigateur.',
     adsAccept: 'Accepter permet à Google d’afficher des annonces personnalisées selon vos intérêts et votre activité.',
-    adsDecline: 'Refuser ne charge aucune annonce ni aucun script de Google; Google ne dépose donc aucun témoin par ce site.',
+    adsDecline: 'Refuser garde les annonces non personnalisées : Google n’utilise pas vos intérêts ni votre activité pour les choisir, mais peut tout de même utiliser des témoins pour la mesure et la prévention de la fraude.',
     adsChange: 'Pour modifier votre choix, utilisez Choix de témoins au bas d’une page qui peut afficher des annonces. Vous pouvez aussi effacer les données de ce site dans votre navigateur.',
     googlePrivacy: 'Comment Google utilise les données des sites qui emploient ses services', privacyContact: 'Responsable de la confidentialité :',
   }
@@ -227,8 +227,8 @@ Object.assign(copy.en, {
     store: 'The site has no accounts and no analytics of its own. The only thing it saves in your browser is your advertising choice (Accept or Decline), in local storage, so that it does not ask you again. Clearing this site’s data in your browser removes it. If you enter a supporter code on the Remove ads page, one cookie (__Host-kcaron_noads, up to 400 days) records that this browser sees no ads; it holds no name or identifier, and the code is not kept.',
     cookiesHeading: 'Cookies and Google AdSense', cookiesAnchor: 'cookies-and-google-adsense',
     cookies: [
-      'Google, as a third-party vendor, uses cookies to serve ads on this site. Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and to other sites on the internet. Google AdSense loads only on pages that carry advertising, and only after you choose Accept.',
-      'If you choose Decline, or make no choice, no ad and no Google script is loaded from this site, and Google sets no cookies through it.'
+      'Google, as a third-party vendor, uses cookies to serve ads on this site. Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and to other sites on the internet. Ads appear only on pages that carry advertising, and they are personalised only after you choose Accept.',
+      'If you choose Decline, or make no choice, ads are non-personalised. Google may still set cookies for limited purposes such as measurement and fraud prevention.'
     ],
     optOutHeading: 'How to opt out of personalised ads', optOutAnchor: 'opt-out',
     optOut: 'You can turn off personalised advertising from Google at <a class="text-link" href="https://adssettings.google.com">adssettings.google.com</a>. You can also opt out of other companies’ personalised ads at <a class="text-link" href="https://www.aboutads.info">aboutads.info</a>. You can change your choice on this site at any time with Cookie choices in the footer of a page that carries advertising.',
@@ -303,8 +303,8 @@ Object.assign(copy.fr, {
     store: 'Le site n’a ni comptes ni statistiques d’utilisation à lui. La seule chose qu’il enregistre dans votre navigateur est votre choix publicitaire (Accepter ou Refuser), dans le stockage local, pour ne pas vous le redemander. Effacer les données de ce site dans votre navigateur le supprime. Si vous entrez un code de soutien à la page Retirer les publicités, un témoin (__Host-kcaron_noads, 400 jours au maximum) note que ce navigateur ne voit pas de publicité; il ne contient ni nom ni identifiant, et le code n’est pas conservé.',
     cookiesHeading: 'Témoins et Google AdSense', cookiesAnchor: 'temoins-et-google-adsense',
     cookies: [
-      'Google, en tant que fournisseur tiers, utilise des témoins (cookies) pour diffuser des annonces sur ce site. L’utilisation de témoins publicitaires par Google lui permet, ainsi qu’à ses partenaires, de diffuser des annonces selon vos visites sur ce site et sur d’autres sites Internet. Google AdSense ne se charge que sur les pages qui comportent de la publicité, et seulement après que vous avez choisi Accepter.',
-      'Si vous choisissez Refuser, ou ne faites aucun choix, aucune annonce et aucun script de Google n’est chargé depuis ce site, et Google n’y dépose aucun témoin.'
+      'Google, en tant que fournisseur tiers, utilise des témoins (cookies) pour diffuser des annonces sur ce site. L’utilisation de témoins publicitaires par Google lui permet, ainsi qu’à ses partenaires, de diffuser des annonces selon vos visites sur ce site et sur d’autres sites Internet. Les annonces n’apparaissent que sur les pages qui comportent de la publicité, et elles ne sont personnalisées qu’après que vous avez choisi Accepter.',
+      'Si vous choisissez Refuser, ou ne faites aucun choix, les annonces sont non personnalisées. Google peut tout de même déposer des témoins à des fins limitées, comme la mesure et la prévention de la fraude.'
     ],
     optOutHeading: 'Comment refuser les annonces personnalisées', optOutAnchor: 'refuser',
     optOut: 'Vous pouvez désactiver la publicité personnalisée de Google à <a class="text-link" href="https://adssettings.google.com">adssettings.google.com</a>. Vous pouvez aussi refuser les annonces personnalisées d’autres entreprises à <a class="text-link" href="https://www.aboutads.info">aboutads.info</a>. Vous pouvez changer votre choix sur ce site en tout temps avec Choix de témoins au bas d’une page qui comporte de la publicité.',
