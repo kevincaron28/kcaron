@@ -6,6 +6,8 @@
 // both with the secret KCARON_SUPPORTER_SECRET. Nothing is stored: the Worker only checks the HMAC.
 // The cookie is not signed on purpose: forging it only hides ads for oneself, like an ad blocker.
 
+import { adScripts } from './routes.mjs';
+
 export const NO_ADS_COOKIE = '__Host-kcaron_noads';
 export const REMOVE_ADS_PATHS = ['/remove-ads/', '/fr/remove-ads/'];
 const ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // 32 characters: no 0, O, 1 or I
@@ -91,7 +93,7 @@ export async function withoutAds(request, env) {
   headers.delete('if-modified-since');
   const asset = await env.ASSETS.fetch(new Request(request, { headers }));
   if (!(asset.headers.get('content-type') ?? '').startsWith('text/html')) return asset;
-  const html = (await asset.text()).replace('<script src="/consent.js" defer></script>', '');
+  const html = (await asset.text()).replace(adScripts, '');
   const response = new Response(request.method === 'HEAD' ? null : html, asset);
   for (const name of ['etag', 'last-modified', 'content-length']) response.headers.delete(name);
   response.headers.set('Cache-Control', 'private, no-store');

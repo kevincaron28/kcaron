@@ -33,6 +33,12 @@ export const pages = [
 export const adFreePages = new Set([
   '/', '/goldcandle/testers/', '/pied-marin/', '/addons/', '/about/', '/contact/', '/articles/', '/privacy/', '/goldline/privacy/', '/remove-ads/'
 ]);
+// The AdSense loader goes in the <head> of every indexed page, after /ads-config.js (non-personalised until Accept;
+// data-ads="1" only where ads may show, the ad-free pages request none). Google's reviewer never clicks the banner.
+export const adLoader = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6948243189424271" crossorigin="anonymous"></script>';
+export const adHead = ads => `<script src="/ads-config.js"${ads ? ' data-ads="1"' : ''}></script>\n  ${adLoader}\n`;
+// Everything a supporter's page loses: the head scripts and the consent banner.
+export const adScripts = /\s*<script src="\/ads-config\.js"[^>]*><\/script>|\s*<script async src="https:\/\/pagead2\.googlesyndication\.com[^>]*><\/script>|<script src="\/consent\.js" defer><\/script>/g;
 // Pages kept out of search results and out of the sitemap: thin by design (a how-to-join sheet, the supporter page).
 export const noindexPages = new Set(['/goldcandle/testers/', '/remove-ads/']);
 

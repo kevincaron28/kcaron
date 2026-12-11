@@ -1,6 +1,6 @@
 import { copy, github, origin } from './content.mjs';
 import { addonInstall, addons, comingAddons, discord, goblinTesterSteps, products, statusLabels } from './products.mjs';
-import { adFreePages, french, goldCandleApp, noindexPages } from '../worker/routes.mjs';
+import { adFreePages, adHead, french, goldCandleApp, noindexPages } from '../worker/routes.mjs';
 import { articles } from './articles.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
@@ -50,7 +50,7 @@ function layout(lang, path, { title, description, theme = '', body, consent = !a
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/portfolio.css">
-</head>
+  ${noindexPages.has(path) ? '' : adHead(consent)}</head>
 <body${theme ? ` class="theme-${theme}"` : ''}>
   <a class="skip" href="#main">${t.skip}</a>
   <header class="header">

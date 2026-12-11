@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import worker from '../dist/_worker.js/index.js';
 import { makeCode, NO_ADS_COOKIE, readCode } from '../dist/_worker.js/supporter.mjs';
+import { adScripts } from '../dist/_worker.js/routes.mjs';
 
 const secret = 'test-secret-'.repeat(4);
 const now = new Date('2026-12-06T12:00:00Z');
@@ -73,7 +74,7 @@ test('a supporter gets the same pages without the ad script, never from the cach
   const supporter = await visit({ cookie: `other=1; ${NO_ADS_COOKIE}=1`, 'if-none-match': '"a"' });
   const text = await supporter.text();
   assert.doesNotMatch(text, /<script/);
-  assert.equal(text, html.replace('<script src="/consent.js" defer></script>', ''));
+  assert.equal(text, html.replace(adScripts, ''));
   assert.equal(supporter.headers.get('cache-control'), 'private, no-store');
   assert.equal(supporter.headers.get('etag'), null);
   assert.equal(asked.headers.get('if-none-match'), null);
