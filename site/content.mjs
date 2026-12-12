@@ -1,4 +1,11 @@
 export const github = 'https://github.com/kevincaron28';
+// Project accounts only (Kevin's rule: never his personal profiles).
+export const socials = [
+  { name: 'X', url: 'https://x.com/Kcaronprojects' },
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597134225933' },
+  { name: 'Instagram', url: 'https://www.instagram.com/kcaron.projects/' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@kcaronprojects' }
+];
 export { discord } from './products.mjs';
 export const origin = 'https://kcaron.top';
 
@@ -7,17 +14,17 @@ export const copy = {
     locale: 'en_CA', title: 'Kevin Caron — Apps, websites and game addons from Québec',
     description: 'Guilded, Cardstead, GoldCandle and more: the apps, websites and WoW addons Kevin Caron builds in Québec, with screenshots and install guides.',
     products: 'Products', about: 'About', contact: 'Contact', skip: 'Skip to content', menu: 'Main navigation',
-    role: 'Independent developer · Québec, Canada',
+    role: 'Independent developer, building with AI · Québec, Canada',
     heroTitle: 'I build apps for the communities I play in.',
     socialAlt: 'Kevin Caron, independent developer in Québec: Guilded, Cardstead, GoldCandle, Lantern Deck and Pied Marin Fishing.',
     intro: 'Guild tools for World of Warcraft, price checks for Pokémon card collectors, a stream deck and a fishing team’s website. Each one has its own page here, with real screenshots and step-by-step guides.',
     explore: 'See the products', apps: 'Apps', appsIntro: 'My main products, with install guides for every platform.',
     moreWork: 'Tools, sites and addons', moreIntro: 'A stream deck, a fishing team’s website and a shelf of World of Warcraft addons.', details: 'Details and guides',
-    index: 'Everything I make', comingTitle: 'Coming to CurseForge', addonsCount: 'free addons on CurseForge', pages: 'Pages', elsewhere: 'Elsewhere',
+    index: 'Everything I make', comingTitle: 'Coming to CurseForge', addonsCount: 'free addons on CurseForge', pages: 'Pages', elsewhere: 'Elsewhere', follow: 'Follow',
     addonsTitle: 'WoW addons', addonsIntro: 'Focused addons for fishing, exploration, raid planning and more, free on CurseForge.',
     addonsCard: 'Ten free addons on CurseForge: fishing journals, routes, raid planning, macros and more.',
     aboutTitle: 'Hi, I’m Kevin.',
-    bio: 'I’m an independent developer in Québec. My projects usually start with something I want to make easier for a group I’m part of, like running a guild, checking a card price, controlling a stream or finding the next fishing tournament. I build them in English and French.',
+    bio: 'I’m an independent developer in Québec, building with AI. My projects usually start with something I want to make easier for a group I’m part of, like running a guild, checking a card price, controlling a stream or finding the next fishing tournament. I build them in English and French.',
     contactTitle: 'Questions, feedback or a bug?', contactCopy: 'The project Discord is the fastest way to reach me. My code is on GitHub.',
     discordLink: 'Join the project Discord', footer: 'Independent development in Québec',
     screenshots: 'Screenshots', features: 'What it does', install: 'How to install', guides: 'How to use it', goodToKnow: 'Good to know',
@@ -86,17 +93,17 @@ export const copy = {
     locale: 'fr_CA', title: 'Kevin Caron — Applications, sites Web et addons de jeu, du Québec',
     description: 'Guilded, Cardstead, GoldCandle et plus : les applications, sites Web et addons WoW que Kevin Caron développe au Québec, avec captures d’écran et guides d’installation.',
     products: 'Produits', about: 'À propos', contact: 'Contact', skip: 'Aller au contenu', menu: 'Navigation principale',
-    role: 'Développeur indépendant · Québec, Canada',
+    role: 'Développeur indépendant, propulsé par l’IA · Québec, Canada',
     heroTitle: 'Je crée des applications pour les communautés où je joue.',
     socialAlt: 'Kevin Caron, développeur indépendant au Québec : Guilded, Cardstead, GoldCandle, Lantern Deck et Pied Marin Fishing.',
     intro: 'Des outils de guilde pour World of Warcraft, des prix pour les collectionneurs de cartes Pokémon, un panneau de contrôle pour le streaming et le site d’une équipe de pêche. Chacun a sa page ici, avec de vraies captures d’écran et des guides étape par étape.',
     explore: 'Voir les produits', apps: 'Applications', appsIntro: 'Mes principaux produits, avec un guide d’installation pour chaque plateforme.',
     moreWork: 'Outils, sites et addons', moreIntro: 'Un panneau de contrôle pour le streaming, le site d’une équipe de pêche et une tablette d’addons pour World of Warcraft.', details: 'Détails et guides',
-    index: 'Tout ce que je fais', comingTitle: 'Bientôt sur CurseForge', addonsCount: 'addons gratuits sur CurseForge', pages: 'Pages', elsewhere: 'Ailleurs',
+    index: 'Tout ce que je fais', comingTitle: 'Bientôt sur CurseForge', addonsCount: 'addons gratuits sur CurseForge', pages: 'Pages', elsewhere: 'Ailleurs', follow: 'Suivre',
     addonsTitle: 'Addons pour WoW', addonsIntro: 'Des addons ciblés pour la pêche, l’exploration, la planification de raids et plus, gratuits sur CurseForge.',
     addonsCard: 'Dix addons gratuits sur CurseForge : journal de pêche, trajets, planification de raids, macros et plus.',
     aboutTitle: 'Salut, moi c’est Kevin.',
-    bio: 'Je suis développeur indépendant au Québec. Mes projets partent souvent d’une envie de simplifier quelque chose pour un groupe dont je fais partie, comme gérer une guilde, vérifier le prix d’une carte, contrôler une diffusion ou trouver le prochain tournoi de pêche. Je les fais en français et en anglais.',
+    bio: 'Je suis développeur indépendant au Québec et je crée avec l’IA. Mes projets partent souvent d’une envie de simplifier quelque chose pour un groupe dont je fais partie, comme gérer une guilde, vérifier le prix d’une carte, contrôler une diffusion ou trouver le prochain tournoi de pêche. Je les fais en français et en anglais.',
     contactTitle: 'Une question, un commentaire ou un bogue ?', contactCopy: 'Le Discord des projets est le moyen le plus rapide de me joindre. Mon code est sur GitHub.',
     discordLink: 'Rejoindre le Discord des projets', footer: 'Développement indépendant au Québec',
     screenshots: 'Captures d’écran', features: 'Ce que ça fait', install: 'Installation', guides: 'Comment l’utiliser', goodToKnow: 'Bon à savoir',
@@ -171,7 +178,7 @@ Object.assign(copy.en, {
   articleRelated: 'Keep going', articleRelatedText: 'A tool built around this topic:',
   about_: {
     description: 'Kevin Caron is an independent developer in Québec who builds apps, websites and World of Warcraft addons for the communities he plays in.',
-    lead: 'I’m Kevin Caron, an independent developer in Québec, Canada. This site is the home of the apps, websites and game addons I build.',
+    lead: 'I’m Kevin Caron, an independent developer in Québec, Canada, building with AI. This site is the home of the apps, websites and game addons I build.',
     whoHeading: 'Who I am',
     who: [
       'I build software for groups I’m part of. The projects here usually start with something I want to make easier for a community I play in: running a guild, checking a card price, controlling a stream or finding the next fishing tournament. Guilded, for example, started as an addon for my own guild and grew into a suite with a Discord bot, a Windows companion and a phone app.',
@@ -207,6 +214,8 @@ Object.assign(copy.en, {
     lead: 'Questions, feedback, a bug or a request about one of my projects? Here is how to reach me.',
     fastHeading: 'The fastest way: the project Discord',
     fast: 'Most questions are answered fastest in the project Discord. You can write in English or in French.',
+    followHeading: 'News and videos',
+    followCopy: 'New features, raid-night clips and GoldCandle market recaps go out on the project accounts:',
     codeHeading: 'Code and issues: GitHub',
     code: 'My code and public issue trackers are on GitHub. Lantern Deck, for instance, is open source, with its code there.',
     topicHeading: 'Where to go for what',
@@ -247,7 +256,7 @@ Object.assign(copy.fr, {
   articleRelated: 'Pour aller plus loin', articleRelatedText: 'Un outil conçu autour de ce sujet :',
   about_: {
     description: 'Kevin Caron est un développeur indépendant du Québec qui crée des applications, des sites Web et des addons World of Warcraft pour les communautés où il joue.',
-    lead: 'Je m’appelle Kevin Caron, développeur indépendant au Québec, Canada. Ce site est la maison des applications, sites Web et addons de jeu que je crée.',
+    lead: 'Je m’appelle Kevin Caron, développeur indépendant au Québec, Canada, et je crée avec l’IA. Ce site est la maison des applications, sites Web et addons de jeu que je crée.',
     whoHeading: 'Qui je suis',
     who: [
       'Je crée des logiciels pour des groupes dont je fais partie. Les projets d’ici partent généralement d’une envie de simplifier quelque chose pour une communauté où je joue : gérer une guilde, vérifier le prix d’une carte, contrôler une diffusion ou trouver le prochain tournoi de pêche. Guilded, par exemple, a commencé comme un addon pour ma propre guilde, puis est devenu une suite avec un robot Discord, un compagnon Windows et une application mobile.',
@@ -283,6 +292,8 @@ Object.assign(copy.fr, {
     lead: 'Une question, un commentaire, un bogue ou une demande au sujet d’un de mes projets? Voici comment me joindre.',
     fastHeading: 'Le plus rapide : le Discord des projets',
     fast: 'La plupart des questions trouvent réponse plus vite dans le Discord des projets. Vous pouvez écrire en français ou en anglais.',
+    followHeading: 'Nouvelles et vidéos',
+    followCopy: 'Les nouveautés, les extraits de soirées de raid et les bilans du marché GoldCandle sont publiés sur les comptes des projets :',
     codeHeading: 'Code et tickets : GitHub',
     code: 'Mon code et mes suivis de problèmes publics sont sur GitHub. Lantern Deck, par exemple, est libre, avec son code à cet endroit.',
     topicHeading: 'Où aller selon le sujet',

@@ -1,4 +1,4 @@
-import { copy, github, origin } from './content.mjs';
+import { copy, github, origin, socials } from './content.mjs';
 import { addonInstall, addons, comingAddons, discord, goblinTesterSteps, products, statusLabels } from './products.mjs';
 import { adFreePages, adHead, french, goldCandleApp, noindexPages } from '../worker/routes.mjs';
 import { articles } from './articles.mjs';
@@ -20,6 +20,7 @@ function layout(lang, path, { title, description, theme = '', body, consent = !a
   const url = at(lang, path);
   const fullTitle = path === '/' ? t.title : `${title} — Kevin Caron`;
   const current = slug => path.startsWith(`/${slug}/`) ? ' aria-current="page"' : '';
+  const socialLinks = socials.map(social => `<li><a href="${social.url}" rel="noopener">${social.name}</a></li>`).join('');
   const footerProducts = products.map(product => `<li><a href="${at(lang, `/${product.slug}/`)}">${escape(product.name)}</a></li>`).join('');
   return `<!doctype html>
 <html lang="${lang}-CA">
@@ -74,6 +75,7 @@ function layout(lang, path, { title, description, theme = '', body, consent = !a
       <div class="footer-brand"><a class="wordmark" href="${at(lang, '/')}"><span class="mark" aria-hidden="true">KC</span><span>Kevin Caron</span></a><p>${t.footer}</p></div>
       <nav aria-label="${t.products}"><p class="label">${t.products}</p><ul>${footerProducts}<li><a href="${at(lang, '/addons/')}">${t.addonsTitle}</a></li></ul></nav>
       <nav aria-label="${t.elsewhere}"><p class="label">${t.elsewhere}</p><ul><li><a href="${at(lang, '/about/')}">${t.about}</a></li><li><a href="${at(lang, '/contact/')}">${t.contact}</a></li><li><a href="${at(lang, '/articles/')}">${t.articlesNav}</a></li><li><a href="${discord}">Discord</a></li><li><a href="${github}">GitHub</a></li><li><a href="${at(lang, '/privacy/')}">${t.privacy}</a></li><li><a href="${at(lang, '/remove-ads/')}">${t.removeAds}</a></li></ul></nav>
+      <nav aria-label="${t.follow}"><p class="label">${t.follow}</p><ul>${socialLinks}</ul></nav>
     </div>
   </footer>
   ${consent ? '<script src="/consent.js" defer></script>' : ''}
@@ -409,6 +411,8 @@ export function renderContact(lang) {
       <p><a class="text-link" href="${discord}">${t.discordLink} ${external}</a></p></section>
     <section aria-labelledby="contact-code"><h2 id="contact-code">${c.codeHeading}</h2><p>${c.code}</p>
       <p><a class="text-link" href="${github}">GitHub ${external}</a></p></section>
+    <section aria-labelledby="contact-follow"><h2 id="contact-follow">${c.followHeading}</h2><p>${c.followCopy}</p>
+      <p>${socials.map(social => `<a class="text-link" href="${social.url}" rel="noopener">${social.name} ${external}</a>`).join(' · ')}</p></section>
     <section aria-labelledby="contact-topic"><h2 id="contact-topic">${c.topicHeading}</h2>${list(c.topics)}</section>
     <section aria-labelledby="contact-privacy"><h2 id="contact-privacy">${c.privacyHeading}</h2><p>${c.privacy} <a class="text-link" href="${at(lang, '/privacy/')}">${t.privacy} ${arrow}</a></p></section>
     <section aria-labelledby="contact-write"><h2 id="contact-write">${c.writeHeading}</h2><p>${c.write}</p></section>
