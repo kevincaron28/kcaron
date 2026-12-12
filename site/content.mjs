@@ -1,4 +1,11 @@
 export const github = 'https://github.com/kevincaron28';
+// Project accounts only (Kevin's rule: never his personal profiles).
+export const socials = [
+  { name: 'X', url: 'https://x.com/Kcaronprojects' },
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597134225933' },
+  { name: 'Instagram', url: 'https://www.instagram.com/kcaron.projects/' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@kcaronprojects' }
+];
 export { discord } from './products.mjs';
 export const origin = 'https://kcaron.top';
 
@@ -13,7 +20,7 @@ export const copy = {
     intro: 'Guild tools for World of Warcraft, price checks for Pokémon card collectors, a stream deck and a fishing team’s website. Each one has its own page here, with real screenshots and step-by-step guides.',
     explore: 'See the products', apps: 'Apps', appsIntro: 'My main products, with install guides for every platform.',
     moreWork: 'Tools, sites and addons', moreIntro: 'A stream deck, a fishing team’s website and a shelf of World of Warcraft addons.', details: 'Details and guides',
-    index: 'Everything I make', comingTitle: 'Coming to CurseForge', addonsCount: 'free addons on CurseForge', pages: 'Pages', elsewhere: 'Elsewhere',
+    index: 'Everything I make', comingTitle: 'Coming to CurseForge', addonsCount: 'free addons on CurseForge', pages: 'Pages', elsewhere: 'Elsewhere', follow: 'Follow',
     addonsTitle: 'WoW addons', addonsIntro: 'Focused addons for fishing, exploration, raid planning and more, free on CurseForge.',
     addonsCard: 'Ten free addons on CurseForge: fishing journals, routes, raid planning, macros and more.',
     aboutTitle: 'Hi, I’m Kevin.',
@@ -92,7 +99,7 @@ export const copy = {
     intro: 'Des outils de guilde pour World of Warcraft, des prix pour les collectionneurs de cartes Pokémon, un panneau de contrôle pour le streaming et le site d’une équipe de pêche. Chacun a sa page ici, avec de vraies captures d’écran et des guides étape par étape.',
     explore: 'Voir les produits', apps: 'Applications', appsIntro: 'Mes principaux produits, avec un guide d’installation pour chaque plateforme.',
     moreWork: 'Outils, sites et addons', moreIntro: 'Un panneau de contrôle pour le streaming, le site d’une équipe de pêche et une tablette d’addons pour World of Warcraft.', details: 'Détails et guides',
-    index: 'Tout ce que je fais', comingTitle: 'Bientôt sur CurseForge', addonsCount: 'addons gratuits sur CurseForge', pages: 'Pages', elsewhere: 'Ailleurs',
+    index: 'Tout ce que je fais', comingTitle: 'Bientôt sur CurseForge', addonsCount: 'addons gratuits sur CurseForge', pages: 'Pages', elsewhere: 'Ailleurs', follow: 'Suivre',
     addonsTitle: 'Addons pour WoW', addonsIntro: 'Des addons ciblés pour la pêche, l’exploration, la planification de raids et plus, gratuits sur CurseForge.',
     addonsCard: 'Dix addons gratuits sur CurseForge : journal de pêche, trajets, planification de raids, macros et plus.',
     aboutTitle: 'Salut, moi c’est Kevin.',
@@ -207,6 +214,8 @@ Object.assign(copy.en, {
     lead: 'Questions, feedback, a bug or a request about one of my projects? Here is how to reach me.',
     fastHeading: 'The fastest way: the project Discord',
     fast: 'Most questions are answered fastest in the project Discord. You can write in English or in French.',
+    followHeading: 'News and videos',
+    followCopy: 'New features, raid-night clips and GoldCandle market recaps go out on the project accounts:',
     codeHeading: 'Code and issues: GitHub',
     code: 'My code and public issue trackers are on GitHub. Lantern Deck, for instance, is open source, with its code there.',
     topicHeading: 'Where to go for what',
@@ -283,6 +292,8 @@ Object.assign(copy.fr, {
     lead: 'Une question, un commentaire, un bogue ou une demande au sujet d’un de mes projets? Voici comment me joindre.',
     fastHeading: 'Le plus rapide : le Discord des projets',
     fast: 'La plupart des questions trouvent réponse plus vite dans le Discord des projets. Vous pouvez écrire en français ou en anglais.',
+    followHeading: 'Nouvelles et vidéos',
+    followCopy: 'Les nouveautés, les extraits de soirées de raid et les bilans du marché GoldCandle sont publiés sur les comptes des projets :',
     codeHeading: 'Code et tickets : GitHub',
     code: 'Mon code et mes suivis de problèmes publics sont sur GitHub. Lantern Deck, par exemple, est libre, avec son code à cet endroit.',
     topicHeading: 'Où aller selon le sujet',
