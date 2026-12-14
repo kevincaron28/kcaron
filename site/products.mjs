@@ -178,7 +178,8 @@ export const products = [
     statuses: [['live', b('Web app', 'Application Web')], ['live', b('Android app', 'Application Android')]],
     links: [
       { href: 'https://play.google.com/store/apps/details?id=top.kcaron.goldline', label: b('Get it on Google Play', 'Disponible sur Google Play'), primary: true },
-      { href: '/goldcandle/app/', label: b('Open the web app', 'Ouvrir l’application Web') }
+      { href: '/goldcandle/app/', label: b('Open the web app', 'Ouvrir l’application Web') },
+      { href: '/goldcandle/recaps/', label: b('Market recaps', 'Résumés du marché') }
     ],
     shots: [
       wide('goldcandle/feature', b('The GoldCandle kobold, a gold candle on his helmet and a gold coin in his paws, beside a rising price chart', 'Le kobold de GoldCandle, une chandelle dorée sur son casque et une pièce d’or dans les pattes, à côté d’un graphique de prix en hausse'), b('Meet the GoldCandle kobold', 'Voici le kobold de GoldCandle'), 1024, 500),

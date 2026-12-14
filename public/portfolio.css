@@ -299,3 +299,29 @@ figcaption { margin-top: .6rem; color: var(--muted); font-size: .88rem; line-hei
   .index-row .go { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .tile, .go { transition: none; } }
+
+/* GoldCandle market recaps (site/recaps.mjs): tables of items, small trend lines and up/down colours. */
+.recap-page { max-width: 60rem; }
+.recap-page h3 { margin: 1.4rem 0 .5rem; font-size: 1.05rem; }
+.recap-period { color: var(--muted); font-size: .92rem; }
+.recap-take { margin: 1.2rem 0 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--accent-soft); font: 400 1.08rem/1.6 var(--display); }
+.recap-take p + p { margin-top: .6rem; }
+.recap-card { margin-top: 1rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.recap-card h3 { margin-top: 0; }
+.recap-card p + p { margin-top: .4rem; }
+.recap-archive { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; padding: 0; list-style: none; }
+.recap-table { margin: .6rem 0 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.recap-table table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.recap-table th, .recap-table td { padding: .5rem .75rem; text-align: left; vertical-align: middle; white-space: nowrap; }
+.recap-table th { color: var(--muted); font: 600 .72rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+.recap-table tr + tr td { border-top: 1px solid var(--line); }
+.recap-table .n { text-align: right; font-variant-numeric: tabular-nums; }
+.recap-item { display: inline-flex; align-items: center; gap: .5rem; color: inherit; text-decoration: none; }
+.recap-item:hover span { text-decoration: underline; }
+.recap-item img { width: 20px; height: 20px; border-radius: 4px; }
+.up { color: var(--live); }
+.down { color: #c2303d; }
+.flat { color: var(--muted); }
+.spark { display: block; }
+.recap-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+@media (prefers-color-scheme: dark) { .down { color: #ff7a84; } }

@@ -15,7 +15,8 @@ const button = (href, label, outline = false) =>
 const productBySlug = slug => products.find(product => product.slug === slug);
 const nav = ['guilded', 'cardstead', 'goldcandle'];
 
-function layout(lang, path, { title, description, theme = '', body, consent = !adFreePages.has(path) }) {
+// head: extra tags for the <head> (the recap pages' structured data); ogType: 'article' for dated pages.
+export function layout(lang, path, { title, description, theme = '', body, head = '', ogType = 'website', consent = !adFreePages.has(path) }) {
   const t = copy[lang];
   const url = at(lang, path);
   const fullTitle = path === '/' ? t.title : `${title} — Kevin Caron`;
@@ -36,7 +37,7 @@ function layout(lang, path, { title, description, theme = '', body, consent = !a
   <link rel="alternate" hreflang="en-CA" href="${origin}${path}">
   <link rel="alternate" hreflang="fr-CA" href="${origin}${french(path)}">
   <link rel="alternate" hreflang="x-default" href="${origin}${path}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${ogType}">
   <meta property="og:site_name" content="K Caron Projects">
   <meta property="og:title" content="${escape(fullTitle)}">
   <meta property="og:description" content="${escape(description)}">
@@ -51,7 +52,7 @@ function layout(lang, path, { title, description, theme = '', body, consent = !a
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/portfolio.css">
-  ${noindexPages.has(path) ? '' : adHead(consent)}</head>
+  ${head}${noindexPages.has(path) ? '' : adHead(consent)}</head>
 <body${theme ? ` class="theme-${theme}"` : ''}>
   <a class="skip" href="#main">${t.skip}</a>
   <header class="header">
