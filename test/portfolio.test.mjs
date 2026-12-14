@@ -271,3 +271,52 @@ test('the GoldCandle privacy page says the Android app shows ads, in both langua
     assert.doesNotMatch(html, /no advertising and no tracking|ni publicité, ni pistage/);
   }
 });
+
+test('GoldCandle recaps: hub, Today\'s market and one page per weekly and monthly recap, in both languages, with ads and in the sitemap', async () => {
+  const { recapHouses, recapsPath } = await import('../worker/routes.mjs');
+  const house = recapHouses[0];
+  const recapPaths = [`${recapsPath}${house.slug}/today/`, `${recapsPath}${house.slug}/weekly-2026-12-14/`, `${recapsPath}${house.slug}/weekly-2026-12-07/`, `${recapsPath}${house.slug}/monthly-2026-11/`];
+  const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
+  for (const path of [recapsPath, ...recapPaths]) {
+    for (const [url, lang, alternate] of [[path, 'en-CA', french(path)], [french(path), 'fr-CA', path]]) {
+      const html = await page(url);
+      assert.match(html, new RegExp(`<html lang="${lang}">`));
+      assert.equal((html.match(/<h1>/g) ?? []).length, 1, url);
+      assert.ok(html.includes(`rel="canonical" href="https://kcaron.top${url}"`), url);
+      assert.ok(html.includes(`href="https://kcaron.top${alternate}"`), url);
+      assert.ok(html.includes('<script src="/ads-config.js" data-ads="1"></script>'), url);
+      assert.ok(html.includes('<script src="/consent.js" defer></script>'), url);
+      assert.doesNotMatch(html, /noindex/, url);
+      // No inline style: the site's CSP allows none.
+      assert.doesNotMatch(html, /\sstyle=/, url);
+      const words = html.match(/<main[\s\S]*<\/main>/)[0].replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+      assert.ok(words >= 350, `${url} has ${words} words`);
+      assert.ok(sitemap.includes(`<loc>https://kcaron.top${url}</loc>`), url);
+      for (const [, value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+        if (!value.startsWith('/') || value.startsWith('/goldcandle/app/')) continue;
+        const target = value.split('#')[0];
+        if (target.endsWith('/')) await page(target);
+        else await access(new URL(target.slice(1), dist));
+      }
+    }
+  }
+  const weekly = await page(`${recapsPath}${house.slug}/weekly-2026-12-14/`);
+  // The checked take (recap-text), the numbers' own summary, the days of the week and the item links to the web app.
+  assert.match(weekly, /class="recap-take"><p>The first raid week/);
+  assert.match(weekly, /The GoldCandle 100 fell 20%/);
+  assert.match(weekly, /id="recap-days"/);
+  assert.match(weekly, /href="\/goldcandle\/app\/\?house=113&amp;item=\d+"/);
+  assert.match(weekly, /"@type":"Article"/);
+  assert.match(weekly, /<meta property="og:type" content="article">/);
+  assert.match(weekly, /Older: /);
+  const french_ = await page(french(`${recapsPath}${house.slug}/weekly-2026-12-14/`));
+  assert.match(french_, /Le GoldCandle 100 a baissé de 20 %/);
+  // A recap without a take shows only the summary; Today's market flags what is worth a look.
+  assert.doesNotMatch(await page(`${recapsPath}${house.slug}/weekly-2026-12-07/`), /recap-take/);
+  assert.match(await page(`${recapsPath}${house.slug}/today/`), /id="recap-watch"[\s\S]*?<li>/);
+  // No page for single days: they live in Today's market and in the weekly pages.
+  assert.ok(!sitemap.includes('/daily-'));
+  const hub = await page(recapsPath);
+  assert.ok(hub.includes(`href="${recapsPath}${house.slug}/today/"`));
+  assert.ok(hub.includes(`href="${recapsPath}${house.slug}/monthly-2026-11/"`));
+});

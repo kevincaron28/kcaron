@@ -16,6 +16,7 @@ export const pages = [
   '/cardstead/',
   '/goldcandle/',
   '/goldcandle/testers/',
+  '/goldcandle/recaps/',
   '/lantern-deck/',
   '/pied-marin/',
   '/addons/',
@@ -45,5 +46,13 @@ export const noindexPages = new Set(['/goldcandle/testers/', '/remove-ads/']);
 // The GoldCandle web app (one build for both languages; the app has its own language setting).
 // Item links: /goldcandle/app/?house=<house id>&item=<item id>
 export const goldCandleApp = '/goldcandle/app/';
+
+// GoldCandle market recaps (site/recaps.mjs): the hub is a page above; each house's "Today's market" and its weekly and
+// monthly recaps are written by the build from the recap data, at /goldcandle/recaps/<house slug>/... Start with the
+// house the Discord recaps cover; add a house here once its recaps are worth reading.
+export const recapsPath = '/goldcandle/recaps/';
+export const recapHouses = [
+  { id: 113, slug: 'pvp-horde', region: 'US', label: { en: 'PvP Horde', fr: 'JcJ Horde' } }
+];
 
 export const french = path => path === '/' ? '/fr/' : '/fr' + path;

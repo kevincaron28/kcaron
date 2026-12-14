@@ -13,6 +13,7 @@ Listed in `worker/routes.mjs`, which the build, the sitemap and the Worker's `?l
 | `/cardstead/` | Cardstead: Pokémon TCG prices in CA$ and drops (beta), web app and Android app |
 | `/goldcandle/` | GoldCandle: WoW Forever auction house prices, web and Android |
 | `/goldcandle/testers/` | How to join the GoldCandle Android test |
+| `/goldcandle/recaps/` | GoldCandle market recaps: the hub, then per house `<house>/today/` (Today's market, the same address every day) and `<house>/weekly-<day>/`, `<house>/monthly-<month>/` (see "Recaps") |
 | `/lantern-deck/`, `/pied-marin/` | Lantern Deck (Windows app for streamers) and Pied Marin Fishing (community website) |
 | `/addons/` | The WoW addon catalog, with CurseForge links |
 | `/about/`, `/contact/` | About Kevin Caron and how to reach him (no ads) |
@@ -53,6 +54,14 @@ GitHub Actions runs `npm test` on every pull request (`.github/workflows/test.ym
 The site is a Cloudflare Pages project, `kcaron` (`wrangler.jsonc`), with an advanced-mode Pages Function: the build emits it to `dist/_worker.js/`, and it applies the redirects, the owner gate and the security headers. Cloudflare builds `main` with `npm run build` (output `dist`, Node 24), so merging a pull request into `main` deploys kcaron.top. `main` is protected: changes go through a pull request.
 
 The Pages project needs the `OWNER_RESOURCES` KV binding and the `OWNER_ACCESS_ISSUER`, `OWNER_ACCESS_AUD` and `OWNER_EMAIL` variables, and the Cloudflare Access application must protect both `/owner` and `/owner/*`. Preview hosts reject owner requests.
+
+## Recaps
+
+`site/recaps.mjs` writes the GoldCandle recap pages from the collector's recaps (Trading-Wow `collector/recaps.ts`), read at build time from `https://data.kcaron.top/recap/<house>/`. The houses are `recapHouses` in `worker/routes.mjs` (PvP Horde first). Single days get no page of their own, so Google never sees dozens of near-identical pages: the latest day is Today's market, and each weekly page has the week's days as a section.
+
+- **Written take:** the Post recap workflow in Trading-Wow writes each recap's summary in English and French (`collector/site-text.ts`: the model's text only when it passed the accuracy guard) to that repo's `recap-text` branch, and the build reads it from `raw.githubusercontent.com`. Without it, a page shows only the summary built here from the numbers.
+- **Daily rebuild:** the same workflow calls this Pages project's deploy hook (GitHub secret `KCARON_DEPLOY_HOOK` in Trading-Wow) after each recap, so new pages appear without a commit.
+- **Builds:** `npm run build` downloads the recaps; if a download fails the build fails and Cloudflare keeps the last deploy. `npm test` builds from the copy in `test/fixtures/recaps/` (`--recaps <dir>`), with no network.
 
 ## Supporters see no ads
 

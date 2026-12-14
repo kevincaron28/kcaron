@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node --test --test-isolation=none"
+    "test": "node scripts/build.mjs --recaps test/fixtures/recaps && node --test --test-isolation=none"
   }
 }
