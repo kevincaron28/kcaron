@@ -189,7 +189,7 @@ Object.assign(copy.en, {
     products: {
       guilded: 'a WoW Forever guild suite: addon, Discord bot, Windows companion and phone app, for raids, loot, dungeons and crafting.',
       cardstead: 'Pokémon TCG prices in Canadian dollars, watchlists, set checklists and drop alerts (beta), on the web and Android.',
-      'goldcandle': 'auction house price charts, watchlists, deals and flips for WoW Forever, on the web and Android.',
+      'goldcandle': 'auction house price charts, watchlists, deals and flips for WoW Forever, on the web and Android (beta).',
       'lantern-deck': 'a free, open-source Windows app that controls TikTok LIVE Studio from a phone or tablet.',
       'pied-marin': 'the bilingual website of a Québec fishing team, with a directory of tournaments across the province.'
     },
@@ -267,7 +267,7 @@ Object.assign(copy.fr, {
     products: {
       guilded: 'une suite pour guildes WoW Forever : addon, robot Discord, compagnon Windows et application mobile, pour les raids, le butin, les donjons et l’artisanat.',
       cardstead: 'les prix des cartes Pokémon en dollars canadiens, listes de suivi, listes de cartes par extension et alertes de sorties (bêta), sur le Web et Android.',
-      'goldcandle': 'des graphiques de prix de l’hôtel des ventes, des listes de suivi, des aubaines et des reventes pour WoW Forever, sur le Web et Android.',
+      'goldcandle': 'des graphiques de prix de l’hôtel des ventes, des listes de suivi, des aubaines et des reventes pour WoW Forever, sur le Web et Android (bêta).',
       'lantern-deck': 'une application Windows gratuite et libre qui contrôle TikTok LIVE Studio depuis un téléphone ou une tablette.',
       'pied-marin': 'le site bilingue d’une équipe de pêche du Québec, avec un répertoire de tournois de la province.'
     },
