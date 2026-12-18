@@ -2,6 +2,7 @@ import { createOwnerResources } from './private-resources.mjs';
 import { resources } from './owner-manifest.mjs';
 import { french, goldCandleApp, pages } from './routes.mjs';
 import { isSupporter, redeem, REMOVE_ADS_PATHS, withoutAds } from './supporter.mjs';
+import { tiktokConnect } from './tiktok-connect.mjs';
 
 const ownerResources = createOwnerResources({ resources });
 const languagePaths = new Map([
@@ -16,6 +17,9 @@ export function createSite({ site: headers, app: appHeaders }) {
     if (ownerResponse) return ownerResponse;
 
     const url = new URL(request.url);
+    // GoldCandle's TikTok one-click reconnect (tiktok-connect.mjs): its own small JSON routes and the sign-in return.
+    const connect = await tiktokConnect(request, env);
+    if (connect) return connect;
     // The one form on the site: a supporter code on /remove-ads/ (supporter.mjs).
     const form = request.method === 'POST' && REMOVE_ADS_PATHS.includes(url.pathname);
     if (form) {
