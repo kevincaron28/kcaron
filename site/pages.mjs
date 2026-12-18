@@ -2,6 +2,7 @@ import { copy, github, origin, socials } from './content.mjs';
 import { addonInstall, addons, comingAddons, discord, goblinTesterSteps, products, statusLabels } from './products.mjs';
 import { adFreePages, adHead, french, goldCandleApp, noindexPages } from '../worker/routes.mjs';
 import { articles } from './articles.mjs';
+import { newsLegal, newsPrivacyPath, newsTermsPath } from './news-legal.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -385,6 +386,29 @@ export function renderGoldlinePrivacy(lang) {
   </main>` });
 }
 
+// GoldCandle Market News terms and privacy policy (the addresses on the TikTok and Google app listings).
+export function renderNewsLegal(lang, kind) {
+  const t = copy[lang];
+  const n = newsLegal[lang];
+  const doc = n[kind];
+  const path = kind === 'terms' ? newsTermsPath : newsPrivacyPath;
+  const otherKind = kind === 'terms' ? 'privacy' : 'terms';
+  const otherPath = kind === 'terms' ? newsPrivacyPath : newsTermsPath;
+  const sections = doc.sections.map(([id, heading, paragraphs]) =>
+    `<section aria-labelledby="${id}"><h2 id="${id}">${heading}</h2>${paragraphs.map(text => `<p>${text}</p>`).join('')}</section>`).join('\n    ');
+  return layout(lang, path, { title: doc.title, description: doc.description, theme: 'goblin', consent: false, body: `<main id="main" class="shell text-page">
+    <a class="crumb" href="${at(lang, '/goldcandle/')}"><span aria-hidden="true">←</span> ${n.crumb}</a>
+    <h1>${doc.title}</h1><p>${doc.description}</p>
+    ${sections}
+    <section aria-labelledby="news-${kind}-contact"><h2 id="news-${kind}-contact">${n.contact}</h2>
+      <p>${n.contactText}</p>
+      <p><a class="text-link" href="${at(lang, '/contact/')}">${n.contactPage} ${arrow}</a> · <a class="text-link" href="${discord}">${n.discord} ${external}</a></p>
+      <p><a class="text-link" href="${at(lang, otherPath)}">${n.other[otherKind]} ${arrow}</a></p>
+      <p>${n.updated}</p>
+    </section>
+  </main>` });
+}
+
 const list = items => `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
 
 export function renderAbout(lang) {
@@ -459,6 +483,8 @@ export function renderPage(path, lang) {
   if (path === '/privacy/') return renderPrivacy(lang);
   if (path === '/remove-ads/') return renderRemoveAds(lang);
   if (path === '/goldline/privacy/') return renderGoldlinePrivacy(lang);
+  if (path === newsTermsPath) return renderNewsLegal(lang, 'terms');
+  if (path === newsPrivacyPath) return renderNewsLegal(lang, 'privacy');
   if (path === '/goldcandle/testers/') return renderGoblinTesters(lang);
   return renderProduct(path.slice(1, -1), lang);
 }

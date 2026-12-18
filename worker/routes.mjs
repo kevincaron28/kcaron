@@ -26,13 +26,15 @@ export const pages = [
   ...articleSlugs.map(slug => `/articles/${slug}/`),
   '/privacy/',
   '/goldline/privacy/',
+  '/goldcandle/news/terms/',
+  '/goldcandle/news/privacy/',
   '/remove-ads/'
 ];
 
 // Pages that carry no ads (no consent banner, no Google script): short pages, forms of contact, legal text and
 // listings. Ads belong only on pages with substantial original text.
 export const adFreePages = new Set([
-  '/', '/goldcandle/testers/', '/pied-marin/', '/addons/', '/about/', '/contact/', '/articles/', '/privacy/', '/goldline/privacy/', '/remove-ads/'
+  '/', '/goldcandle/testers/', '/pied-marin/', '/addons/', '/about/', '/contact/', '/articles/', '/privacy/', '/goldline/privacy/', '/goldcandle/news/terms/', '/goldcandle/news/privacy/', '/remove-ads/'
 ]);
 // The AdSense loader goes in the <head> of every indexed page, after /ads-config.js (non-personalised until Accept;
 // data-ads="1" only where ads may show, the ad-free pages request none). Google's reviewer never clicks the banner.

@@ -320,3 +320,16 @@ test('GoldCandle recaps: hub, Today\'s market and one page per weekly and monthl
   assert.ok(hub.includes(`href="${recapsPath}${house.slug}/today/"`));
   assert.ok(hub.includes(`href="${recapsPath}${house.slug}/monthly-2026-11/"`));
 });
+
+test('GoldCandle Market News terms and privacy pages (TikTok and Google app listings) exist in both languages', async () => {
+  for (const path of ['goldcandle/news/terms/index.html', 'fr/goldcandle/news/terms/index.html']) {
+    const html = await readFile(new URL(path, dist), 'utf8');
+    assert.ok(html.includes('https://www.youtube.com/t/terms'), path);
+    assert.match(html, /goldcandle\/news\/privacy\//);
+  }
+  for (const path of ['goldcandle/news/privacy/index.html', 'fr/goldcandle/news/privacy/index.html']) {
+    const html = await readFile(new URL(path, dist), 'utf8');
+    assert.ok(html.includes('https://security.google.com/settings/security/permissions'), path);
+    assert.ok(html.includes('https://policies.google.com/privacy'), path);
+  }
+});

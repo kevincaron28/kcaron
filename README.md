@@ -20,6 +20,7 @@ Listed in `worker/routes.mjs`, which the build, the sitemap and the Worker's `?l
 | `/articles/`, `/articles/<slug>/` | Six general guides (text in `site/articles.mjs`, slugs in `worker/routes.mjs`) |
 | `/privacy/` | Site privacy policy, including advertising and cookies |
 | `/goldline/privacy/` | GoldCandle privacy policy (the address on its Play listing) |
+| `/goldcandle/news/terms/`, `/goldcandle/news/privacy/` | GoldCandle Market News terms and privacy policy (the addresses on the TikTok and Google listings of the GoldCandle Publisher app; text in `site/news-legal.mjs`) |
 | `/remove-ads/` | Supporters turn ads off with a code (no ads, not in search results) |
 
 Also served:
