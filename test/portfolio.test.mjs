@@ -87,6 +87,11 @@ test('legacy URLs and www redirect to their canonical page', async () => {
   }
   assert.equal((await worker.fetch(new Request('https://kcaron.top/support/'), {})).headers.get('location'), 'https://ko-fi.com/wowguilded');
   assert.equal((await worker.fetch(new Request('https://www.kcaron.top/support'), {})).status, 302);
+  // The TikTok connect helper's sign-in goes back to the helper on the same PC; other visits to /goldcandle/ do not.
+  const helper = await worker.fetch(new Request('https://kcaron.top/goldcandle/?code=abc&scopes=video.upload&state=gclocal'), {});
+  assert.equal(helper.status, 302);
+  assert.equal(helper.headers.get('location'), 'http://localhost:8766/?code=abc&scopes=video.upload&state=gclocal');
+  assert.notEqual((await worker.fetch(new Request('https://kcaron.top/goldcandle/?state=gc'), { ASSETS: { fetch: async () => new Response('page') } })).status, 302);
 });
 
 test('consent script only saves the choice; ads-config keeps ads non-personalised until Accept', async () => {

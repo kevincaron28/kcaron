@@ -29,6 +29,11 @@ export function createSite({ site: headers, app: appHeaders }) {
     const path = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
     const language = url.searchParams.get('lang');
     if (path === '/support/') return Response.redirect('https://ko-fi.com/wowguilded', 302);
+    // GoldCandle's TikTok connect helper runs on the owner's PC: TikTok only returns to this registered https address,
+    // so a sign-in marked state=gclocal is passed straight on to the helper's listener on that same PC.
+    if (path === '/goldcandle/' && url.searchParams.get('state') === 'gclocal') {
+      return Response.redirect('http://localhost:8766/' + url.search, 302);
+    }
     // Goblin Ledger became GoldCandle (6 Dec 2026): old pages, item links and the web app keep working, query included.
     const renamed = url.pathname.match(/^(\/fr)?\/goblin-ledger(\/.*)?$/);
     if (renamed) {
