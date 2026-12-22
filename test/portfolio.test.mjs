@@ -274,6 +274,10 @@ test('the GoldCandle privacy page says the Android app shows ads, in both langua
     const html = await readFile(new URL(path, dist), 'utf8');
     assert.match(html, /Google AdMob/);
     assert.doesNotMatch(html, /no advertising and no tracking|ni publicité, ni pistage/);
+    // 22 Dec 2026: Remove ads, the 24-hour video and the shows' YouTube player (YouTube API Services) are disclosed.
+    assert.match(html, /YouTube API Services|services d’API YouTube/);
+    assert.match(html, /youtube\.com\/t\/terms/);
+    assert.match(html, /Remove ads|Retirer les publicités/);
   }
 });
 
