@@ -243,7 +243,7 @@ Object.assign(copy.en, {
   },
   privacySections: {
     storeHeading: 'What this site stores', storeAnchor: 'what-this-site-stores',
-    store: 'The site has no accounts and no analytics of its own. The only thing it saves in your browser is your advertising choice (Accept or Decline), in local storage, so that it does not ask you again. Clearing this site’s data in your browser removes it. If you enter a supporter code on the Remove ads page, one cookie (__Host-kcaron_noads, up to 400 days) records that this browser sees no ads; it holds no name or identifier, and the code is not kept.',
+    store: 'The site has no accounts and runs no analytics in your browser. The only thing it saves in your browser is your advertising choice (Accept or Decline), in local storage, so that it does not ask you again. Clearing this site’s data in your browser removes it. If you enter a supporter code on the Remove ads page, one cookie (__Host-kcaron_noads, up to 400 days) records that this browser sees no ads; it holds no name or identifier, and the code is not kept.',
     cookiesHeading: 'Cookies and Google AdSense', cookiesAnchor: 'cookies-and-google-adsense',
     cookies: [
       'Google, as a third-party vendor, uses cookies to serve ads on this site. Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and to other sites on the internet. Ads appear only on pages that carry advertising, and they are personalised only after you choose Accept.',
@@ -254,7 +254,7 @@ Object.assign(copy.en, {
     pagesHeading: 'Where ads can appear', pagesAnchor: 'where-ads-appear',
     pages: 'Ads can appear on the longer guide and product pages. They do not appear on this page, the About and Contact pages, the GoldCandle web app or the GoldCandle privacy page. The GoldCandle and Cardstead Android apps use Google AdMob, described in their own privacy policies.',
     hostHeading: 'Hosting and server logs', hostAnchor: 'hosting',
-    host: 'The site is hosted by Cloudflare. Like any web host, it processes request information such as your IP address and browser type to deliver pages and protect the site.',
+    host: 'The site is hosted by Cloudflare. Like any web host, it processes request information such as your IP address and browser type to deliver pages and protect the site. From Cloudflare’s own log I count how many times each page is opened. I keep only those totals, never who opened a page, and the count adds no cookie or script to the site.',
     linksHeading: 'Links to other sites', linksAnchor: 'other-sites',
     links: 'Pages link to services such as CurseForge, GitHub, Discord and Google Play. They have their own privacy policies, which apply once you leave this site.'
   }
@@ -321,7 +321,7 @@ Object.assign(copy.fr, {
   },
   privacySections: {
     storeHeading: 'Ce que ce site conserve', storeAnchor: 'ce-que-ce-site-conserve',
-    store: 'Le site n’a ni comptes ni statistiques d’utilisation à lui. La seule chose qu’il enregistre dans votre navigateur est votre choix publicitaire (Accepter ou Refuser), dans le stockage local, pour ne pas vous le redemander. Effacer les données de ce site dans votre navigateur le supprime. Si vous entrez un code de soutien à la page Retirer les publicités, un témoin (__Host-kcaron_noads, 400 jours au maximum) note que ce navigateur ne voit pas de publicité; il ne contient ni nom ni identifiant, et le code n’est pas conservé.',
+    store: 'Le site n’a pas de comptes et ne fait tourner aucun outil de statistiques dans votre navigateur. La seule chose qu’il enregistre dans votre navigateur est votre choix publicitaire (Accepter ou Refuser), dans le stockage local, pour ne pas vous le redemander. Effacer les données de ce site dans votre navigateur le supprime. Si vous entrez un code de soutien à la page Retirer les publicités, un témoin (__Host-kcaron_noads, 400 jours au maximum) note que ce navigateur ne voit pas de publicité; il ne contient ni nom ni identifiant, et le code n’est pas conservé.',
     cookiesHeading: 'Témoins et Google AdSense', cookiesAnchor: 'temoins-et-google-adsense',
     cookies: [
       'Google, en tant que fournisseur tiers, utilise des témoins (cookies) pour diffuser des annonces sur ce site. L’utilisation de témoins publicitaires par Google lui permet, ainsi qu’à ses partenaires, de diffuser des annonces selon vos visites sur ce site et sur d’autres sites Internet. Les annonces n’apparaissent que sur les pages qui comportent de la publicité, et elles ne sont personnalisées qu’après que vous avez choisi Accepter.',
@@ -332,7 +332,7 @@ Object.assign(copy.fr, {
     pagesHeading: 'Où les annonces peuvent apparaître', pagesAnchor: 'ou-les-annonces-apparaissent',
     pages: 'Des annonces peuvent apparaître sur les pages de guides et de produits plus longues. Elles n’apparaissent pas sur cette page, sur les pages À propos et Contact, dans l’application Web GoldCandle ni sur la page de confidentialité de GoldCandle. Les applications Android GoldCandle et Cardstead utilisent Google AdMob, décrit dans leurs propres politiques de confidentialité.',
     hostHeading: 'Hébergement et journaux du serveur', hostAnchor: 'hebergement',
-    host: 'Le site est hébergé par Cloudflare. Comme tout hébergeur Web, il traite des informations de requête comme votre adresse IP et votre type de navigateur pour livrer les pages et protéger le site.',
+    host: 'Le site est hébergé par Cloudflare. Comme tout hébergeur Web, il traite des informations de requête comme votre adresse IP et votre type de navigateur pour livrer les pages et protéger le site. À partir du journal de Cloudflare, je compte combien de fois chaque page est ouverte. Je ne garde que ces totaux, jamais qui a ouvert une page, et ce compte n’ajoute ni témoin ni script au site.',
     linksHeading: 'Liens vers d’autres sites', linksAnchor: 'autres-sites',
     links: 'Les pages renvoient à des services comme CurseForge, GitHub, Discord et Google Play. Ils ont leurs propres politiques de confidentialité, qui s’appliquent dès que vous quittez ce site.'
   }
