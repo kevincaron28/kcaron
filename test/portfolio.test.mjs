@@ -259,6 +259,9 @@ test('the GoldCandle web app is published with its own security headers', async 
   const env = { ASSETS: { fetch: () => new Response('asset') } };
   const response = await worker.fetch(new Request('https://kcaron.top/goldcandle/app/?house=113&item=22457'), env);
   const policy = response.headers.get('Content-Security-Policy');
+  // Its show page plays episodes in YouTube's player and shows their pictures.
+  assert.match(policy, /frame-src https:\/\/www\.youtube\.com;/);
+  assert.match(policy, /img-src [^;]*https:\/\/i\.ytimg\.com/);
   assert.match(policy, /connect-src 'self' https:\/\/data\.kcaron\.top/);
   assert.doesNotMatch(policy, /googlesyndication/);
   const home = await worker.fetch(new Request('https://kcaron.top/goldcandle/'), env);
