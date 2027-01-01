@@ -20,19 +20,15 @@ export const copy = {
     intro: 'Guild tools for World of Warcraft, price checks for Pokémon card collectors, a dungeon game for your phone, a stream deck and a fishing team’s website. Each one has its own page here, with real screenshots and step-by-step guides.',
     explore: 'See the products', apps: 'Apps', appsIntro: 'My main products, with install guides for every platform.',
     moreWork: 'Tools, sites and addons', moreIntro: 'A stream deck, a fishing team’s website and a shelf of World of Warcraft addons.', details: 'Details and guides',
-    index: 'Everything I make', comingTitle: 'Coming to CurseForge', addonsCount: 'free addons on CurseForge', pages: 'Pages', elsewhere: 'Elsewhere', follow: 'Follow',
+    index: 'Everything I make', addonsCount: 'free addons on CurseForge', pages: 'Pages', elsewhere: 'Elsewhere', follow: 'Follow',
     addonsTitle: 'WoW addons', addonsIntro: 'Focused addons for fishing, exploration, raid planning and more, free on CurseForge.',
-    addonsCard: 'Ten free addons on CurseForge: fishing journals, routes, raid planning, macros and more.',
+    addonsCard: 'Eleven free addons on CurseForge: fishing journals, routes, raid planning, macros and more.',
     aboutTitle: 'Hi, I’m Kevin.',
     bio: 'I’m an independent developer in Québec, building with AI. My projects usually start with something I want to make easier for a group I’m part of, like running a guild, checking a card price, controlling a stream or finding the next fishing tournament. I build them in English and French.',
     contactTitle: 'Questions, feedback or a bug?', contactCopy: 'The project Discord is the fastest way to reach me. My code is on GitHub.',
     discordLink: 'Join the project Discord', footer: 'Independent development in Québec',
     screenshots: 'Screenshots', features: 'What it does', install: 'How to install', guides: 'How to use it', goodToKnow: 'Good to know',
     allProducts: 'All products', step: 'Step',
-    testersTitle: 'Become a GoldCandle tester',
-    testersIntro: 'GoldCandle for Android is in closed testing on Google Play. Testers get the app early, through the Play Store, with automatic updates. It takes two minutes.',
-    testersSteps: 'Three steps', testersHelp: 'Need help or found a bug? Tell me in the project Discord.',
-    testersWeb: 'No Android phone? The web app has the same features:', openApp: 'Open the web app',
     curseforge: 'With the CurseForge app (recommended)', manual: 'By hand', getAddon: 'Get it on CurseForge',
     privacy: 'Privacy', privacyDescription: 'How kcaron.top handles advertising and your cookie choices.',
     removeAds: 'Remove ads',
@@ -104,19 +100,15 @@ export const copy = {
     intro: 'Des outils de guilde pour World of Warcraft, des prix pour les collectionneurs de cartes Pokémon, un jeu de donjon pour votre téléphone, un panneau de contrôle pour le streaming et le site d’une équipe de pêche. Chacun a sa page ici, avec de vraies captures d’écran et des guides étape par étape.',
     explore: 'Voir les produits', apps: 'Applications', appsIntro: 'Mes principaux produits, avec un guide d’installation pour chaque plateforme.',
     moreWork: 'Outils, sites et addons', moreIntro: 'Un panneau de contrôle pour le streaming, le site d’une équipe de pêche et une tablette d’addons pour World of Warcraft.', details: 'Détails et guides',
-    index: 'Tout ce que je fais', comingTitle: 'Bientôt sur CurseForge', addonsCount: 'addons gratuits sur CurseForge', pages: 'Pages', elsewhere: 'Ailleurs', follow: 'Suivre',
+    index: 'Tout ce que je fais', addonsCount: 'addons gratuits sur CurseForge', pages: 'Pages', elsewhere: 'Ailleurs', follow: 'Suivre',
     addonsTitle: 'Addons pour WoW', addonsIntro: 'Des addons ciblés pour la pêche, l’exploration, la planification de raids et plus, gratuits sur CurseForge.',
-    addonsCard: 'Dix addons gratuits sur CurseForge : journal de pêche, trajets, planification de raids, macros et plus.',
+    addonsCard: 'Onze addons gratuits sur CurseForge : journal de pêche, trajets, planification de raids, macros et plus.',
     aboutTitle: 'Salut, moi c’est Kevin.',
     bio: 'Je suis développeur indépendant au Québec et je crée avec l’IA. Mes projets partent souvent d’une envie de simplifier quelque chose pour un groupe dont je fais partie, comme gérer une guilde, vérifier le prix d’une carte, contrôler une diffusion ou trouver le prochain tournoi de pêche. Je les fais en français et en anglais.',
     contactTitle: 'Une question, un commentaire ou un bogue ?', contactCopy: 'Le Discord des projets est le moyen le plus rapide de me joindre. Mon code est sur GitHub.',
     discordLink: 'Rejoindre le Discord des projets', footer: 'Développement indépendant au Québec',
     screenshots: 'Captures d’écran', features: 'Ce que ça fait', install: 'Installation', guides: 'Comment l’utiliser', goodToKnow: 'Bon à savoir',
     allProducts: 'Tous les produits', step: 'Étape',
-    testersTitle: 'Devenir testeur de GoldCandle',
-    testersIntro: 'GoldCandle pour Android est en test fermé sur Google Play. Les testeurs reçoivent l’application en avance, par le Play Store, avec les mises à jour automatiques. Ça prend deux minutes.',
-    testersSteps: 'Trois étapes', testersHelp: 'Besoin d’aide ou un bogue à signaler ? Écrivez-moi dans le Discord des projets.',
-    testersWeb: 'Pas de téléphone Android ? L’application Web a les mêmes fonctions :', openApp: 'Ouvrir l’application Web',
     curseforge: 'Avec l’application CurseForge (recommandé)', manual: 'À la main', getAddon: 'Obtenir sur CurseForge',
     privacy: 'Confidentialité', privacyDescription: 'Comment kcaron.top gère la publicité et vos choix de témoins.',
     removeAds: 'Retirer les publicités',
@@ -204,7 +196,7 @@ Object.assign(copy.en, {
       'lantern-deck': 'a free, open-source Windows app that controls TikTok LIVE Studio from a phone or tablet.',
       'pied-marin': 'the bilingual website of a Québec fishing team, with a directory of tournaments across the province.'
     },
-    addons: 'ten free World of Warcraft addons on CurseForge, from fishing journals to raid planning and macros.',
+    addons: 'eleven free World of Warcraft addons on CurseForge, from fishing journals to raid planning and macros.',
     howHeading: 'How I work',
     how: [
       'I use what I build. The screenshots on the product pages are real captures from the apps, the store listings or the live websites, and the guides describe the steps I follow myself.',
@@ -212,7 +204,7 @@ Object.assign(copy.en, {
     ],
     moneyHeading: 'How this site is paid for',
     money: [
-      'Hosting and development cost money. This website can show Google AdSense ads on its longer pages, only after you accept advertising cookies, and the GoldCandle and Cardstead Android apps show a small banner ad. Lantern Deck is free and open source. The privacy page explains the choices you have.'
+      'Hosting and development cost money. This website can show Google AdSense ads on its longer pages, only after you accept advertising cookies, and the Guilded, GoldCandle and Cardstead Android apps show a small banner ad. Lantern Deck is free and open source. The privacy page explains the choices you have.'
     ],
     guidesHeading: 'Guides',
     guides: 'Alongside the product pages I write general guides on the topics behind them, such as running a guild, reading card prices and preparing for a fishing tournament.',
@@ -232,7 +224,7 @@ Object.assign(copy.en, {
     topicHeading: 'Where to go for what',
     topics: [
       'Installing or using an app: start with its page on this site, then ask in the Discord.',
-      'Becoming a GoldCandle tester on Android: the GoldCandle testers page has the three steps; help is in the Discord.',
+      'Getting an Android app: Guilded, Cardstead and GoldCandle are on Google Play; each app’s page on this site has the link.',
       'A bug in the GoldCandle Android app: the app’s “Report a problem or send feedback” option prepares a message you send yourself, by e-mail or as a GitHub issue.',
       'An addon problem: say which addon, your game version and what you saw on screen.',
       'Advertising, cookies or your data on this site: see the privacy page, then write to me in the Discord.'
@@ -253,7 +245,7 @@ Object.assign(copy.en, {
     optOutHeading: 'How to opt out of personalised ads', optOutAnchor: 'opt-out',
     optOut: 'You can turn off personalised advertising from Google at <a class="text-link" href="https://adssettings.google.com">adssettings.google.com</a>. You can also opt out of other companies’ personalised ads at <a class="text-link" href="https://www.aboutads.info">aboutads.info</a>. You can change your choice on this site at any time with Cookie choices in the footer of a page that carries advertising.',
     pagesHeading: 'Where ads can appear', pagesAnchor: 'where-ads-appear',
-    pages: 'Ads can appear on the longer guide and product pages. They do not appear on this page, the About and Contact pages, the GoldCandle web app or the GoldCandle privacy page. The GoldCandle and Cardstead Android apps use Google AdMob, described in their own privacy policies.',
+    pages: 'Ads can appear on the longer guide and product pages. They do not appear on this page, the About and Contact pages, the GoldCandle web app or the GoldCandle privacy page. The Guilded, GoldCandle and Cardstead Android apps use Google AdMob, described in their own privacy policies.',
     hostHeading: 'Hosting and server logs', hostAnchor: 'hosting',
     host: 'The site is hosted by Cloudflare. Like any web host, it processes request information such as your IP address and browser type to deliver pages and protect the site. From Cloudflare’s own log I count how many times each page is opened. I keep only those totals, never who opened a page, and the count adds no cookie or script to the site.',
     linksHeading: 'Links to other sites', linksAnchor: 'other-sites',
@@ -283,7 +275,7 @@ Object.assign(copy.fr, {
       'lantern-deck': 'une application Windows gratuite et libre qui contrôle TikTok LIVE Studio depuis un téléphone ou une tablette.',
       'pied-marin': 'le site bilingue d’une équipe de pêche du Québec, avec un répertoire de tournois de la province.'
     },
-    addons: 'dix addons gratuits pour World of Warcraft sur CurseForge, du journal de pêche à la planification de raids et aux macros.',
+    addons: 'onze addons gratuits pour World of Warcraft sur CurseForge, du journal de pêche à la planification de raids et aux macros.',
     howHeading: 'Ma façon de travailler',
     how: [
       'J’utilise ce que je crée. Les captures d’écran des pages de produits sont de vraies captures des applications, des fiches de boutique ou des sites en ligne, et les guides décrivent les étapes que je suis moi-même.',
@@ -291,7 +283,7 @@ Object.assign(copy.fr, {
     ],
     moneyHeading: 'Comment ce site est financé',
     money: [
-      'L’hébergement et le développement coûtent de l’argent. Ce site peut afficher des annonces Google AdSense sur ses pages plus longues, seulement après que vous avez accepté les témoins publicitaires, et les applications Android GoldCandle et Cardstead affichent une petite bannière publicitaire. Lantern Deck est gratuit et libre. La page de confidentialité explique les choix qui s’offrent à vous.'
+      'L’hébergement et le développement coûtent de l’argent. Ce site peut afficher des annonces Google AdSense sur ses pages plus longues, seulement après que vous avez accepté les témoins publicitaires, et les applications Android Guilded, GoldCandle et Cardstead affichent une petite bannière publicitaire. Lantern Deck est gratuit et libre. La page de confidentialité explique les choix qui s’offrent à vous.'
     ],
     guidesHeading: 'Guides',
     guides: 'En plus des pages de produits, j’écris des guides généraux sur les sujets qui les entourent, comme gérer une guilde, lire les prix des cartes et se préparer pour un tournoi de pêche.',
@@ -311,7 +303,7 @@ Object.assign(copy.fr, {
     topicHeading: 'Où aller selon le sujet',
     topics: [
       'Installer ou utiliser une application : commencez par sa page sur ce site, puis posez votre question dans le Discord.',
-      'Devenir testeur de GoldCandle sur Android : la page des testeurs de GoldCandle donne les trois étapes; l’aide est dans le Discord.',
+      'Obtenir une application Android : Guilded, Cardstead et GoldCandle sont sur Google Play; la page de chaque application sur ce site donne le lien.',
       'Un bogue dans l’application Android GoldCandle : l’option « Signaler un problème ou commenter » de l’application prépare un message que vous envoyez vous-même, par courriel ou comme ticket GitHub.',
       'Un problème d’addon : dites de quel addon il s’agit, votre version du jeu et ce que vous avez vu à l’écran.',
       'La publicité, les témoins ou vos données sur ce site : consultez la page de confidentialité, puis écrivez-moi dans le Discord.'
@@ -332,7 +324,7 @@ Object.assign(copy.fr, {
     optOutHeading: 'Comment refuser les annonces personnalisées', optOutAnchor: 'refuser',
     optOut: 'Vous pouvez désactiver la publicité personnalisée de Google à <a class="text-link" href="https://adssettings.google.com">adssettings.google.com</a>. Vous pouvez aussi refuser les annonces personnalisées d’autres entreprises à <a class="text-link" href="https://www.aboutads.info">aboutads.info</a>. Vous pouvez changer votre choix sur ce site en tout temps avec Choix de témoins au bas d’une page qui comporte de la publicité.',
     pagesHeading: 'Où les annonces peuvent apparaître', pagesAnchor: 'ou-les-annonces-apparaissent',
-    pages: 'Des annonces peuvent apparaître sur les pages de guides et de produits plus longues. Elles n’apparaissent pas sur cette page, sur les pages À propos et Contact, dans l’application Web GoldCandle ni sur la page de confidentialité de GoldCandle. Les applications Android GoldCandle et Cardstead utilisent Google AdMob, décrit dans leurs propres politiques de confidentialité.',
+    pages: 'Des annonces peuvent apparaître sur les pages de guides et de produits plus longues. Elles n’apparaissent pas sur cette page, sur les pages À propos et Contact, dans l’application Web GoldCandle ni sur la page de confidentialité de GoldCandle. Les applications Android Guilded, GoldCandle et Cardstead utilisent Google AdMob, décrit dans leurs propres politiques de confidentialité.',
     hostHeading: 'Hébergement et journaux du serveur', hostAnchor: 'hebergement',
     host: 'Le site est hébergé par Cloudflare. Comme tout hébergeur Web, il traite des informations de requête comme votre adresse IP et votre type de navigateur pour livrer les pages et protéger le site. À partir du journal de Cloudflare, je compte combien de fois chaque page est ouverte. Je ne garde que ces totaux, jamais qui a ouvert une page, et ce compte n’ajoute ni témoin ni script au site.',
     linksHeading: 'Liens vers d’autres sites', linksAnchor: 'autres-sites',

@@ -38,7 +38,7 @@ for (const { path, render } of recapList) {
   }
 }
 
-// Only pages worth indexing: not the tester how-to sheet and not the web app (a tool without text of its own).
+// Only pages worth indexing: not the supporter page and not the web app (a tool without text of its own).
 const day = seconds => new Date(seconds * 1000).toISOString().slice(0, 10);
 const urls = [
   ...pages.filter(path => !noindexPages.has(path)).flatMap(path => [path, french(path)]).map(path =>

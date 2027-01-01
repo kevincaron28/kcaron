@@ -12,7 +12,6 @@ Listed in `worker/routes.mjs`, which the build, the sitemap and the Worker's `?l
 | `/guilded/` | Guilded: the WoW Forever guild suite (addon, Discord bot, companion and phone app) |
 | `/cardstead/` | Cardstead: Pokémon TCG prices in CA$ and drops (beta), web app and Android app |
 | `/goldcandle/` | GoldCandle: WoW Forever auction house prices, web and Android |
-| `/goldcandle/testers/` | How to join the GoldCandle Android test |
 | `/goldcandle/recaps/` | GoldCandle market recaps: the hub, then per house `<house>/today/` (Today's market, the same address every day) and `<house>/weekly-<day>/`, `<house>/monthly-<month>/` (see "Recaps") |
 | `/trash-pull/` | Trash Pull: the Android dungeon game. Sign-ups until it opens on January 7, 2027, then change its status and button (`site/products.mjs`) |
 | `/lantern-deck/`, `/pied-marin/` | Lantern Deck (Windows app for streamers) and Pied Marin Fishing (community website) |

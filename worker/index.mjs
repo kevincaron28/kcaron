@@ -41,6 +41,15 @@ export function createSite({ site: headers, app: appHeaders }) {
       url.pathname = `${renamed[1] ?? ''}/goldcandle${renamed[2] ?? '/'}`;
       return Response.redirect(url.href, 308);
     }
+    // GoldCandle is public on Google Play: the old page for its testers leads to the product page.
+    const tester = path.match(/^(\/fr)?\/goldcandle\/testers\/$/);
+    if (tester) {
+      if (url.hostname === 'www.kcaron.top') url.hostname = 'kcaron.top';
+      const french = language ? language === 'fr' : Boolean(tester[1]);
+      url.pathname = `${french ? '/fr' : ''}/goldcandle/`;
+      url.searchParams.delete('lang');
+      return Response.redirect(url.href, 308);
+    }
     // One web app for both languages: the French address keeps its query (item links) and lands on the same app.
     if (path === '/fr' + goldCandleApp) {
       if (url.hostname === 'www.kcaron.top') url.hostname = 'kcaron.top';
