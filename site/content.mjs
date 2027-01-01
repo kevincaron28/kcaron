@@ -177,7 +177,7 @@ Object.assign(copy.en, {
   articlesNav: 'Guides', articlesTitle: 'Guides and articles', aboutMore: 'More about me', aboutPageTitle: 'About Kevin Caron', contactPageTitle: 'Contact',
   articlesDescription: 'Plain-language guides on running a World of Warcraft guild, planning raids, reading card and auction house prices, streaming and fishing tournaments.',
   articlesLead: 'Practical guides from the same topics as my projects: guilds and raids, trading card and auction house prices, live streaming and fishing tournaments. They are general advice, written to be useful on their own.',
-  articleRelated: 'Keep going', articleRelatedText: 'A tool built around this topic:',
+  articleRelated: 'Keep going', articleRelatedText: 'A tool built around this topic:', articleRecaps: 'See what moved this week on the auction house',
   about_: {
     description: 'Kevin Caron is an independent developer in Québec who builds apps, websites and World of Warcraft addons for the communities he plays in.',
     lead: 'I’m Kevin Caron, an independent developer in Québec, Canada, building with AI. This site is the home of the apps, websites and game addons I build.',
@@ -256,7 +256,7 @@ Object.assign(copy.fr, {
   articlesNav: 'Guides', articlesTitle: 'Guides et articles', aboutMore: 'En savoir plus sur moi', aboutPageTitle: 'À propos de Kevin Caron', contactPageTitle: 'Contact',
   articlesDescription: 'Des guides en langage clair sur la gestion d’une guilde World of Warcraft, la planification de raids, les prix des cartes et de l’hôtel des ventes, la diffusion en direct et les tournois de pêche.',
   articlesLead: 'Des guides pratiques sur les sujets de mes projets : guildes et raids, prix des cartes à collectionner et de l’hôtel des ventes, diffusion en direct et tournois de pêche. Ce sont des conseils généraux, écrits pour être utiles par eux-mêmes.',
-  articleRelated: 'Pour aller plus loin', articleRelatedText: 'Un outil conçu autour de ce sujet :',
+  articleRelated: 'Pour aller plus loin', articleRelatedText: 'Un outil conçu autour de ce sujet :', articleRecaps: 'Voir ce qui a bougé cette semaine à l’hôtel des ventes',
   about_: {
     description: 'Kevin Caron est un développeur indépendant du Québec qui crée des applications, des sites Web et des addons World of Warcraft pour les communautés où il joue.',
     lead: 'Je m’appelle Kevin Caron, développeur indépendant au Québec, Canada, et je crée avec l’IA. Ce site est la maison des applications, sites Web et addons de jeu que je crée.',

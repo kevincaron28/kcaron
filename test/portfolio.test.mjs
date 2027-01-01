@@ -49,8 +49,9 @@ test('all published pages resolve assets, links, section anchors and their trans
 test('every page has the social preview in its language and the touch icon, and the home index shows every product icon', async () => {
   for (const [path, lang] of routes) {
     const html = await page(path);
-    const image = lang === 'fr-CA' ? 'social-fr.png' : 'social.png';
-    assert.ok(html.includes(`<meta property="og:image" content="https://kcaron.top/assets/${image}">`), path);
+    // GoldCandle's English pages show GoldCandle's own picture.
+    const image = lang === 'fr-CA' ? 'assets/social-fr.png' : path === '/goldcandle/' || path.startsWith('/goldcandle/recaps/') ? 'goldcandle/app/og-image.jpg' : 'assets/social.png';
+    assert.ok(html.includes(`<meta property="og:image" content="https://kcaron.top/${image}">`), path);
     assert.match(html, /<meta property="og:image:alt" content="[^"]+">/);
     assert.ok(html.includes('<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">'));
   }
@@ -347,6 +348,27 @@ test('GoldCandle recaps: hub, Today\'s market and one page per weekly and monthl
   const hub = await page(recapsPath);
   assert.ok(hub.includes(`href="${recapsPath}${house.slug}/today/"`));
   assert.ok(hub.includes(`href="${recapsPath}${house.slug}/monthly-2026-11/"`));
+  // The weekly economy page of all regions, from reports/weekly/latest.json; GoldCandle's own picture when shared.
+  assert.ok(hub.includes('href="https://data.kcaron.top/reports/weekly/2026-12-15.html"'));
+  for (const html of [hub, weekly, await page('/goldcandle/')]) assert.ok(html.includes('<meta property="og:image" content="https://kcaron.top/goldcandle/app/og-image.jpg">'));
+  assert.ok(french_.includes('/assets/social-fr.png'));
+  assert.ok((await page('/articles/auction-house-price-basics/')).includes(`href="${recapsPath}"`));
+  assert.ok(!(await page('/articles/running-a-wow-guild/')).includes(`href="${recapsPath}"`));
+});
+
+test('GoldCandle recaps say their own hours: the old weeks to Monday 13:00 UTC, the new ones from reset to reset', async () => {
+  const { loadRecaps, renderRecap, renderHub, useLayout } = await import('../site/recaps.mjs');
+  useLayout((await import('../site/pages.mjs')).layout);
+  const data = await loadRecaps({ dir: new URL('./fixtures/recaps', import.meta.url).pathname });
+  const house = data.houses[0];
+  assert.match(renderRecap(data, house, 'weekly', 0, 'en'), /December 7, 13:00 to December 14, 2026, 13:00 UTC/);
+  const reset = Date.UTC(2026, 11, 22, 15) / 1000;
+  house.weekly.unshift({ ...house.weekly[0], key: '2026-12-22', start: reset - 7 * 86_400, end: reset });
+  assert.match(renderRecap(data, house, 'weekly', 0, 'en'), /December 15, 15:00 to December 22, 2026, 15:00 UTC/);
+  assert.match(renderRecap(data, house, 'weekly', 0, 'fr'), /du 15 décembre, 15 h au 22 décembre 2026, 15 h UTC/);
+  for (const lang of ['en', 'fr']) assert.doesNotMatch(renderHub(data, lang), /every Monday|week to Monday|chaque lundi|jusqu’au lundi/);
+  // No weekly economy page yet: the hub leaves its section out.
+  assert.doesNotMatch(renderHub({ ...data, reportUrl: null }, 'en'), /recaps-regions/);
 });
 
 test('GoldCandle Market News terms and privacy pages (TikTok and Google app listings) exist in both languages', async () => {

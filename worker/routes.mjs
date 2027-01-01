@@ -48,6 +48,9 @@ export const noindexPages = new Set(['/remove-ads/']);
 // The GoldCandle web app (one build for both languages; the app has its own language setting).
 // Item links: /goldcandle/app/?house=<house id>&item=<item id>
 export const goldCandleApp = '/goldcandle/app/';
+// GoldCandle's own link picture (1200 × 630), part of the copied web app: shown when an English
+// GoldCandle page is shared. Its words are English, so the French pages keep the site's French picture.
+export const goldCandleImage = { src: '/goldcandle/app/og-image.jpg', alt: 'GoldCandle: WoW Forever auction house prices' };
 
 // GoldCandle market recaps (site/recaps.mjs): the hub is a page above; each house's "Today's market" and its weekly and
 // monthly recaps are written by the build from the recap data, at /goldcandle/recaps/<house slug>/... Start with the

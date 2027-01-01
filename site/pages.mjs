@@ -1,6 +1,6 @@
 import { copy, github, origin, socials } from './content.mjs';
 import { addonInstall, addons, discord, products, statusLabels } from './products.mjs';
-import { adFreePages, adHead, french, goldCandleApp, noindexPages } from '../worker/routes.mjs';
+import { adFreePages, adHead, french, goldCandleApp, goldCandleImage, noindexPages, recapsPath } from '../worker/routes.mjs';
 import { articles } from './articles.mjs';
 import { newsLegal, newsPrivacyPath, newsTermsPath } from './news-legal.mjs';
 
@@ -17,9 +17,10 @@ const productBySlug = slug => products.find(product => product.slug === slug);
 const nav = ['guilded', 'cardstead', 'goldcandle'];
 
 // head: extra tags for the <head> (the recap pages' structured data); ogType: 'article' for dated pages.
-export function layout(lang, path, { title, description, theme = '', body, head = '', ogType = 'website', consent = !adFreePages.has(path) }) {
+export function layout(lang, path, { title, description, theme = '', body, head = '', ogType = 'website', image = null, consent = !adFreePages.has(path) }) {
   const t = copy[lang];
   const url = at(lang, path);
+  const picture = lang === 'en' && image ? image : { src: `/assets/${lang === 'fr' ? 'social-fr.png' : 'social.png'}`, alt: t.socialAlt };
   const fullTitle = path === '/' ? t.title : `${title} — Kevin Caron`;
   const current = slug => path.startsWith(`/${slug}/`) ? ' aria-current="page"' : '';
   const socialLinks = socials.map(social => `<li><a href="${social.url}" rel="noopener">${social.name}</a></li>`).join('');
@@ -44,10 +45,10 @@ export function layout(lang, path, { title, description, theme = '', body, head 
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:url" content="${origin}${url}">
   <meta property="og:locale" content="${t.locale}">
-  <meta property="og:image" content="${origin}/assets/${lang === 'fr' ? 'social-fr.png' : 'social.png'}">
+  <meta property="og:image" content="${origin}${picture.src}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${escape(t.socialAlt)}">
+  <meta property="og:image:alt" content="${escape(picture.alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -274,7 +275,7 @@ export function renderProduct(slug, lang) {
       ${sections.map(([id, title, content], index) => block(id, index, title, content)).join('\n      ')}
     </div>
   </main>`;
-  return layout(lang, path, { title: `${product.name} — ${product.category[lang]}`, description: product.tagline[lang].replace(/<[^>]+>/g, ''), theme: product.theme, body });
+  return layout(lang, path, { image: slug === 'goldcandle' ? goldCandleImage : null, title: `${product.name} — ${product.category[lang]}`, description: product.tagline[lang].replace(/<[^>]+>/g, ''), theme: product.theme, body });
 }
 
 function addonCard(addon, lang) {
@@ -446,7 +447,8 @@ export function renderArticle(slug, lang) {
     <h1>${escape(item[lang].title)}</h1><p>${item[lang].intro}</p>
     ${articleText(item, lang)}
     <section aria-labelledby="related"><h2 id="related">${t.articleRelated}</h2>
-      <p>${t.articleRelatedText} <a class="text-link" href="${at(lang, `/${product.slug}/`)}">${escape(product.name)} ${arrow}</a></p>
+      <p>${t.articleRelatedText} <a class="text-link" href="${at(lang, `/${product.slug}/`)}">${escape(product.name)} ${arrow}</a></p>${item.related === 'goldcandle' ? `
+      <p><a class="text-link" href="${at(lang, recapsPath)}">${t.articleRecaps} ${arrow}</a></p>` : ''}
       ${list(others.map(entry => `<a class="text-link" href="${at(lang, `/articles/${entry.slug}/`)}">${escape(entry[lang].title)}</a>`))}
     </section>
   </main>` });
