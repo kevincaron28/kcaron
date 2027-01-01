@@ -3,11 +3,9 @@
 const b = (en, fr) => ({ en, fr });
 
 export const discord = 'https://discord.gg/YjzFwtP64V';
-export const testerGroup = 'testers-community@googlegroups.com';
 
 export const statusLabels = {
   live: b('Live', 'Disponible'),
-  testing: b('Closed testing', 'Test fermé'),
   coming: b('Coming soon', 'Bientôt')
 };
 
@@ -28,20 +26,13 @@ const manualSteps = [
   b('Extract the .zip there, so the addon’s folder sits directly in <code>AddOns</code>, then start the game.', 'Extrayez le .zip à cet endroit pour que le dossier de l’addon soit directement dans <code>AddOns</code>, puis lancez le jeu.')
 ];
 
-const playTesterSteps = (pkg, extra) => [
-  b(`Join the Google Group <a href="https://groups.google.com/g/testers-community"><strong>${testerGroup}</strong></a> with the Google account you use on your phone.`, `Joignez le groupe Google <a href="https://groups.google.com/g/testers-community"><strong>${testerGroup}</strong></a> avec le compte Google de votre téléphone.`),
-  b(`Open <a href="https://play.google.com/apps/testing/${pkg}">the testing page</a> and tap <strong>Become a tester</strong>.`, `Ouvrez <a href="https://play.google.com/apps/testing/${pkg}">la page de test</a> et touchez <strong>Devenir testeur</strong>.`),
-  b(`Install the app from <a href="https://play.google.com/store/apps/details?id=${pkg}">Google Play</a>. Updates arrive through Play like any other app.`, `Installez l’application depuis <a href="https://play.google.com/store/apps/details?id=${pkg}">Google Play</a>. Les mises à jour arrivent par Play comme pour toute autre application.`),
-  ...(extra ? [extra] : [])
-];
-
 export const products = [
   {
     slug: 'guilded', name: 'Guilded', theme: 'guilded', icon: 'guilded/logo.webp',
     category: b('WoW Forever guild suite', 'Suite de guilde pour WoW Forever'),
     tagline: b('Everything your WoW Forever guild runs on: raids, loot, dungeons and crafting, in game, in Discord and on your phone.', 'Tout ce qui fait rouler votre guilde WoW Forever : raids, butin, donjons et artisanat, en jeu, dans Discord et sur votre téléphone.'),
     summary: b('Guilded started as an addon for my own guild. It grew into a suite: the addon records raids, loot and dungeon runs, the Guild Sync Companion sends that to Discord, the bot posts sign-ups and leaderboards, and the phone app keeps the guild in your pocket.', 'Guilded a commencé comme un addon pour ma propre guilde. C’est devenu une suite : l’addon enregistre les raids, le butin et les donjons, le Guild Sync Companion envoie tout ça dans Discord, le bot publie les inscriptions et les classements, et l’application mobile garde la guilde dans votre poche.'),
-    statuses: [['live', b('Addon', 'Addon')], ['live', b('Windows companion', 'Compagnon Windows')], ['live', b('Discord bot', 'Bot Discord')], ['testing', b('Android app', 'Application Android')]],
+    statuses: [['live', b('Addon', 'Addon')], ['live', b('Windows companion', 'Compagnon Windows')], ['live', b('Discord bot', 'Bot Discord')], ['live', b('Android app', 'Application Android')]],
     links: [
       { href: 'https://guildedwow.com/', label: b('Visit guildedwow.com', 'Visiter guildedwow.com'), primary: true },
       { href: 'https://www.curseforge.com/wow/addons/guilded', label: b('Addon on CurseForge', 'Addon sur CurseForge') },
@@ -112,7 +103,7 @@ export const products = [
         b('Run cards land in Discord and on the <a href="https://guildedwow.com/leaderboards/">guildedwow.com leaderboards</a>.', 'Les cartes de sortie arrivent dans Discord et dans les <a href="https://guildedwow.com/leaderboards/">classements de guildedwow.com</a>.')
       ] }
     ],
-    more: b('Full guides for members and officers live on <a href="https://guildedwow.com/">guildedwow.com</a>. Guilded also comes in two smaller addons: <a href="/addons/#guilded-dungeons">Guilded Dungeons</a> and <a href="/addons/#guilded-games">Guilded Games</a>. <a href="/addons/#guilded-duels">Guilded Duels</a>, for duels only, is coming soon.', 'Les guides complets pour les membres et les officiers sont sur <a href="https://guildedwow.com/">guildedwow.com</a>. Guilded existe aussi en deux addons plus légers : <a href="/fr/addons/#guilded-dungeons">Guilded Dungeons</a> et <a href="/fr/addons/#guilded-games">Guilded Games</a>. <a href="/fr/addons/#guilded-duels">Guilded Duels</a>, juste pour les duels, s’en vient bientôt.')
+    more: b('Full guides for members and officers live on <a href="https://guildedwow.com/">guildedwow.com</a>. Guilded also comes in three smaller addons: <a href="/addons/#guilded-dungeons">Guilded Dungeons</a>, <a href="/addons/#guilded-games">Guilded Games</a> and <a href="/addons/#guilded-duels">Guilded Duels</a>.', 'Les guides complets pour les membres et les officiers sont sur <a href="https://guildedwow.com/">guildedwow.com</a>. Guilded existe aussi en trois addons plus légers : <a href="/fr/addons/#guilded-dungeons">Guilded Dungeons</a>, <a href="/fr/addons/#guilded-games">Guilded Games</a> et <a href="/fr/addons/#guilded-duels">Guilded Duels</a>.')
   },
   {
     slug: 'cardstead', name: 'Cardstead', theme: 'cardstead', icon: 'cardstead/icon.webp',
@@ -122,7 +113,7 @@ export const products = [
     statuses: [['live', b('Web app', 'Application Web')], ['live', b('Android app', 'Application Android')]],
     links: [
       { href: 'https://pokeflip-studio.vercel.app/', label: b('Open Cardstead', 'Ouvrir Cardstead'), primary: true },
-      { href: 'https://play.google.com/apps/testing/top.kcaron.cardstudio', label: b('Become an Android tester', 'Devenir testeur Android') }
+      { href: 'https://play.google.com/store/apps/details?id=top.kcaron.cardstudio', label: b('Get it on Google Play', 'Disponible sur Google Play') }
     ],
     shots: [
       phone('cardstead/prices', b('Cardstead Prices tab with popular products and their CA$ prices', 'Onglet Prix de Cardstead avec les produits populaires et leurs prix en $ CA'), b('Prices: search any card or sealed product', 'Prix : cherchez une carte ou un produit scellé')),
@@ -144,7 +135,10 @@ export const products = [
         b('Open <a href="https://pokeflip-studio.vercel.app/">Cardstead</a>. It works in any recent browser, in English or French.', 'Ouvrez <a href="https://pokeflip-studio.vercel.app/?lang=fr">Cardstead</a>. Il fonctionne dans tout navigateur récent, en français ou en anglais.'),
         b('To keep it on your phone, use your browser’s <strong>Add to Home screen</strong> (or <strong>Install app</strong>).', 'Pour le garder sur votre téléphone, utilisez <strong>Ajouter à l’écran d’accueil</strong> (ou <strong>Installer l’application</strong>) dans votre navigateur.')
       ] },
-      { title: b('Android app (closed testing)', 'Application Android (test fermé)'), status: 'testing', steps: playTesterSteps('top.kcaron.cardstudio') }
+      { title: b('The Android app', 'L’application Android'), status: 'live', steps: [
+        b('Install <a href="https://play.google.com/store/apps/details?id=top.kcaron.cardstudio">Cardstead from Google Play</a>. Updates arrive through Play like any other app.', 'Installez <a href="https://play.google.com/store/apps/details?id=top.kcaron.cardstudio">Cardstead depuis Google Play</a>. Les mises à jour arrivent par Play comme pour toute autre application.'),
+        b('Open it and search for a card or a sealed product. No account needed.', 'Ouvrez-la et cherchez une carte ou un produit scellé. Aucun compte requis.')
+      ] }
     ],
     guides: [
       { title: b('Check a price', 'Vérifier un prix'), steps: [
@@ -361,6 +355,7 @@ export const addons = [
   { name: 'Trailmark', slug: 'trailmark', en: 'Record the routes you take through Azeroth.', fr: 'Gardez une trace de vos trajets en Azeroth.', image: 'trailmark.png' },
   { name: 'Guilded Dungeons', slug: 'guilded-dungeons', en: 'Dungeon timers, run results and leaderboards, the light version of Guilded.', fr: 'Chronos de donjon, résultats et classements : la version légère de Guilded.' },
   { name: 'Guilded Games', slug: 'guilded-games', en: 'Dice and trivia games for party and raid chat. Only the host needs it.', fr: 'Jeux de dés et quiz pour le clavardage de groupe ou de raid. Seul l’hôte en a besoin.' },
+  { name: 'Guilded Duels', slug: 'guilded-duels', image: 'guilded-duels.png', en: 'Records your duels and keeps score: a rating each season, your record against each player and a card after every duel. No guild needed.', fr: 'Enregistre vos duels et tient le score : une cote à chaque saison, votre bilan contre chaque joueur et une carte après chaque duel. Aucune guilde requise.' },
   { name: 'Pullscript', slug: 'pullscript', en: 'Raid assignments, markers and pull timers.', fr: 'Affectations de raid, marqueurs et comptes à rebours.' },
   { name: 'Well Supplied', slug: 'well-supplied', en: 'Reminders for buffs and raid preparation.', fr: 'Rappels de buffs et de préparation de raid.' },
   { name: 'Tandem', slug: 'tandem', en: 'Partner targeting and customizable buttons for duo play.', fr: 'Ciblage du partenaire et boutons personnalisables pour jouer en duo.' },
@@ -369,10 +364,4 @@ export const addons = [
   { name: 'Spellscript', slug: 'spellscript', en: 'A guided macro editor with saved drafts.', fr: 'Un éditeur guidé de macros avec sauvegarde des brouillons.' }
 ];
 
-// Addons that are not on CurseForge yet: listed with a "Coming soon" badge and no download link.
-export const comingAddons = [
-  { name: 'Guilded Duels', slug: 'guilded-duels', image: 'guilded-duels.png', en: 'Records your duels and keeps score: a rating each season, your record against each player and a card after every duel. No guild needed.', fr: 'Enregistre vos duels et tient le score : une cote à chaque saison, votre bilan contre chaque joueur et une carte après chaque duel. Aucune guilde requise.' }
-];
-
 export const addonInstall = { curseforge: curseforgeSteps, manual: manualSteps };
-export const goblinTesterSteps = playTesterSteps('top.kcaron.goldline', b('Keep the app installed and opted in for at least 14 days. That’s what lets GoldCandle go public on Google Play.', 'Gardez l’application installée et restez inscrit au moins 14 jours. C’est ce qui permet à GoldCandle de sortir publiquement sur Google Play.'));

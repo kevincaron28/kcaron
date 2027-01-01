@@ -40,9 +40,9 @@ test('all published pages resolve assets, links, section anchors and their trans
   }
   for (const lang of ['en', 'fr']) {
     const html = await page(lang === 'fr' ? '/fr/addons/' : '/addons/');
-    assert.equal((html.match(/https:\/\/www\.curseforge\.com\/wow\/addons\//g) ?? []).length, 10);
-    // Guilded Duels is listed as coming, with no download link yet.
-    assert.match(html, /id="guilded-duels"[\s\S]*?badge-coming/);
+    assert.equal((html.match(/https:\/\/www\.curseforge\.com\/wow\/addons\//g) ?? []).length, 11);
+    assert.ok(html.includes('https://www.curseforge.com/wow/addons/guilded-duels'));
+    assert.doesNotMatch(html, /badge-coming/);
   }
 });
 
@@ -71,7 +71,10 @@ test('legacy URLs and www redirect to their canonical page', async () => {
     ['https://www.kcaron.top/?lang=fr', 'https://kcaron.top/fr/'],
     ['https://kcaron.top/fr/addons/?lang=en', 'https://kcaron.top/addons/'],
     ['https://kcaron.top/guilded/?lang=fr', 'https://kcaron.top/fr/guilded/'],
-    ['https://kcaron.top/fr/goldcandle/testers/?lang=en', 'https://kcaron.top/goldcandle/testers/'],
+    // GoldCandle's tester page (the app is public since December 2026).
+    ['https://kcaron.top/goldcandle/testers/', 'https://kcaron.top/goldcandle/'],
+    ['https://kcaron.top/fr/goldcandle/testers', 'https://kcaron.top/fr/goldcandle/'],
+    ['https://kcaron.top/fr/goldcandle/testers/?lang=en', 'https://kcaron.top/goldcandle/'],
     ['https://kcaron.top/fr/goldcandle/app/?house=113&item=22457', 'https://kcaron.top/goldcandle/app/?house=113&item=22457'],
     // Goblin Ledger's old addresses (renamed GoldCandle, 6 Dec 2026).
     ['https://kcaron.top/goblin-ledger/', 'https://kcaron.top/goldcandle/'],
@@ -235,6 +238,17 @@ test('privacy, robots and ads.txt satisfy the AdSense publisher requirements', a
   assert.match(await ads.text(), /pub-6948243189424271, DIRECT, f08c47fec0942fa0/);
 });
 
+test('the three public Android apps link Google Play, and no page sends people to a closed test', async () => {
+  for (const [path] of routes) {
+    const html = await page(path);
+    assert.doesNotMatch(html, /play\.google\.com\/apps\/testing|testers-community|Closed testing|Test fermé|badge-testing|\/goldcandle\/testers\//i, path);
+  }
+  for (const [slug, id] of [['guilded', 'guilded'], ['cardstead', 'cardstudio'], ['goldcandle', 'goldline']]) {
+    assert.equal(products.find(product => product.slug === slug).statuses.find(([, name]) => name.en === 'Android app')[0], 'live');
+    for (const base of ['', '/fr']) assert.ok((await page(`${base}/${slug}/`)).includes(`https://play.google.com/store/apps/details?id=top.kcaron.${id}`), slug);
+  }
+});
+
 test('GoldCandle Android production is live and Google Play is the primary CTA', () => {
   const product = products.find(({ slug }) => slug === 'goldcandle');
   assert.ok(product);
@@ -252,16 +266,6 @@ test('Trash Pull links its Google Play sign-up from the home page, and never say
     }
     assert.match(await page(own), /badge-coming/);
     assert.doesNotMatch(await page(own), /badge-live/);
-  }
-});
-
-test('the GoldCandle tester page gives the three steps and links the web app', async () => {
-  for (const path of ['/goldcandle/testers/', '/fr/goldcandle/testers/']) {
-    const html = await page(path);
-    assert.ok(html.includes('testers-community@googlegroups.com'));
-    assert.ok(html.includes('https://play.google.com/apps/testing/top.kcaron.goldline'));
-    assert.ok(html.includes('https://play.google.com/store/apps/details?id=top.kcaron.goldline'));
-    assert.ok(html.includes('href="/goldcandle/app/"'));
   }
 });
 

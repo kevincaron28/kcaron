@@ -15,7 +15,6 @@ export const pages = [
   '/guilded/',
   '/cardstead/',
   '/goldcandle/',
-  '/goldcandle/testers/',
   '/goldcandle/recaps/',
   '/trash-pull/',
   '/lantern-deck/',
@@ -35,7 +34,7 @@ export const pages = [
 // Pages that carry no ads (no consent banner, no Google script): short pages, forms of contact, legal text and
 // listings. Ads belong only on pages with substantial original text.
 export const adFreePages = new Set([
-  '/', '/goldcandle/testers/', '/trash-pull/', '/pied-marin/', '/addons/', '/about/', '/contact/', '/articles/', '/privacy/', '/goldline/privacy/', '/goldcandle/news/terms/', '/goldcandle/news/privacy/', '/remove-ads/'
+  '/', '/trash-pull/', '/pied-marin/', '/addons/', '/about/', '/contact/', '/articles/', '/privacy/', '/goldline/privacy/', '/goldcandle/news/terms/', '/goldcandle/news/privacy/', '/remove-ads/'
 ]);
 // The AdSense loader goes in the <head> of every indexed page, after /ads-config.js (non-personalised until Accept;
 // data-ads="1" only where ads may show, the ad-free pages request none). Google's reviewer never clicks the banner.
@@ -43,8 +42,8 @@ export const adLoader = '<script async src="https://pagead2.googlesyndication.co
 export const adHead = ads => `<script src="/ads-config.js"${ads ? ' data-ads="1"' : ''}></script>\n  ${adLoader}\n`;
 // Everything a supporter's page loses: the head scripts and the consent banner.
 export const adScripts = /\s*<script src="\/ads-config\.js"[^>]*><\/script>|\s*<script async src="https:\/\/pagead2\.googlesyndication\.com[^>]*><\/script>|<script src="\/consent\.js" defer><\/script>/g;
-// Pages kept out of search results and out of the sitemap: thin by design (a how-to-join sheet, the supporter page).
-export const noindexPages = new Set(['/goldcandle/testers/', '/remove-ads/']);
+// Pages kept out of search results and out of the sitemap: thin by design (the supporter page).
+export const noindexPages = new Set(['/remove-ads/']);
 
 // The GoldCandle web app (one build for both languages; the app has its own language setting).
 // Item links: /goldcandle/app/?house=<house id>&item=<item id>

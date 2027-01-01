@@ -45,8 +45,7 @@ kcaron.top became the hub for every product, with one page per product in Englis
 | Page | What it has |
 | --- | --- |
 | Home (`/`, `/fr/`) | Short intro, the three apps with real screenshots and status badges, then Lantern Deck, Pied Marin and the addons |
-| Guilded, Cardstead, GoldCandle, Lantern Deck, Pied Marin (`/<product>/`) | What it is, screenshots, features, install steps per platform with a status (live, closed testing, coming), how to use the main features |
-| GoldCandle testers (`/goldcandle/testers/`) | The three tester steps: Google Group, Play opt-in, install |
+| Guilded, Cardstead, GoldCandle, Lantern Deck, Pied Marin (`/<product>/`) | What it is, screenshots, features, install steps per platform with a status (live, coming), how to use the main features |
 | GoldCandle web app (`/goldcandle/app/`) | The real app, with item links `?house=<id>&item=<id>` |
 | WoW addons (`/addons/`) | All ten addons, each with an anchor, and how to install with CurseForge or by hand |
 

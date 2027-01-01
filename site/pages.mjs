@@ -1,5 +1,5 @@
 import { copy, github, origin, socials } from './content.mjs';
-import { addonInstall, addons, comingAddons, discord, goblinTesterSteps, products, statusLabels } from './products.mjs';
+import { addonInstall, addons, discord, products, statusLabels } from './products.mjs';
 import { adFreePages, adHead, french, goldCandleApp, noindexPages } from '../worker/routes.mjs';
 import { articles } from './articles.mjs';
 import { newsLegal, newsPrivacyPath, newsTermsPath } from './news-legal.mjs';
@@ -151,7 +151,6 @@ export function renderHome(lang) {
   const featured = ['guilded', 'cardstead', 'goldcandle', 'trash-pull'].map(productBySlug);
   const lantern = productBySlug('lantern-deck');
   const fishing = productBySlug('pied-marin');
-  const duels = comingAddons[0];
   const all = [...products.filter(product => product.slug !== 'pied-marin'), fishing];
   const productTile = product => tile(lang, {
     href: at(lang, `/${product.slug}/`), theme: product.theme, label: escape(product.category[lang]), title: escape(product.name), icon: '',
@@ -171,9 +170,9 @@ export function renderHome(lang) {
         <nav class="index" aria-labelledby="index-title">
           <p class="label" id="index-title">${t.index}</p>
           <ol>${all.map((product, index) => indexRow(product, lang, index)).join('')}
-            <li><a class="index-row" href="${at(lang, '/addons/')}"><span class="num">${number(all.length)}</span><img src="/assets/catchkeeper.png" width="40" height="40" alt=""><span class="index-text"><strong>${t.addonsTitle}</strong><small>${addons.length} ${t.addonsCount}</small></span><span class="dots"><span class="dot dot-live" title="${statusLabels.live[lang]}"></span><span class="dot dot-coming" title="${escape(duels.name)} · ${statusLabels.coming[lang]}"></span></span><span class="go" aria-hidden="true">→</span></a></li>
+            <li><a class="index-row" href="${at(lang, '/addons/')}"><span class="num">${number(all.length)}</span><img src="/assets/catchkeeper.png" width="40" height="40" alt=""><span class="index-text"><strong>${t.addonsTitle}</strong><small>${addons.length} ${t.addonsCount}</small></span><span class="dots"><span class="dot dot-live" title="${statusLabels.live[lang]}"></span></span><span class="go" aria-hidden="true">→</span></a></li>
           </ol>
-          <p class="legend"><span><span class="dot dot-live"></span>${statusLabels.live[lang]}</span><span><span class="dot dot-testing"></span>${statusLabels.testing[lang]}</span><span><span class="dot dot-coming"></span>${statusLabels.coming[lang]}</span></p>
+          <p class="legend"><span><span class="dot dot-live"></span>${statusLabels.live[lang]}</span><span><span class="dot dot-coming"></span>${statusLabels.coming[lang]}</span></p>
         </nav>
       </div>
     </section>
@@ -190,8 +189,8 @@ export function renderHome(lang) {
           ${productTile(lantern)}
           ${productTile(fishing)}
           ${tile(lang, { href: at(lang, '/addons/'), label: 'World of Warcraft · CurseForge', title: t.addonsTitle, icon: '', text: t.addonsCard,
-            status: `<span class="badge badge-live">${addons.length} addons <b>${statusLabels.live[lang]}</b></span><span class="badge badge-coming">${escape(duels.name)} <b>${statusLabels.coming[lang]}</b></span>`,
-            media: `<div class="tile-media icons">${addonIcons}<img src="/assets/${duels.image}" width="40" height="40" alt=""></div>` })}
+            status: `<span class="badge badge-live">${addons.length} addons <b>${statusLabels.live[lang]}</b></span>`,
+            media: `<div class="tile-media icons">${addonIcons}</div>` })}
         </div>
       </div>
     </section>
@@ -278,33 +277,12 @@ export function renderProduct(slug, lang) {
   return layout(lang, path, { title: `${product.name} — ${product.category[lang]}`, description: product.tagline[lang].replace(/<[^>]+>/g, ''), theme: product.theme, body });
 }
 
-export function renderGoblinTesters(lang) {
-  const t = copy[lang];
-  const product = productBySlug('goldcandle');
-  const body = `<main id="main">
-    ${productHero(lang, {
-      crumb: `<a class="crumb" href="${at(lang, '/goldcandle/')}"><span aria-hidden="true">←</span> GoldCandle</a>`,
-      eyebrow: 'GoldCandle · Android', name: t.testersTitle,
-      icon: `<img src="/assets/products/${product.icon}" width="72" height="72" alt="">`,
-      badgeHtml: `<div class="badges"><span class="badge badge-testing">Android <b>${statusLabels.testing[lang]}</b></span></div>`,
-      tagline: t.testersIntro,
-      media: `<div class="band-media">${framed(product.shots[2], lang, true)}${framed(product.shots[1], lang, true)}</div>`
-    })}
-    <div class="shell blocks">
-      ${block('steps', 0, t.testersSteps, `<ol class="big-steps">${goblinTesterSteps.slice(0, 3).map(step => `<li>${step[lang]}</li>`).join('')}</ol>
-        <p class="note">${goblinTesterSteps[3][lang]} ${t.testersHelp} <a href="${discord}">Discord</a>.</p>`)}
-      ${block('web', 1, t.testersWeb, `<div class="actions">${button(goldCandleApp, t.openApp)}${button(at(lang, '/goldcandle/'), product.name, true)}</div>`)}
-    </div>
-  </main>`;
-  return layout(lang, '/goldcandle/testers/', { title: t.testersTitle, description: t.testersIntro, theme: 'goblin', body });
-}
-
-function addonCard(addon, lang, coming = false) {
+function addonCard(addon, lang) {
   const t = copy[lang];
   return `<article class="addon" id="${addon.slug}">
     ${addon.image ? `<img src="/assets/${addon.image}" width="48" height="48" alt="" loading="lazy">` : `<span class="addon-initial" aria-hidden="true">${addon.name[0]}</span>`}
     <div><h3>${escape(addon.name)}</h3><p>${escape(addon[lang])}</p>
-      ${coming ? `<span class="badge badge-coming"><b>${statusLabels.coming[lang]}</b></span>` : `<a class="text-link" href="https://www.curseforge.com/wow/addons/${addon.slug}">${t.getAddon} ${external}</a>`}</div>
+      <a class="text-link" href="https://www.curseforge.com/wow/addons/${addon.slug}">${t.getAddon} ${external}</a></div>
   </article>`;
 }
 
@@ -314,13 +292,12 @@ export function renderAddons(lang) {
     ${productHero(lang, {
       crumb: `<a class="crumb" href="${at(lang, '/')}#more"><span aria-hidden="true">←</span> ${t.allProducts}</a>`,
       eyebrow: 'World of Warcraft · CurseForge', name: t.addonsTitle,
-      badgeHtml: `<div class="badges"><span class="badge badge-live">${addons.length} addons <b>${statusLabels.live[lang]}</b></span>${comingAddons.map(addon => `<span class="badge badge-coming">${escape(addon.name)} <b>${statusLabels.coming[lang]}</b></span>`).join('')}</div>`,
+      badgeHtml: `<div class="badges"><span class="badge badge-live">${addons.length} addons <b>${statusLabels.live[lang]}</b></span></div>`,
       tagline: t.addonsIntro
     })}
     <div class="shell blocks">
       ${block('catalog', 0, `${addons.length} ${t.addonsCount}`, `<div class="addon-grid">${addons.map(addon => addonCard(addon, lang)).join('')}</div>`)}
-      ${block('coming', 1, t.comingTitle, `<div class="addon-grid">${comingAddons.map(addon => addonCard(addon, lang, true)).join('')}</div>`)}
-      ${block('install', 2, t.install, `<div class="guide-grid">
+      ${block('install', 1, t.install, `<div class="guide-grid">
           <article class="guide"><h3>${t.curseforge}</h3>${steps(addonInstall.curseforge(lang === 'fr' ? 'le nom de l’addon' : 'the addon’s name'), lang)}</article>
           <article class="guide"><h3>${t.manual}</h3>${steps(addonInstall.manual, lang)}</article>
         </div>`)}
@@ -487,6 +464,5 @@ export function renderPage(path, lang) {
   if (path === '/goldline/privacy/') return renderGoldlinePrivacy(lang);
   if (path === newsTermsPath) return renderNewsLegal(lang, 'terms');
   if (path === newsPrivacyPath) return renderNewsLegal(lang, 'privacy');
-  if (path === '/goldcandle/testers/') return renderGoblinTesters(lang);
   return renderProduct(path.slice(1, -1), lang);
 }
