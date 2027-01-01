@@ -148,7 +148,7 @@ function tile(lang, { href, theme = '', label: eyebrow, title, icon, text, statu
 
 export function renderHome(lang) {
   const t = copy[lang];
-  const featured = ['guilded', 'cardstead', 'goldcandle'].map(productBySlug);
+  const featured = ['guilded', 'cardstead', 'goldcandle', 'trash-pull'].map(productBySlug);
   const lantern = productBySlug('lantern-deck');
   const fishing = productBySlug('pied-marin');
   const duels = comingAddons[0];

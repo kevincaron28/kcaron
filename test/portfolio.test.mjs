@@ -58,7 +58,7 @@ test('every page has the social preview in its language and the touch icon, and 
   // The home index shows each product's own icon (Lantern Deck and Pied Marin used to show a letter).
   for (const home of ['/', '/fr/']) {
     const rows = (await page(home)).match(/<a class="index-row[\s\S]*?<\/a>/g) ?? [];
-    assert.equal(rows.length, 6);
+    assert.equal(rows.length, 7);
     for (const row of rows) assert.match(row, /<img src="\/assets\//, row.slice(0, 80));
   }
 });
@@ -176,7 +176,7 @@ test('owner requests fail closed before static assets or private storage are rea
 });
 
 test('every product has its own page in both languages, with real screenshots and guides', async () => {
-  for (const slug of ['guilded', 'cardstead', 'goldcandle', 'lantern-deck', 'pied-marin']) {
+  for (const slug of ['guilded', 'cardstead', 'goldcandle', 'trash-pull', 'lantern-deck', 'pied-marin']) {
     for (const path of [`/${slug}/`, `/fr/${slug}/`]) {
       const html = await page(path);
       assert.ok(html.includes('id="features"') && html.includes('id="guides"'), path);
@@ -210,7 +210,7 @@ test('thin pages are noindex, the web app is noindex, and ads load only on pages
 
 test('every article exists in both languages, matches the route list and links a real product', async () => {
   assert.deepEqual(articles.map(item => item.slug), articleSlugs);
-  const slugs = new Set(['guilded', 'cardstead', 'goldcandle', 'lantern-deck', 'pied-marin']);
+  const slugs = new Set(['guilded', 'cardstead', 'goldcandle', 'trash-pull', 'lantern-deck', 'pied-marin']);
   for (const item of articles) {
     assert.ok(slugs.has(item.related), item.slug);
     for (const lang of ['en', 'fr']) assert.ok(item[lang].title && item[lang].intro && item[lang].sections.length >= 5, `${item.slug} ${lang}`);
@@ -241,6 +241,18 @@ test('GoldCandle Android production is live and Google Play is the primary CTA',
   assert.equal(product.statuses.find(([, name]) => name.en === 'Android app')[0], 'live');
   assert.equal(product.links.find(({ primary }) => primary).href, 'https://play.google.com/store/apps/details?id=top.kcaron.goldline');
   assert.ok(product.links.some(({ href }) => href === '/goldcandle/app/'));
+});
+
+test('Trash Pull links its Google Play sign-up from the home page, and never says it can be played before it opens', async () => {
+  const play = 'https://play.google.com/store/apps/details?id=top.kcaron.trashpull';
+  for (const [home, own, date] of [['/', '/trash-pull/', 'January 7'], ['/fr/', '/fr/trash-pull/', '7 janvier']]) {
+    for (const path of [home, own]) {
+      const html = await page(path);
+      assert.ok(html.includes(`href="${play}"`) && html.includes(date), path);
+    }
+    assert.match(await page(own), /badge-coming/);
+    assert.doesNotMatch(await page(own), /badge-live/);
+  }
 });
 
 test('the GoldCandle tester page gives the three steps and links the web app', async () => {

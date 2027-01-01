@@ -17,7 +17,7 @@ export const copy = {
     role: 'Independent developer, building with AI · Québec, Canada',
     heroTitle: 'I build apps for the communities I play in.',
     socialAlt: 'Kevin Caron, independent developer in Québec: Guilded, Cardstead, GoldCandle, Lantern Deck and Pied Marin Fishing.',
-    intro: 'Guild tools for World of Warcraft, price checks for Pokémon card collectors, a stream deck and a fishing team’s website. Each one has its own page here, with real screenshots and step-by-step guides.',
+    intro: 'Guild tools for World of Warcraft, price checks for Pokémon card collectors, a dungeon game for your phone, a stream deck and a fishing team’s website. Each one has its own page here, with real screenshots and step-by-step guides.',
     explore: 'See the products', apps: 'Apps', appsIntro: 'My main products, with install guides for every platform.',
     moreWork: 'Tools, sites and addons', moreIntro: 'A stream deck, a fishing team’s website and a shelf of World of Warcraft addons.', details: 'Details and guides',
     index: 'Everything I make', comingTitle: 'Coming to CurseForge', addonsCount: 'free addons on CurseForge', pages: 'Pages', elsewhere: 'Elsewhere', follow: 'Follow',
@@ -101,7 +101,7 @@ export const copy = {
     role: 'Développeur indépendant, propulsé par l’IA · Québec, Canada',
     heroTitle: 'Je crée des applications pour les communautés où je joue.',
     socialAlt: 'Kevin Caron, développeur indépendant au Québec : Guilded, Cardstead, GoldCandle, Lantern Deck et Pied Marin Fishing.',
-    intro: 'Des outils de guilde pour World of Warcraft, des prix pour les collectionneurs de cartes Pokémon, un panneau de contrôle pour le streaming et le site d’une équipe de pêche. Chacun a sa page ici, avec de vraies captures d’écran et des guides étape par étape.',
+    intro: 'Des outils de guilde pour World of Warcraft, des prix pour les collectionneurs de cartes Pokémon, un jeu de donjon pour votre téléphone, un panneau de contrôle pour le streaming et le site d’une équipe de pêche. Chacun a sa page ici, avec de vraies captures d’écran et des guides étape par étape.',
     explore: 'Voir les produits', apps: 'Applications', appsIntro: 'Mes principaux produits, avec un guide d’installation pour chaque plateforme.',
     moreWork: 'Outils, sites et addons', moreIntro: 'Un panneau de contrôle pour le streaming, le site d’une équipe de pêche et une tablette d’addons pour World of Warcraft.', details: 'Détails et guides',
     index: 'Tout ce que je fais', comingTitle: 'Bientôt sur CurseForge', addonsCount: 'addons gratuits sur CurseForge', pages: 'Pages', elsewhere: 'Ailleurs', follow: 'Suivre',
@@ -200,6 +200,7 @@ Object.assign(copy.en, {
       guilded: 'a WoW Forever guild suite: addon, Discord bot, Windows companion and phone app, for raids, loot, dungeons and crafting.',
       cardstead: 'Pokémon TCG prices in Canadian dollars, watchlists, set checklists and drop alerts (beta), on the web and Android.',
       'goldcandle': 'auction house price charts, watchlists, deals and flips for WoW Forever, on the web and Android.',
+      'trash-pull': 'a fast dungeon game for Android, with friends or alone. It opens January 7, 2027; sign-ups are open on Google Play.',
       'lantern-deck': 'a free, open-source Windows app that controls TikTok LIVE Studio from a phone or tablet.',
       'pied-marin': 'the bilingual website of a Québec fishing team, with a directory of tournaments across the province.'
     },
@@ -278,6 +279,7 @@ Object.assign(copy.fr, {
       guilded: 'une suite pour guildes WoW Forever : addon, robot Discord, compagnon Windows et application mobile, pour les raids, le butin, les donjons et l’artisanat.',
       cardstead: 'les prix des cartes Pokémon en dollars canadiens, listes de suivi, listes de cartes par extension et alertes de sorties (bêta), sur le Web et Android.',
       'goldcandle': 'des graphiques de prix de l’hôtel des ventes, des listes de suivi, des aubaines et des reventes pour WoW Forever, sur le Web et Android.',
+      'trash-pull': 'un jeu de donjon rapide pour Android, entre amis ou seul. Il ouvre le 7 janvier 2027; les inscriptions sont ouvertes sur Google Play.',
       'lantern-deck': 'une application Windows gratuite et libre qui contrôle TikTok LIVE Studio depuis un téléphone ou une tablette.',
       'pied-marin': 'le site bilingue d’une équipe de pêche du Québec, avec un répertoire de tournois de la province.'
     },

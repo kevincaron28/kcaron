@@ -239,6 +239,52 @@ export const products = [
     more: b('Prefer not to use Google Play? The <a href="https://github.com/kevincaron28/Trading-Wow/releases/latest/download/goldline.apk">APK is on GitHub</a>. Privacy: <a href="/goldline/privacy/">GoldCandle privacy policy</a>. GoldCandle is an independent fan project, not affiliated with Blizzard Entertainment.', 'Vous préférez éviter Google Play? L’<a href="https://github.com/kevincaron28/Trading-Wow/releases/latest/download/goldline.apk">APK est sur GitHub</a>. Confidentialité : <a href="/fr/goldline/privacy/">politique de confidentialité de GoldCandle</a>. GoldCandle est un projet de fan indépendant, sans affiliation avec Blizzard Entertainment.')
   },
   {
+    // Opens January 7, 2027; until then the Google Play page takes sign-ups. On opening day: status 'live', and "Sign up" becomes "Get it".
+    slug: 'trash-pull', name: 'Trash Pull', theme: 'trashpull', icon: 'trash-pull/icon.webp',
+    category: b('Dungeon game for Android', 'Jeu de donjon pour Android'),
+    tagline: b('Pull the whole crowd, beat the boss, raid with friends. It opens January 7, and sign-ups are open now.', 'Attirez toute la foule, battez le boss, faites des raids entre amis. Le jeu ouvre le 7 janvier, et les inscriptions sont ouvertes.'),
+    summary: b('Trash Pull: Raid Time Killer is a fast dungeon game for the wait before the raid, the lunch break or the bus ride. A fight lasts about a minute: steer with one thumb while your weapons attack on their own, then tap PULL to drag the crowd in and blow it up. Sign up on Google Play and your phone tells you when it opens on January 7.', 'Trash Pull: Raid Time Killer est un jeu de donjon rapide pour l’attente avant le raid, la pause du midi ou le trajet en bus. Un combat dure environ une minute : dirigez votre héros d’un pouce pendant que vos armes frappent toutes seules, puis touchez PULL pour attirer la foule et la faire exploser. Inscrivez-vous sur Google Play et votre téléphone vous avertit à l’ouverture, le 7 janvier.'),
+    statuses: [['coming', b('Android game', 'Jeu Android')]],
+    links: [
+      { href: 'https://play.google.com/store/apps/details?id=top.kcaron.trashpull', label: b('Sign up on Google Play', 'S’inscrire sur Google Play'), primary: true }
+    ],
+    shots: [
+      { ...phone('trash-pull/classes', b('Trash Pull character screen: a painted mage and the nine classes', 'Écran des personnages de Trash Pull : un mage peint et les neuf classes'), b('Nine classes to play', 'Neuf classes à jouer'), false), height: 929 },
+      { ...phone('trash-pull/pull', b('A Trash Pull fight: a mage surrounded by monsters, with a combo of 106', 'Un combat de Trash Pull : un mage entouré de monstres, avec un combo de 106'), b('Surrounded: time to pull', 'Encerclé : c’est le moment de tout attirer'), false), height: 929 },
+      { ...phone('trash-pull/level-up', b('Trash Pull level-up: three cards to choose from during a fight', 'Montée de niveau dans Trash Pull : trois cartes au choix pendant un combat'), b('Pick a card at every level', 'Une carte à choisir à chaque niveau'), false), height: 929 },
+      { ...phone('trash-pull/elite', b('A Trash Pull fight against an elite monster, Mire Hag', 'Un combat de Trash Pull contre un monstre d’élite, Mire Hag'), b('An elite joins the fight', 'Une élite entre dans le combat'), false), height: 929 },
+      phone('trash-pull/event', b('The Great Pull, the launch event, with the boss Countess Vael of the Iron Crypt', 'L’événement de lancement, Le grand ménage, avec une comtesse vampire comme boss'), b('The launch event: a new boss every day', 'L’événement de lancement : un nouveau boss chaque jour'))
+    ],
+    features: [
+      [b('One-minute fights', 'Des combats d’une minute'), b('The crowd is on you from the first second. Pick your level-up cards, beat the boss, and one more tap starts the next fight.', 'La foule est sur vous dès la première seconde. Choisissez vos cartes, battez le boss, et une touche lance le combat suivant.')],
+      [b('The daily crypt', 'La crypte du jour'), b('One new crypt a day, the same for every player in the world, with a daily leaderboard.', 'Une nouvelle crypte par jour, la même pour tous les joueurs du monde, avec un classement du jour.')],
+      [b('A campaign to level 60', 'Une campagne jusqu’au niveau 60'), b('Eight zones, eight dungeons, named monsters and elites. Your hero keeps their level, gear and talents.', 'Huit zones, huit donjons, des monstres nommés et des élites. Votre héros garde son niveau, son équipement et ses talents.')],
+      [b('Co-op with friends', 'En équipe entre amis'), b('Share a code and play online with two to five heroes. AI allies fill the empty seats. Raid bosses wait at level 60.', 'Partagez un code et jouez en ligne de deux à cinq héros. Des alliés IA prennent les places libres. Les boss de raid attendent au niveau 60.')],
+      [b('Nine classes, three roles', 'Neuf classes, trois rôles'), b('Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock and Druid, as tank, healer or damage.', 'Guerrier, paladin, chasseur, voleur, prêtre, chaman, mage, démoniste et druide, en tank, soigneur ou dégâts.')],
+      [b('Ads only if you want them', 'Des pubs seulement si vous voulez'), b('The game never shows an ad on its own: ads are optional bonus buttons, and one purchase removes them. No account needed.', 'Le jeu ne montre jamais de pub de lui-même : les pubs sont des boutons de bonus facultatifs, et un seul achat les retire. Aucun compte requis.')]
+    ],
+    install: [
+      { title: b('Before January 7', 'Avant le 7 janvier'), status: 'coming', steps: [
+        b('Open <a href="https://play.google.com/store/apps/details?id=top.kcaron.trashpull">Trash Pull on Google Play</a> with your Android phone.', 'Ouvrez <a href="https://play.google.com/store/apps/details?id=top.kcaron.trashpull">Trash Pull sur Google Play</a> avec votre téléphone Android.'),
+        b('Tap <strong>Pre-register</strong>. It is free and commits you to nothing.', 'Touchez <strong>Préinscription</strong>. C’est gratuit et sans engagement.'),
+        b('On opening day, Google Play tells you the game is ready, or installs it by itself if you chose that.', 'Le jour de l’ouverture, Google Play vous avertit que le jeu est prêt, ou l’installe tout seul si vous l’avez choisi.')
+      ], more: b('Players who sign up before the opening get the Dragonfire set: a title, a frame and painted armor for all nine heroes. Looks only, it makes nobody stronger. <a href="https://guildedwow.com/trash-pull-signup-reward/">Terms of the reward</a>.', 'Les joueurs inscrits avant l’ouverture reçoivent l’ensemble Dragonfire : un titre, un cadre et une armure peinte pour les neuf héros. C’est purement décoratif. <a href="https://guildedwow.com/fr/trash-pull-signup-reward/">Conditions du cadeau</a>.') }
+    ],
+    guides: [
+      { title: b('Your first fight', 'Votre premier combat'), steps: [
+        b('Pick a class. You can play every class, each with its own level and gear.', 'Choisissez une classe. Vous pouvez toutes les jouer, chacune avec son niveau et son équipement.'),
+        b('Steer with one thumb. Your weapons attack on their own.', 'Dirigez votre héros d’un pouce. Vos armes frappent toutes seules.'),
+        b('When the crowd is big, tap <strong>PULL</strong> to drag it in and blow it up.', 'Quand la foule est grosse, touchez <strong>PULL</strong> pour l’attirer et la faire exploser.')
+      ] },
+      { title: b('Play with friends', 'Jouer entre amis'), steps: [
+        b('Make a party and share its code.', 'Créez un groupe et partagez son code.'),
+        b('Each player picks a role: tank, healer or damage.', 'Chacun choisit un rôle : tank, soigneur ou dégâts.'),
+        b('Start with the friends you have. AI allies take the empty seats.', 'Commencez avec les amis présents. Des alliés IA prennent les places libres.')
+      ] }
+    ],
+    more: b('English and French. Trash Pull is an original game, not affiliated with or endorsed by any other game or publisher. <a href="https://guildedwow.com/trash-pull-privacy/">Privacy policy</a>.', 'En français et en anglais. Trash Pull est un jeu original, sans lien avec un autre jeu ou éditeur. <a href="https://guildedwow.com/fr/trash-pull-privacy/">Politique de confidentialité</a>.')
+  },
+  {
     slug: 'lantern-deck', name: 'Lantern Deck', theme: 'lantern', icon: 'lantern-deck/icon.webp',
     category: b('Windows app for streamers', 'Application Windows pour streamers'),
     tagline: b('Control TikTok LIVE Studio from your phone or tablet: switch scenes, mute audio and see what’s live at a glance.', 'Contrôlez TikTok LIVE Studio depuis votre téléphone ou votre tablette : changez de scène, coupez le son et voyez ce qui est actif d’un coup d’œil.'),
