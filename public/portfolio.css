@@ -53,12 +53,14 @@
 .theme-guilded { --accent: #94650f; --accent-soft: #f4e8cf; --deep: #1d1709; --glow: #e8c47c; --on-glow: #1d1507; }
 .theme-cardstead { --accent: #c2303d; --accent-soft: #f9e1e3; --deep: #250b11; --glow: #ff7a84; --on-glow: #2a0b0f; }
 .theme-goblin { --accent: #846500; --accent-soft: #f3ead0; --deep: #1a1606; --glow: #e2b13c; --on-glow: #1d1704; }
+.theme-trashpull { --accent: #b4470f; --accent-soft: #f8e5d6; --deep: #1f0f08; --glow: #ffa63d; --on-glow: #241003; }
 .theme-lantern { --accent: #11786f; --accent-soft: #d9f1ee; --deep: #0b181a; --glow: #5ce0d0; --on-glow: #04201d; }
 .theme-fishing { --accent: #17687f; --accent-soft: #dcf0f5; --deep: #0a2129; --glow: #6cc7e0; --on-glow: #062027; }
 @media (prefers-color-scheme: dark) {
   .theme-guilded { --accent: #e8c47c; --accent-soft: #2c2414; --on-accent: #1d1507; }
   .theme-cardstead { --accent: #ff7a84; --accent-soft: #33171b; --on-accent: #2a0b0f; }
   .theme-goblin { --accent: #e2b13c; --accent-soft: #2b2410; --on-accent: #1d1704; }
+  .theme-trashpull { --accent: #ffa63d; --accent-soft: #33200f; --on-accent: #241003; }
   .theme-lantern { --accent: #5ce0d0; --accent-soft: #10292a; --on-accent: #04201d; }
   .theme-fishing { --accent: #6cc7e0; --accent-soft: #102a31; --on-accent: #062027; }
 }
