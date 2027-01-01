@@ -10,7 +10,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { discord } from './products.mjs';
-import { goldCandleApp, recapHouses, recapsPath } from '../worker/routes.mjs';
+import { goldCandleApp, goldCandleImage, recapHouses, recapsPath } from '../worker/routes.mjs';
 
 export const dataUrl = 'https://data.kcaron.top/';
 // The written take on each recap (English and French, checked against the recap's numbers), pushed by the Post recap
@@ -64,7 +64,11 @@ export async function loadRecaps({ dir, base = dataUrl, textBase = textUrl, hous
     return out;
   };
   const [items, indexMeta] = await Promise.all([get('items.json'), get('index/meta.json')]);
-  const out = { items, indexes: Object.fromEntries((indexMeta.indexes ?? []).map(index => [index.id, index.name])), houses: [] };
+  // The weekly economy page of all regions (Trading-Wow collector/weekly-report.ts). Optional: without it, no link.
+  const report = await (dir ? readFile(join(dir, 'reports/weekly/latest.json'), 'utf8').then(JSON.parse)
+    : fetch(`${base}reports/weekly/latest.json`, { signal: AbortSignal.timeout(20_000) }).then(response => response.ok ? response.json() : null)).catch(() => null);
+  const reportUrl = /^https:\/\/data\.kcaron\.top\/reports\/weekly\/\d{4}-\d{2}-\d{2}\.html$/.test(report?.html ?? '') ? report.html : null;
+  const out = { reportUrl, items, indexes: Object.fromEntries((indexMeta.indexes ?? []).map(index => [index.id, index.name])), houses: [] };
   for (const house of houses) {
     const list = await get(`recap/${house.id}/list.json`);
     const read = kind => pool(list[kind].map(([key]) => () => get(`recap/${house.id}/${kind}-${key}.json`)));
@@ -97,14 +101,15 @@ const T = {
   en: {
     hubTitle: 'WoW Forever auction house recaps',
     hubDescription: 'Daily, weekly and monthly WoW Forever auction house recaps from GoldCandle: price indexes, biggest movers, record prices, raid consumables and flips, from Blizzard’s hourly data.',
-    hubLead: 'What moved on the WoW Forever auction house, from GoldCandle’s hourly price data: a market page that changes every day, a recap every Monday and one on the first of each month.',
+    hubLead: 'What moved on the WoW Forever auction house, from GoldCandle’s hourly price data: a market page that changes every day, a recap every Tuesday after the weekly reset and one on the first of each month.',
     hubAbout: 'About these recaps',
     hubAboutText: [
       'GoldCandle reads Blizzard’s official auction house data for WoW Forever every hour. Each recap compares the end of a period with its start: the GoldCandle 100 index (the hundred items with the most gold traded a day) and its sector indexes, the items that rose and fell the most, new record prices, what sold the most, raid consumables, and how the flips and crafts GoldCandle spotted during the period turned out.',
-      'Only real markets count as movers: items that sell ten or more a day, trade at least 500 gold a day and cost 1 gold or more. Prices are hourly medians, so one odd listing does not move them. Periods end at 13:00 UTC: the day, the week to Monday, and the month from the 1st.',
+      'Only real markets count as movers: items that sell ten or more a day, trade at least 500 gold a day and cost 1 gold or more. Prices are hourly medians, so one odd listing does not move them.',
+      'A week runs from one US weekly reset to the next (Tuesday, 15:00 UTC). Days and months end at 12:00 UTC. Recaps from before December 22, 2026 keep their old hours: 13:00 UTC, and weeks that ended on Monday.',
       'Every number comes straight from the data. The same recaps are posted every day in the GoldCandle Discord, and each item opens its full chart in the GoldCandle web app.'
     ],
-    today: 'Today’s market', todayLead: 'The last 24 hours, updated every day at about 13:30 UTC.',
+    today: 'Today’s market', todayLead: 'The last 24 hours, updated every day at about 13:00 UTC.',
     latestWeek: 'This week', weeklyArchive: 'Weekly recaps', monthlyArchive: 'Monthly recaps', readRecap: 'Read the recap', readToday: 'See today’s market',
     daily: 'Daily recap', weekly: 'Weekly recap', monthly: 'Monthly recap',
     weekTo: date => `week to ${date}`, dayOf: date => date,
@@ -112,7 +117,7 @@ const T = {
     recapDescription: (kind, when, house) => `${kind === 'monthly' ? 'Monthly' : 'Weekly'} WoW Forever auction house recap for ${house}, ${when}: price indexes, biggest risers and fallers, record prices, most traded items, raid consumables and flips.`,
     todayTitle: house => `WoW Forever auction house today: prices and movers (${house})`,
     todayDescription: house => `Today’s WoW Forever auction house for ${house}: the day’s biggest price movers, record prices, most traded items and raid consumables, updated daily from Blizzard’s data.`,
-    period: (start, end) => `${start} to ${end}, 13:00 UTC`,
+    period: (start, end) => `${start} to ${end} UTC`,
     summary: 'In short', watch: 'Worth a look', watchNone: 'Nothing stood out enough to flag today.',
     days: 'Day by day', daysLead: 'Each day of the period, from the daily recaps.', day: 'Day', lastDays: 'The last seven days',
     indexes: 'Price indexes', index: 'Index', start: 'Start', end: 'End', change: 'Change',
@@ -132,19 +137,24 @@ const T = {
     ],
     more: 'Keep going', openApp: 'Open GoldCandle on the web', android: 'Get GoldCandle on Google Play', discord: 'Get the recap in Discord every day',
     older: 'Older', newer: 'Newer', allRecaps: 'All recaps', thisHouse: 'Auction house',
+    regions: 'Every region, once a week',
+    regionsText: 'One more page compares the auction houses of the Americas, Europe, Korea and Taiwan for the same week, with the biggest movers of each region.',
+    regionsLink: 'Read the weekly economy page', regionsLang: '',
+    shows: 'Watch the market shows with Grix', podcast: 'Listen to GoldCandle Weekly on Spotify', podcastUrl: 'https://open.spotify.com/show/6ikgHcuFjhaEnn03KXzGXa',
     noSales: 'Too few sales were counted in this period to rank items by sales.'
   },
   fr: {
     hubTitle: 'Résumés de l’hôtel des ventes de WoW Forever',
     hubDescription: 'Les résumés quotidiens, hebdomadaires et mensuels de l’hôtel des ventes de WoW Forever par GoldCandle : indices de prix, plus fortes variations, prix records, consommables de raid et reventes, d’après les données horaires de Blizzard.',
-    hubLead: 'Ce qui a bougé à l’hôtel des ventes de WoW Forever, d’après les prix horaires de GoldCandle : une page du marché mise à jour chaque jour, un résumé chaque lundi et un autre le premier de chaque mois.',
+    hubLead: 'Ce qui a bougé à l’hôtel des ventes de WoW Forever, d’après les prix horaires de GoldCandle : une page du marché mise à jour chaque jour, un résumé chaque mardi après la réinitialisation hebdomadaire et un autre le premier de chaque mois.',
     hubAbout: 'À propos de ces résumés',
     hubAboutText: [
       'GoldCandle lit les données officielles de l’hôtel des ventes de WoW Forever chaque heure. Chaque résumé compare la fin d’une période à son début : l’indice GoldCandle 100 (les cent objets qui échangent le plus d’or par jour) et ses indices sectoriels, les objets qui ont le plus monté et baissé, les nouveaux prix records, ce qui s’est le plus vendu, les consommables de raid, et le sort des reventes et des fabrications repérées par GoldCandle pendant la période.',
-      'Seuls les vrais marchés comptent : des objets qui se vendent à au moins dix par jour, échangent au moins 500 pièces d’or par jour et valent 1 pièce d’or ou plus. Les prix sont des médianes horaires, donc une annonce isolée ne les fait pas bouger. Les périodes se terminent à 13 h UTC : la journée, la semaine jusqu’au lundi et le mois à partir du 1er.',
+      'Seuls les vrais marchés comptent : des objets qui se vendent à au moins dix par jour, échangent au moins 500 pièces d’or par jour et valent 1 pièce d’or ou plus. Les prix sont des médianes horaires, donc une annonce isolée ne les fait pas bouger.',
+      'Une semaine va d’une réinitialisation hebdomadaire américaine à la suivante (le mardi, 15 h UTC). Les journées et les mois se terminent à 12 h UTC. Les résumés d’avant le 22 décembre 2026 gardent leurs anciennes heures : 13 h UTC, et des semaines qui finissaient le lundi.',
       'Chaque nombre vient directement des données. Les mêmes résumés sont publiés chaque jour dans le Discord de GoldCandle, et chaque objet ouvre son graphique complet dans l’application Web GoldCandle.'
     ],
-    today: 'Le marché aujourd’hui', todayLead: 'Les dernières 24 heures, mises à jour chaque jour vers 13 h 30 UTC.',
+    today: 'Le marché aujourd’hui', todayLead: 'Les dernières 24 heures, mises à jour chaque jour vers 13 h UTC.',
     latestWeek: 'Cette semaine', weeklyArchive: 'Résumés hebdomadaires', monthlyArchive: 'Résumés mensuels', readRecap: 'Lire le résumé', readToday: 'Voir le marché aujourd’hui',
     daily: 'Résumé quotidien', weekly: 'Résumé hebdomadaire', monthly: 'Résumé mensuel',
     weekTo: date => `semaine se terminant le ${date}`, dayOf: date => date,
@@ -152,7 +162,7 @@ const T = {
     recapDescription: (kind, when, house) => `Résumé ${kind === 'monthly' ? 'mensuel' : 'hebdomadaire'} de l’hôtel des ventes de WoW Forever pour ${house}, ${when} : indices de prix, plus fortes hausses et baisses, prix records, objets les plus échangés, consommables de raid et reventes.`,
     todayTitle: house => `L’hôtel des ventes de WoW Forever aujourd’hui : prix et variations (${house})`,
     todayDescription: house => `L’hôtel des ventes de WoW Forever aujourd’hui pour ${house} : les plus fortes variations de prix du jour, les prix records, les objets les plus échangés et les consommables de raid, mis à jour chaque jour d’après les données de Blizzard.`,
-    period: (start, end) => `du ${start} au ${end}, 13 h UTC`,
+    period: (start, end) => `du ${start} au ${end} UTC`,
     summary: 'En bref', watch: 'À surveiller', watchNone: 'Rien ne ressortait assez pour être signalé aujourd’hui.',
     days: 'Jour par jour', daysLead: 'Chaque jour de la période, d’après les résumés quotidiens.', day: 'Jour', lastDays: 'Les sept derniers jours',
     indexes: 'Indices de prix', index: 'Indice', start: 'Début', end: 'Fin', change: 'Variation',
@@ -172,6 +182,10 @@ const T = {
     ],
     more: 'Pour aller plus loin', openApp: 'Ouvrir GoldCandle sur le Web', android: 'GoldCandle sur Google Play', discord: 'Recevoir le résumé chaque jour dans Discord',
     older: 'Plus ancien', newer: 'Plus récent', allRecaps: 'Tous les résumés', thisHouse: 'Hôtel des ventes',
+    regions: 'Toutes les régions, une fois par semaine',
+    regionsText: 'Une autre page compare les hôtels des ventes des Amériques, de l’Europe, de la Corée et de Taïwan pour la même semaine, avec les plus fortes variations de chaque région.',
+    regionsLink: 'Lire la page de l’économie de la semaine', regionsLang: ' (en anglais)',
+    shows: 'Regarder les émissions du marché avec Grix (en anglais)', podcast: 'Écouter Semaine en Or sur Spotify', podcastUrl: 'https://open.spotify.com/show/1Eq1JEzRGodhXVpNFBb3Wf',
     noSales: 'Trop peu de ventes ont été comptées pendant cette période pour classer les objets selon les ventes.'
   }
 };
@@ -204,8 +218,14 @@ export function money(copper, lang) {
   return `${sign}${Math.round(value)}c`;
 }
 
-// Dates: periods end at 13:00 UTC, so the UTC calendar day is the day the recap is named after.
+// Dates: every period ends between 12:00 and 15:00 UTC, so the UTC calendar day is the day the recap is named after.
 export const dateText = (seconds, lang, year = true) => new Date(seconds * 1000).toLocaleDateString(locale(lang), { day: 'numeric', month: 'long', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' });
+const hourText = (seconds, lang) => {
+  const hour = new Date(seconds * 1000).getUTCHours();
+  return lang === 'fr' ? `${hour} h` : `${String(hour).padStart(2, '0')}:00`;
+};
+// The period with its own hours: they changed on December 22, 2026, and a week ends at the weekly reset.
+const periodText = (recap, lang) => T[lang].period(`${dateText(recap.start, lang, false)}, ${hourText(recap.start, lang)}`, `${dateText(recap.end, lang)}, ${hourText(recap.end, lang)}`);
 const monthText = (key, lang) => new Date(`${key}-01T12:00:00Z`).toLocaleDateString(locale(lang), { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const isoDay = seconds => new Date(seconds * 1000).toISOString().slice(0, 10);
 const when = (recap, lang) => recap.kind === 'monthly' ? monthText(recap.key, lang) : T[lang].weekTo(dateText(recap.end, lang));
@@ -361,6 +381,8 @@ function moreSection(lang) {
       <li><a class="text-link" href="${goldCandleApp}">${t.openApp} ${arrow}</a></li>
       <li><a class="text-link" href="https://play.google.com/store/apps/details?id=top.kcaron.goldline">${t.android} ${arrow}</a></li>
       <li><a class="text-link" href="${discord}">${t.discord} ${arrow}</a></li>
+      <li><a class="text-link" href="https://www.youtube.com/@GrixGoldCandle" rel="noopener">${t.shows} ${arrow}</a></li>
+      <li><a class="text-link" href="${t.podcastUrl}" rel="noopener">${t.podcast} ${arrow}</a></li>
       <li><a class="text-link" href="${at(lang, '/articles/auction-house-price-basics/')}">${escape(lang === 'fr' ? 'Les bases des prix à l’hôtel des ventes' : 'Auction house price basics')} ${arrow}</a></li>
     </ul>`);
 }
@@ -411,10 +433,11 @@ export function renderHub(data, lang) {
       ${archive('weekly', t.weeklyArchive)}${archive('monthly', t.monthlyArchive)}
     </section>`;
   }).join('\n    ');
-  return layout(lang, recapsPath, { title: t.hubTitle, description: t.hubDescription, theme: 'goblin', body: `<main id="main" class="shell text-page recap-page">
+  return layout(lang, recapsPath, { title: t.hubTitle, description: t.hubDescription, theme: 'goblin', image: goldCandleImage, body: `<main id="main" class="shell text-page recap-page">
     <a class="crumb" href="${at(lang, '/goldcandle/')}"><span aria-hidden="true">←</span> GoldCandle</a>
     <h1>${t.hubTitle}</h1><p>${t.hubLead}</p>
     ${blocks}
+    ${data.reportUrl ? section('recaps-regions', t.regions, `<p>${t.regionsText}</p><p><a class="text-link" href="${data.reportUrl}">${t.regionsLink}${t.regionsLang} ${arrow}</a></p>`) : ''}
     ${section('recaps-about', t.hubAbout, paragraphs(t.hubAboutText))}
     ${howSection(lang)}
     ${moreSection(lang)}
@@ -429,11 +452,11 @@ export function renderToday(data, house, lang) {
   const description = t.todayDescription(houseName(house, lang));
   const watch = watchLines(data, recap, lang);
   const days = house.daily.slice(0, 7).reverse();
-  return layout(lang, path, { title, description, theme: 'goblin', ogType: 'article', head: articleData(path, lang, title, description, recap), body: `<main id="main" class="shell text-page recap-page">
+  return layout(lang, path, { title, description, theme: 'goblin', image: goldCandleImage, ogType: 'article', head: articleData(path, lang, title, description, recap), body: `<main id="main" class="shell text-page recap-page">
     ${crumb(lang)}
     <p class="label">${escape(houseName(house, lang))} · ${t.daily}</p>
     <h1>${t.today} · ${escape(dateText(recap.end, lang))}</h1>
-    <p>${t.todayLead} <span class="recap-period">${escape(t.period(dateText(recap.start, lang, false), dateText(recap.end, lang)))}</span></p>
+    <p>${t.todayLead} <span class="recap-period">${escape(periodText(recap, lang))}</span></p>
     ${takeSection(recap, lang)}
     ${section('recap-summary', t.summary, paragraphs(summaryLines(data, recap, lang)))}
     ${section('recap-watch', t.watch, watch.length ? `<ul>${watch.map(line => `<li>${escape(line)}</li>`).join('')}</ul>` : `<p>${t.watchNone}</p>`)}
@@ -453,11 +476,11 @@ export function renderRecap(data, house, kind, index, lang) {
   const newer = house[kind][index - 1];
   const older = house[kind][index + 1];
   const name = r => escape(r.kind === 'monthly' ? monthText(r.key, lang) : dateText(r.end, lang));
-  return layout(lang, path, { title, description, theme: 'goblin', ogType: 'article', head: articleData(path, lang, title, description, recap), body: `<main id="main" class="shell text-page recap-page">
+  return layout(lang, path, { title, description, theme: 'goblin', image: goldCandleImage, ogType: 'article', head: articleData(path, lang, title, description, recap), body: `<main id="main" class="shell text-page recap-page">
     ${crumb(lang)}
     <p class="label">${escape(houseName(house, lang))} · ${t[kind]}</p>
     <h1>${escape(kind === 'monthly' ? `${t.monthly} · ${monthText(recap.key, lang)}` : `${t.weekly} · ${when(recap, lang)}`)}</h1>
-    <p class="recap-period">${escape(t.period(dateText(recap.start, lang, false), dateText(recap.end, lang)))}</p>
+    <p class="recap-period">${escape(periodText(recap, lang))}</p>
     ${takeSection(recap, lang)}
     ${section('recap-summary', t.summary, paragraphs(summaryLines(data, recap, lang)))}
     ${recapSections(data, house, recap, lang, daysOf(house, recap))}

@@ -60,7 +60,7 @@ The Pages project needs the `OWNER_RESOURCES` KV binding and the `OWNER_ACCESS_I
 
 ## Recaps
 
-`site/recaps.mjs` writes the GoldCandle recap pages from the collector's recaps (Trading-Wow `collector/recaps.ts`), read at build time from `https://data.kcaron.top/recap/<house>/`. The houses are `recapHouses` in `worker/routes.mjs` (PvP Horde first). Single days get no page of their own, so Google never sees dozens of near-identical pages: the latest day is Today's market, and each weekly page has the week's days as a section.
+`site/recaps.mjs` writes the GoldCandle recap pages from the collector's recaps (Trading-Wow `collector/recaps.ts`), read at build time from `https://data.kcaron.top/recap/<house>/`. The houses are `recapHouses` in `worker/routes.mjs` (PvP Horde first). Single days get no page of their own, so Google never sees dozens of near-identical pages: the latest day is Today's market, and each weekly page has the week's days as a section. A week runs from one US weekly reset to the next (Tuesday 15:00 UTC) since December 22, 2026; each page prints its own hours. The hub also links the weekly economy page of all regions when `reports/weekly/latest.json` exists.
 
 - **Written take:** the Post recap workflow in Trading-Wow writes each recap's summary in English and French (`collector/site-text.ts`: the model's text only when it passed the accuracy guard) to that repo's `recap-text` branch, and the build reads it from `raw.githubusercontent.com`. Without it, a page shows only the summary built here from the numbers.
 - **Daily rebuild:** the same workflow calls this Pages project's deploy hook (GitHub secret `KCARON_DEPLOY_HOOK` in Trading-Wow) after each recap, so new pages appear without a commit.
