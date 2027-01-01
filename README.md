@@ -1,5 +1,7 @@
 # K Caron Projects
 
+> **Working on this site?** One thing is open (January 1, 2027): on January 7, when Trash Pull goes public, change its status and button in `site/products.mjs`.
+
 Source of [kcaron.top](https://kcaron.top/), Kevin Caron's portfolio: the apps, websites and World of Warcraft addons he builds in Québec. English lives at `/` and Québec French at `/fr/`; every page is generated in both languages from the same templates and product data.
 
 ## Pages
